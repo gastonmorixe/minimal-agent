@@ -17,3 +17,7 @@ The loop ran the tool calls of one round one after another. A batch of 10 Fetch 
 - `maxConcurrentToolCalls` with the value `1` gives exactly the serial loop.
 - Web, ACP, print mode and sub-agent lanes get no live gain inside a wave, because their events keep call order.
 - The one-slot displays (web status line, print mode, lane `inFlight`) stay as they are. A fix needs a new field and is a separate change.
+
+## Amendment (ADR 0002)
+
+A call that moves to the background releases its wave slot at promote, not at the `ran` gate. For a serial call, this also releases its barrier, so later calls run while the job runs. The slot release is idempotent: the later `ran` gate does not release it a second time, so the running count never goes below zero. Results of calls that are not promoted are still delivered in call order. A promoted call delivers its handle result in its own call-order slot.
