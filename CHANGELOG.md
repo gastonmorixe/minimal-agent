@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-11-27T18:00:00-0500"
+updated-at: "2026-11-30T01:15:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-11-30-compact-no-abort"
+    type: feat
+    status: landed
+    detail: "Bump core 9e6b023, cli 72655a5 + 0987870, plugins 0f5c9b1 (pins only), web 5fa7929 (pins only). Compaction is an exclusive job that only the user can abort. Core: one CompactJob per AgentCore (sdk/compact-job.ts). Jobs run in order (no CompactBusyError on the normal path), each with a private AbortController that no turn signal, command timer or wrap-up reaches. A compact waits for a turn safe point, a turn waits for a running compact. Re-entrant and in-step requests fail at once (CompactBusyError, new CompactInTurnError). A lost race runs again. 8 real summary failures commit the stub. New API: compacting, abortCompact(), whenCompactIdle(). CLI: CompactGate holds the REPL while a compact runs: prompts, prompt.inject and slash commands queue FIFO. Esc and Ctrl+C call abortCompact(), Alt+M is ignored, SIGTERM/SIGHUP wait, SIGINT exits. Gates: core 6450 pass, cli 5488 pass, plugins 10422 pass, all exit 0. Research: research/2026-11-29-compact-no-abort/ (local only)"
   - id: "2026-11-27-subagents-improvements"
     type: feat
     status: landed
