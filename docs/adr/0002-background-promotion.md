@@ -20,19 +20,19 @@ The loop blocks on the tool round. A user who starts `npm test` cannot talk to t
 
 - Core makes one `CallControl` per call at admission. It has two channels: `abort` (this call only) and `promote`. The abort signal follows the turn signal until promote. Then core removes that link, so Esc does not kill the job.
 - The race lives in the tool-round pipeline, after `tool.willInvoke`, approval and admission, and before the `ran` gate. It does not live in `runToolCalls`, which cannot see approval or free a slot.
-- Triggers are `user`, `policy` (auto-promote timer) and `model` (`background: true` on a tool that allows it). All call the same path. The public entry is `AgentCore.promoteToolCall(callId)`.
+- Triggers are `user`, `policy` (auto-promote timer) and `model` (`background: true` on a tool that allows it). All call the same path. The public entry is `AgentCore.promoteToolCall(callId)`. It is async: a refusal settles at once, and an accepted request settles when the race of the call ends (`ok` with the job id after the adopter took the call and the handle is on disk, else `already-settled` or `no-background-port`).
 - A refusal is only `unknown-call`, `not-running`, `not-promotable`, `no-background-port` or `already-settled`. Never a count, time or resource reason. `adopt` has no refusal.
 
 ### Settle on promote, one handle
 
 - At promote, core releases the run slot, detaches the wave gates from the running promise and hands the promise to a `BackgroundPort`. The tool handler promise always resolves with the final result, never with a handle.
-- Core writes one honest handle `tool_result` in the call's normal call-order slot. The handle record and a `tool_promoted` record are saved at promote time, so a crash keeps them. The handle says who moved the call, the job id, the elapsed time, that the result arrives by itself, and not to poll. It is not an error, because models retry errored calls and run the work twice.
+- Core writes one honest handle `tool_result` in the call's normal call-order slot. The handle record is saved at promote time, as ONE line with a `promoted { jobId, trigger }` field, so a crash keeps the handle and the mark together. A resume keeps a cut-off tool round that has a promoted call, also in round 1 with no round checkpoint, and the next run closes the other calls of that round. The handle says who moved the call, the job id, the elapsed time, that the result arrives by itself, and not to poll. It is not an error, because models retry errored calls and run the work twice.
 - If the tool ends between the promote request and `adopt`, the real result wins.
 
 ### Pairing invariant
 
 - In every outgoing request, each `tool_use_id` has exactly one `tool_result`, in the next user message. No result exists for an id that is not in the previous assistant message.
-- `assertToolPairing(messages)` runs before the request goes to the model port, after history repair. In tests and with `MINIMAL_AGENT_DEBUG_PAIRING=1` it throws. In production it logs one notice, repairs and goes on. Core never builds a `tool_result` for a job. A property test checks every request over scripted runs (promote, abort, crash, resume, compaction).
+- `enforceToolPairing(messages)` runs before the request goes to the model port, after history repair, and before a compaction summary request. With `MINIMAL_AGENT_DEBUG_PAIRING=1` it throws. Core's test preload sets that flag, so it is on in core tests only. No other variable (no `NODE_ENV`) changes the mode, so the tests of cli, web and plugins run like production. In production (warn mode) it writes one `tool-pairing.violation` warn diagnostic with the kind, the first `toolUseId` and the message index, and sends the request unchanged. It never repairs in memory: a live repair that is not on disk gives a history that differs after a resume. A compaction request always uses warn mode. Core never builds a `tool_result` for a job. A property test checks every request over scripted runs (promote, abort, crash, resume, compaction).
 
 ### Per-turn handle map
 
@@ -67,7 +67,7 @@ The loop blocks on the tool round. A user who starts `npm test` cannot talk to t
 
 ### Job service plugin
 
-- Core exposes `BackgroundPort.adopt` and `JobsClient` (`start`, `status`, `stop`, `list`) as public plugin API (`@minimal-agent/core/plugin-api/background`). One plugin provides them per session. Core does not read or enforce job settings.
+- Core exposes `BackgroundPort.adopt` and `JobsClient` (`start`, `status`, `stop`, `list`) as public plugin API (`@minimal-agent/core/plugin-api/types/background`, the repo convention for types. The phase 1a types `PromoteTrigger`, `PromoteRequest`, `PromoteOutcome`, `RunningCallInfo` and `ToolPromotion` are in the same module). One plugin provides them per session. Core does not read or enforce job settings.
 - `ma-jobs` is `ma-bg` made generic. It mints job ids, keeps a small active index and an append-only archive, writes logs and results to disk, and offers `JobStatus`, `JobOutput`, `JobStop` and `JobWait`. Nothing deletes a result of an undelivered job.
 
 ### Bash and BackgroundRun merged
@@ -99,9 +99,10 @@ The loop blocks on the tool round. A user who starts `npm test` cannot talk to t
 
 ## Consequences
 
-- With no `BackgroundPort` registered, nothing changes for users. `promoteToolCall` returns `no-background-port`.
+- With no `BackgroundPort` registered, nothing changes for users. `promoteToolCall` returns `no-background-port`. Outgoing requests are byte-identical to before: the pairing check only warns in production.
+- Phase 1a changes three things with no adopter. (a) A request that breaks the pairing invariant now writes one `tool-pairing.violation` warn diagnostic, which a host can show. The request itself does not change. (b) `repairOrphanedToolUse` now also acts when the history ends in a user message of only tool results after an assistant message with more calls: the cut-off round that a load kept (a round checkpoint) and that the user follows with a new prompt instead of `/continue`. Before, it returned nothing, and that request had a missing result (a 400 on strict providers). Now each missing call gets the "aborted" result, on disk too. (c) A host executor gets a per-call signal, not the turn signal. It aborts with the same reason at the same time, but it is a different object.
 - ADR 0001 is amended. A promoted call frees its wave slot at promote, and a promoted serial call frees its barrier.
-- Core gains the per-call controller, a job-result queue and new records (`tool_promoted`, `job_settled`, `jobDelivered`, `turn_rolled_back`). Events are additive. A host with an exhaustive event switch must map them in the same change.
+- Core gains the per-call controller, a job-result queue, the `promoted` field on a handle `tool_result` record, and new records (`job_settled`, `jobDelivered`, `turn_rolled_back`). Events are additive. A host with an exhaustive event switch must map them in the same change.
 - Plugins and hosts get new public contract subpaths, so core, plugin and pin changes land together.
 - A session can run for months with no user input. Only OS and resource limits remain, with clear errors and backpressure.
 - A user who presses Esc and never writes again leaves results undelivered. They stay on disk and arrive with the next message.
