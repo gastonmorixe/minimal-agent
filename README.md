@@ -111,6 +111,7 @@ bun run --cwd minimal-agent-plugins check
 bun run --cwd minimal-agent-cli check
 bun run --cwd minimal-agent-web check
 bun run test:plugins          # plugins only: each package's tests in parallel
+bun run bash:latency          # core Bash vs plugin Bash latency, one process (MA_SKIP_PERF=1 skips)
 ```
 
 Two rules:

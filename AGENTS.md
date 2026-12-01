@@ -109,6 +109,7 @@ bun run start            # CLI entrypoint (core is a library, no bin)
 bun run check            # pin report, tool versions, then core, plugins, cli and web check
 bun run test             # core test && plugins test && cli test && web test
 bun run test:plugins     # plugins only: parallel per-package via --filter
+bun run bash:latency     # core Bash vs plugin Bash p50/p95/p99 in one process; exit 1 when the plugin p50 is over budget (MA_SKIP_PERF=1 skips)
 bun run pins             # START HERE for pins: state of every pin and the next command (changes nothing)
 ```
 

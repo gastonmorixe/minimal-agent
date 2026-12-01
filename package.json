@@ -37,6 +37,7 @@
     "cli:compile:release": "bun run --cwd minimal-agent-cli compile:release",
     "test": "bun run --cwd minimal-agent-core test && bun run --cwd minimal-agent-plugins test && bun run --cwd minimal-agent-cli test && bun run --cwd minimal-agent-web test",
     "test:plugins": "bun run --cwd minimal-agent-plugins test:plugins",
+    "bash:latency": "bun run scripts/bash-latency.ts",
     "test:e2e:opencode-go": "bash scripts/test-e2e-opencode-go.sh",
     "test:e2e:opencode-go:plugin": "bash scripts/test-e2e-opencode-go.sh plugin",
     "test:e2e:opencode-go:cli": "bash scripts/test-e2e-opencode-go.sh cli",
