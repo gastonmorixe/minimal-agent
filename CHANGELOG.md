@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-11-30T01:15:00-0500"
+updated-at: "2026-12-08T19:00:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-08-queued-image-lost"
+    type: fix
+    status: landed
+    detail: "Bump core e9e21b1, plugins 5a5f6c7, cli 86da18a and web 458fb4a (pins only). An image pasted while a tool ran reached the model as the bare token text [Image #id WxH SIZE], with no image block. Cause: core nextRoundContent put the text from the inputQueue port in a plain text block and skipped the media resolver. An idle submit was OK. The code is from core 3af29531 (2026-10-31). A scan of 30 days of transcripts found 13 lost images, all on queued sends. Fix: one helper (resolveUserText) resolves the turn text and the queued text. Tests: sdk/host-ports.test.ts and runtime/session.test.ts (real MediaResolverAdapter), red before the fix. Gates: core 6452 pass, cli 5573 pass, exit 0. Research: research/2026-12-08-image-queue-loss/ (local only)"
   - id: "2026-11-30-compact-no-abort"
     type: feat
     status: landed
@@ -319,6 +323,14 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 
 ### Fixed
 
+- 2026-12-08: **An image pasted while the agent was busy did not reach the
+  model.** The CLI queues a prompt that is sent while a tool runs, and core
+  adds it to the next request after the tool results. Core put that text in
+  a plain text block and did not call the media resolver, so the model got
+  the token text `[Image #id WxH SIZE]` and no image. A prompt sent while the
+  agent was idle was not affected. Now the queued text goes through the same
+  media resolver as the turn text (core `e9e21b1`). A scan of 30 days of
+  transcripts found 13 lost images, all on queued sends.
 - 2026-11-18: **`worktree:rm` deleted work that it reported as safe.** A
   review found seven cases, each one reproduced: a stash in a submodule; a
   commit kept only by a local tag; a commit left on a detached HEAD; a
