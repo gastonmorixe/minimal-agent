@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-08T19:00:00-0500"
+updated-at: "2026-12-08T20:40:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-08-subagent-web-tools"
+    type: fix
+    status: landed
+    detail: "Bump plugins aab110c. Since plugins ed00a769 (2026-11-27), a fresh typed sub-agent (explorer, worker, reviewer, integrator, log-miner) got a role tool list with no WebSearch or Fetch, and the record still said tools:all. A scan of 952 spawns found 29 hurt child sessions from 11-28 to 12-08 (curl workarounds, incomplete results, re-spawns). Fix: tool groups read, edit, web, comms in lib/library.ts. explorer, reviewer and worker get web. log-miner and integrator do not. The summary shows tools:role(N), the spawn result and AgentStatus list the tools, resume recomputes them. result-protocol.tmpl.md gives every sub-agent a rule: a missing tool means a blocker, never curl. The clamp still never exceeds the lead. Design: 4 review POVs plus 2 code reviewers. Gate: plugins bun run check exit 0, 10598 pass. Research: research/2026-12-08-subagent-tools/ (local only)"
   - id: "2026-12-08-queued-image-lost"
     type: fix
     status: landed
@@ -323,6 +327,15 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 
 ### Fixed
 
+- 2026-12-08: **Sub-agents of a type had no WebSearch or Fetch.** Since
+  2026-11-27, a fresh `explorer`, `worker`, `reviewer`, `integrator` or
+  `log-miner` sub-agent got a short tool list with no web tools, and its
+  record still said `tools:all`. Web research tasks failed: the sub-agents
+  used `curl` instead, or stopped incomplete. Now `explorer`, `reviewer`
+  and `worker` get the web tools. `log-miner` and `integrator` do not. The
+  lead sees the real tool list of each sub-agent, and every sub-agent is
+  told to report a blocker for a missing tool, not to use `curl` (plugins
+  `aab110c`).
 - 2026-12-08: **An image pasted while the agent was busy did not reach the
   model.** The CLI queues a prompt that is sent while a tool runs, and core
   adds it to the next request after the tool results. Core put that text in
