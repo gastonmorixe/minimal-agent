@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-08T20:40:00-0500"
+updated-at: "2026-12-08T21:00:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-08-cli-layout-timing-flake"
+    type: test
+    status: landed
+    detail: "Bump cli 29eb30d. The cli shell layout test timed one 128 KB layout against 50 ms. CI runners took 64.7 to 169 ms, so umbrella CI failed in most runs and skipped the web gate. Red loop with all CPU cores busy: 7 of 10 runs failed. Fix: best of 5 runs against 200 ms. Same load: 0 of 10. A quadratic scan (626 ms) still fails the test. Gate: cli bun run check exit 0, 5573 pass. Research: research/2026-12-08-cli-timing-flake/ (local only)"
   - id: "2026-12-08-subagent-web-tools"
     type: fix
     status: landed
@@ -327,6 +331,11 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 
 ### Fixed
 
+- 2026-12-08: **Umbrella CI failed in most runs on a cli timing test.** The
+  shell layout test timed one layout of a 128 KB input against 50 ms, and a
+  busy CI runner took up to 169 ms. The web gate was then skipped. Now the
+  test takes the best of 5 runs against 200 ms, which still catches a
+  quadratic layout (cli `29eb30d`).
 - 2026-12-08: **Sub-agents of a type had no WebSearch or Fetch.** Since
   2026-11-27, a fresh `explorer`, `worker`, `reviewer`, `integrator` or
   `log-miner` sub-agent got a short tool list with no web tools, and its
