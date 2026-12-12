@@ -164,11 +164,24 @@ export function standaloneBase(prefix: string): string {
  * finds `../minimal-agent-core`, and a standalone clone has the git pin.
  * The clone is local, so it has every commit of the checkout, also one that is
  * not pushed yet.
+ *
+ * A local clone takes its `origin/main` from the local branch `main` of the
+ * checkout, and that branch is often behind (a submodule is on a detached
+ * HEAD). Tests that diff against `origin/main` then see every newer commit as
+ * a change. So the clone gets the `origin/main` of the checkout, when it has one.
  */
 export function cloneStandalone(base: string, path: string, rev: string): string {
   const dest = join(base, path, path);
+  const src = join(root, path);
   mkdirSync(dirname(dest), { recursive: true });
-  git(["clone", "--quiet", "--no-checkout", join(root, path), dest]);
+  git(["clone", "--quiet", "--no-checkout", src, dest]);
+  let hasOriginMain = true;
+  try {
+    git(["rev-parse", "--verify", "--quiet", "refs/remotes/origin/main"], src);
+  } catch {
+    hasOriginMain = false;
+  }
+  if (hasOriginMain) git(["fetch", "--quiet", src, "+refs/remotes/origin/main:refs/remotes/origin/main"], dest);
   git(["checkout", "--quiet", "--detach", rev], dest);
   return dest;
 }
