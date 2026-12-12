@@ -9,6 +9,18 @@ created-at: "2026-07-12T20:53:58-0400"
 updated-at: "2026-12-08T21:00:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-12-plugin-model-refresh"
+    type: feat
+    status: landed
+    detail: "Bump plugins 2d93cd27 and cli 34f085b. Plugins: refresh LLM model catalogs from live 2026-12-12 lists: Ollama 22 to 27, OpenAI adds gpt-6.3-astra, Zen 87 to 118, Cursor static catalog 460 to 540, OpenRouter ling flash swap, Wafer 13 to 14 with Ergo. Anthropic 14, HuggingFace curated 8, Meta 14, Grok 13, Antigravity 23, Go 32, Generic runtime only. Gate: plugins bun run check exit 0, 10599 pass."
+  - id: "2026-12-12-cli-queue-decoration"
+    type: fix
+    status: landed
+    detail: "Bump cli 34f085b. Removed the 2-space left margin from the queue decoration block so the header, item rows, selected row, overflow tail, navigation elision rows, and hint row align at column 0. Gate: cli bun run check exit 0, 5573 pass."
+  - id: "2026-12-12-task-tui-spacing"
+    type: fix
+    status: landed
+    detail: "Bump plugins 3946bb63. Removed extra leading spaces from top-level rows, subtask rows, empty list hint, and closer footer in ma-tasks-plugin/lib/render.ts so content starts one space after the tool chrome in both renderToolDisplay and renderBlock. Gate: plugins typecheck, oxlint, biome, ste:gate, 10599 pass, exit 0."
   - id: "2026-12-08-cli-layout-timing-flake"
     type: test
     status: landed
