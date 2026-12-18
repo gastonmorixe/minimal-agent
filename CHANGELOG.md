@@ -6,9 +6,17 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-08T21:00:00-0500"
+updated-at: "2026-12-18T17:15:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-18-cli-provider-session-prime"
+    type: fix
+    status: landed
+    detail: "Bump cli c6133c5. startProviderWarmups and the live target switch now pass providerId to primeProviderSessionInfo, so a model id shadowed by a later plugin primes the selected provider. startProviderWarmups returns its promise and main.ts marks it with void. Gate: cli bun run check exit 0, 5626 pass, 7 skip."
+  - id: "2026-12-18-plugins-catalog-and-skill-tools"
+    type: feat
+    status: landed
+    detail: "Bump plugins c84617d0. Two commits. 84260302: antigravity and wafer model catalog refresh from live 2026-12-12 lists (antigravity adds gemini-nano-banana-3 with image caps, wafer 14 to 13 models, Kimi context and microcent prices). c84617d0: ma-skills-plugin exposes skill tools from bundled scripts/register.ts. Gate: plugins bun run check exit 0, 10769 pass, 31 skip."
   - id: "2026-12-12-plugin-model-refresh"
     type: feat
     status: landed
@@ -143,10 +151,10 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 `bun run pins:mains` rewrites only the SHAs on these lines.
 
 <!-- pin-approvals:start -->
-- Approved: `minimal-agent-core` at `f3c4f73bbd4e65f6ea96b902401e211820938a9c` (lead, decision 20).
-- Approved: `minimal-agent-plugins` at `2302ac19a42001dd701041ebe29fa159e9eba1bb` (lead, decision 20).
-- Approved: `minimal-agent-cli` at `833796f8a520378dc5c16d8231f85ef3cac6e39f` (lead, decision 20).
-- Approved: `minimal-agent-web` at `1b4971597ad3764dd67bb9df54d6e336f34a2f5d` (lead, decision 20).
+- Approved: `minimal-agent-core` at `b145e00923a1953265665ad35ca68aac8213e4d2` (lead, decision 20).
+- Approved: `minimal-agent-plugins` at `c84617d0885822441640a9b5a2140f6ccb828cce` (lead, decision 20).
+- Approved: `minimal-agent-cli` at `c6133c5eff3ee344088d077b13aebe222579d56a` (lead, decision 20).
+- Approved: `minimal-agent-web` at `0fa2898b6dccec748c0a3225a24976b2e7b2e543` (lead, decision 20).
 - Approved: `minimal-agent-config` at `f5d11c0f9b5f95f5bdc9d50b6cfd8bc32f9a74eb` (lead, decision 20).
 <!-- pin-approvals:end -->
 
