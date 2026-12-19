@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-18T17:15:00-0500"
+updated-at: "2026-12-19T07:45:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-19-ambiguous-session-prefix"
+    type: fix
+    status: landed
+    detail: "Bump core 4fe915b2, cli 790e310, plugins 51899461 (pins only) and web e353bcf (pins only). --resume <prefix> printed 'no saved sessions found to --resume last' when more than one saved session started with the prefix, for example a session and its -backup-01 copy. Cause: the cli treated the null of core resolveSessionTarget (ambiguous prefix, or no session for last) as one case. Core adds matchSidPrefix and matchSessionTarget, which return resolved, ambiguous (with the records) or none. The old functions keep their behavior. Cli: --resume, --resume-same-sid and --dump print the prefix, the count and the full ids, with (backup) after a backup. Tests red before the fix (resume-stream-json e2e, dump e2e). Core 2842de08 also adds a missing await in bounded-drain.test.ts: oxlint no-floating-promises failed the core lint step on a fresh install and the umbrella CI check job at c58cb7d. Gates, each exit 0: core 6538 pass, cli 5632 pass, plugins 10769 pass, web 277 pass and 16 e2e. Core pin moved in plugins, cli and web"
   - id: "2026-12-18-cli-provider-session-prime"
     type: fix
     status: landed
@@ -151,10 +155,10 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 `bun run pins:mains` rewrites only the SHAs on these lines.
 
 <!-- pin-approvals:start -->
-- Approved: `minimal-agent-core` at `b145e00923a1953265665ad35ca68aac8213e4d2` (lead, decision 20).
-- Approved: `minimal-agent-plugins` at `c84617d0885822441640a9b5a2140f6ccb828cce` (lead, decision 20).
-- Approved: `minimal-agent-cli` at `c6133c5eff3ee344088d077b13aebe222579d56a` (lead, decision 20).
-- Approved: `minimal-agent-web` at `0fa2898b6dccec748c0a3225a24976b2e7b2e543` (lead, decision 20).
+- Approved: `minimal-agent-core` at `4fe915b2c3a4b050a3af7bb96f93b76919421fcd` (lead, decision 20).
+- Approved: `minimal-agent-plugins` at `518994619ca0a136a0b05214438512f87e81d139` (lead, decision 20).
+- Approved: `minimal-agent-cli` at `790e3100427c0ff23ac94f3480db0ef2aca9df2d` (lead, decision 20).
+- Approved: `minimal-agent-web` at `e353bcfda8b21461e1bce39595ec670083104eae` (lead, decision 20).
 - Approved: `minimal-agent-config` at `f5d11c0f9b5f95f5bdc9d50b6cfd8bc32f9a74eb` (lead, decision 20).
 <!-- pin-approvals:end -->
 
