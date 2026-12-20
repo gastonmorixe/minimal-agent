@@ -11,7 +11,7 @@
   },
   "type": "module",
   "workspaces": [
-    "minimal-agent-{core,plugins,cli,web,config}",
+    "minimal-agent-{core,plugins,cli,web,config,delta-proxy}",
     "minimal-agent-core/tools/*",
     "minimal-agent-plugins/ma-*",
     "minimal-agent-web/{app,server}"

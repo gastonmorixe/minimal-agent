@@ -18,3 +18,7 @@
 	path = minimal-agent-config
 	url = https://github.com/gastonmorixe/minimal-agent-config.git
 	branch = main
+[submodule "minimal-agent-delta-proxy"]
+	path = minimal-agent-delta-proxy
+	url = https://github.com/gastonmorixe/minimal-agent-delta-proxy.git
+	branch = main
