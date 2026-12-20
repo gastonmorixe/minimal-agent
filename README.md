@@ -252,7 +252,7 @@ To work on a second branch at the same time, make a full worktree:
 
 ```bash
 bun run worktree:new my-fix     # ../<this checkout>_WT-my-fix, umbrella branch my-fix, from origin/main
-bun run worktree:rm my-fix      # remove it; stops when it holds work that is nowhere else
+bun run worktree:rm my-fix      # remove it. It stops when it holds work that is nowhere else
 ```
 
 `worktree:new` makes the umbrella worktree, checks out every submodule in it
@@ -399,7 +399,7 @@ are for the second column:
 | | Inside the umbrella | A standalone clone of one repo |
 | --- | --- | --- |
 | Install that runs | the root install, from any directory | that repo's own install |
-| Lockfile | the root `bun.lock` (gitignored) | the repo's `bun.lock` (committed in core, cli and web; ignored in plugins) |
+| Lockfile | the root `bun.lock` (gitignored) | the repo's `bun.lock` (committed in core, cli and web. Ignored in plugins) |
 | `overrides` and `catalog` | the root ones only | the repo's own |
 | `@minimal-agent/core` | the local checkout | the core pin |
 | `@minimal-agent/config` | the config pin (no override) | the config pin |
@@ -546,6 +546,7 @@ still takes precedence, the same as a run from source.
 - Terminal host: [minimal-agent-cli](https://github.com/gastonmorixe/minimal-agent-cli)
 - Web app: [minimal-agent-web](https://github.com/gastonmorixe/minimal-agent-web)
 - Shared tool config: [minimal-agent-config](https://github.com/gastonmorixe/minimal-agent-config)
+- Delta proxy: [minimal-agent-delta-proxy](https://github.com/gastonmorixe/minimal-agent-delta-proxy). The CLI reaches it with the `--proxy-speedup-*` flags (see [minimal-agent-cli](https://github.com/gastonmorixe/minimal-agent-cli#delta-proxy)).
 
 ## Versioning
 
@@ -568,7 +569,7 @@ Orientation for automated assistants working in this tree:
 
 ## License
 
-Copyright (c) 2025–2026 Gaston Morixe. All rights reserved.
+Copyright (c) 2025-2026 Gaston Morixe. All rights reserved.
 
 This software is proprietary and confidential. No license is granted to use,
 copy, modify, merge, publish, distribute, sublicense, or sell copies of the
