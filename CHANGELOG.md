@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-19T07:45:00-0500"
+updated-at: "2026-12-20T08:57:09-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-20-subagent-unclamped-tools"
+    type: feat
+    status: unreleased
+    detail: "Add opt-in role tool lists independent of the lead on spawn and resume. Refresh the core pin in plugins, CLI and web."
   - id: "2026-12-19-ambiguous-session-prefix"
     type: fix
     status: landed
@@ -163,6 +167,11 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 <!-- pin-approvals:end -->
 
 ### Added
+
+2026-12-20: The [CLI](./minimal-agent-cli/README.md) adds `--subagent-unclamped-tools`.
+On spawn and resume, a sub-agent can use its role's full tool list, including tools
+that the lead cannot use. The default limits stay in effect unless you opt in.
+Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 - 2026-11-18: **`bun run pins:config`** moves the `@minimal-agent/config` pin
   of core, plugins and cli to the config gitlink (or to a given commit), and

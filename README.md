@@ -17,7 +17,7 @@
    <a href="https://github.com/user-attachments/assets/e724a2d9-a92a-4053-a2e5-ee40c3d4c8f6"><img width="33%" alt="minimal-agent parallel tools web search" src="https://github.com/user-attachments/assets/e724a2d9-a92a-4053-a2e5-ee40c3d4c8f6" /></a>
 </p>
 
-Umbrella repository for five first-party trees: four product repos plus a shared config repo. They are pinned together with **git submodules**, and one Bun workspace runs over them.
+This umbrella repository tracks [six submodules](./.gitmodules) in one Bun workspace.
 
 | Path                                                  | Repository                                                                                    | Branch |
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------ |
@@ -26,19 +26,26 @@ Umbrella repository for five first-party trees: four product repos plus a shared
 | [`minimal-agent-cli/`](./minimal-agent-cli)           | [`gastonmorixe/minimal-agent-cli`](https://github.com/gastonmorixe/minimal-agent-cli)         | `main` |
 | [`minimal-agent-web/`](./minimal-agent-web)           | [`gastonmorixe/minimal-agent-web`](https://github.com/gastonmorixe/minimal-agent-web)         | `main` |
 | [`minimal-agent-config/`](./minimal-agent-config)     | [`gastonmorixe/minimal-agent-config`](https://github.com/gastonmorixe/minimal-agent-config)   | `main` |
+| [`minimal-agent-delta-proxy/`](./minimal-agent-delta-proxy) | [`gastonmorixe/minimal-agent-delta-proxy`](https://github.com/gastonmorixe/minimal-agent-delta-proxy) | `main` |
 
-Each submodule keeps its own history, CI, and release surface. This repository records which commits belong together, and links them for development.
+## Sub-agent tools
+
+By default, the lead limits each sub-agent's role tools to tools the lead can use.
+To use the full role list on spawn and resume, start the [CLI](./minimal-agent-cli/README.md)
+with `--subagent-unclamped-tools` or set `MINIMAL_AGENT_SUBAGENT_UNCLAMPED_TOOLS=1`.
+Use `--no-subagent-unclamped-tools` to restore the default. Roles without a tool
+list still inherit the lead's limits. The report tool stays available.
+
+> **Warning:** With this option, a role can use tools the lead excludes, even with `--no-tools`.
 
 ## How it fits together
 
-Three facts explain the rest of this page.
-
-1. **There are six git repositories.** This one (the umbrella) and the five
+1. **There are seven git repositories.** This one (the umbrella) and the six
    submodules. The umbrella does not hold their files. For each submodule it
    records one commit SHA, called a **gitlink**.
-   `git clone --recurse-submodules` checks out those five commits.
+   `git clone --recurse-submodules` checks out those six commits.
 2. **There is one Bun install.** The root `package.json` is a Bun workspace
-   over the five submodules. One `bun install` at the root links the local
+   over the six submodules. One `bun install` at the root links the local
    `minimal-agent-core/` folder into plugins, cli and web. An edit in core is
    live in all three at once.
 3. **A pin is a record, not a dev step.** A pin says "this commit goes with
@@ -54,6 +61,7 @@ minimal-agent/                 # the umbrella: one gitlink per submodule
 ├── minimal-agent-cli/         # terminal client and the `minimal-agent` bin
 ├── minimal-agent-web/         # Bun server + Vite/React frontend over core
 ├── minimal-agent-config/      # shared Biome, oxlint and tsconfig bases
+├── minimal-agent-delta-proxy/ # delta proxy
 ├── package.json               # workspace root, tool catalog, scripts
 └── scripts/                   # pin, catalog, worktree and version scripts
 ```
@@ -370,12 +378,12 @@ with no prompt. Commit your work on a branch in each of them first.
 The root `package.json` is a Bun workspace root. Three keys do the work:
 
 ```jsonc
-"workspaces": ["minimal-agent-{core,plugins,cli,web,config}", "minimal-agent-plugins/ma-*", ...],
+"workspaces": ["minimal-agent-{core,plugins,cli,web,config,delta-proxy}", "minimal-agent-plugins/ma-*", ...],
 "overrides": { "@minimal-agent/core": "workspace:*", "@types/node": "^26", "brace-expansion": "^5.0.6" },
 "catalog": { "@biomejs/biome": "2.6.6", "oxlint": "1.92.0", ... }
 ```
 
-- `workspaces` lists the five submodules by name, and globs their members.
+- `workspaces` lists the six submodules by name, and globs their members.
 - `overrides` replaces every `@minimal-agent/core` declaration with the local
   directory. That is why edits show without a re-pin. Bun reads `overrides`
   only from the root of an install, so the root also repeats the version
