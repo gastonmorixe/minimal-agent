@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-20T08:57:09-0500"
+updated-at: "2026-12-22T15:07:31-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-22-child-launches"
+    type: fix
+    status: unreleased
+    detail: "Pin core 9bde081 in plugins, CLI and web to restore child launches after Bun upgrades. Include ChromeCDP headless discovery and reconnect from 682d141."
   - id: "2026-12-20-subagent-unclamped-tools"
     type: feat
     status: unreleased
@@ -364,6 +368,9 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-22: Plugins, CLI and web now use core `9bde081` to recover child
+  process launches after a Bun upgrade. ChromeCDP can now find headless
+  Chrome and reconnect on demand.
 - 2026-12-08: **Umbrella CI failed in most runs on a cli timing test.** The
   shell layout test timed one layout of a 128 KB input against 50 ms, and a
   busy CI runner took up to 169 ms. The web gate was then skipped. Now the
