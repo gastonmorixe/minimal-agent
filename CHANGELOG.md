@@ -9,6 +9,10 @@ created-at: "2026-07-12T20:53:58-0400"
 updated-at: "2026-12-23T22:02:33-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-thinking-history-keep-phase-2"
+    type: feat
+    status: landed
+    detail: "Bump core 3b065683 and plugins 54e39f25 (cli d245b1db, web 3c118bb7; plus one core pin refresh commit in each of plugins, cli and web in the landing; todo 008). Phase 2 of thinking-cache stability. The default stays strip: keep requires the explicit Capabilities.thinkingHistoryKeep flag (with priorThinking keep-all and explicit cache markers), and every other model stays on strip. ThinkingPolicyRecord persists mode, ladderStep, reason, reprobeAfterCompactions, compactionsSinceLatch, keepFromAssistantIndex and ladder retry state (ladderRetryCount, nextLadderRetryAt, ladderRetryDelayMs, ladderRetryLimitReached) across save, resume and fork; a strip-to-keep resume removes prior assistant thinking once at that boundary, and a session that ran in keep before gets a cleaned policy record in strip. Remote compaction sends no thinking or redacted_thinking blocks; a turn that has only thinking gets the text block "(thinking omitted)" (in keep and in strip). A rejected kept history steps down the bounded ladder keep -> strip -> strip_all with at most 2 resends per turn and req.thinking unchanged; StreamedResponse.thinkingStripped latches a provider-side strip; post-compaction re-probes back off exponentially (cap 64). After strip_all exhaustion, automatic ladder retries wait 30 s, 2 min, 10 min, then 30 min (limit 4) and start each retry from strip; the schedule and count are saved across a restart, one retrying status event with a 30 s heartbeat runs during each wait, a target switch or an abort ends the wait and gives the attempt back, and after the fourth retry the turn pauses waiting with the pause error text saying that automatic retries are exhausted. Plugins add the explicit 5.x allowlist, tag message_start with thinkingStripped on the withoutThinkingBlocks heal (no plugin latch), let sub-agents inherit strip from a failure-latched lead, and load on a core that has no lastThinkingPolicy export. strip mode never starts the ladder. Open: the live keep test; todo 010 stays blocked by 008."
   - id: "2026-12-23-complete-reply-kept"
     type: fix
     status: landed
@@ -320,6 +324,15 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 
 ### Added
 
+- 2026-12-23: **Thinking-history keep mode and bounded self-healing (Phase 2,
+  todo 008).** Bump core `3b065683` and plugins `54e39f25` (cli `d245b1db`, web `3c118bb7`),
+  plus one core pin refresh commit in each of plugins, cli and web at the landing.
+  Core gates `keep` behind `Capabilities.thinkingHistoryKeep`, persists
+  `ThinkingPolicyRecord` across resume/fork, drops thinking in compaction (a turn with only
+  thinking becomes "(thinking omitted)"), adds the bounded `keep -> strip -> strip_all` ladder
+  and automatic post-`strip_all` retries (30 s, 2 m, 10 m, 30 m, then a pause; persisted
+  across a restart; heartbeat during the wait; a target switch or abort gives the attempt
+  back). `strip` stays default and never starts the ladder. Open: the live keep test.
 - 2026-12-23: **Cache misses are sorted by cause and reported in one summary
   per session.** The warning of each turn becomes a summary notice, loud only
   when the miss is ours and the cost is real (core `f759ff35`, plugins

@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T21:57:22-0500"
-updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
+updated-at: "2026-12-23T22:08:02-0500"
+updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -95,6 +95,11 @@ log: # oldest first, add new entries at the end
     sid: "c45d3426-7132-4149-bff9-51bea2746097"
     change: updated
     summary: "005 done again after review B (core c7a10724, plugins 9c9eead7). Added 014."
+  - at: "2026-12-23T22:08:02-0500"
+    session: James
+    sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
+    change: updated
+    summary: "Added 015 (a failed partial session write can swallow the next record). 008 Phase 2 landed; the live keep test is open, so 008 stays in progress. Next number 016."
 ---
 
 # Todos
@@ -110,15 +115,16 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [005](005-reply-complete-connection-open.md) | Complete reply on an open connection can be billed two times | finding | P2 | done, core `c7a10724`, plugins `9c9eead7` |
 | [006](006-delta-proxy-save-latency.md) | Faster session saves in delta-proxy | performance | P3 | done, delta-proxy `613ade8` |
 | [007](007-client-cancels-at-17-seconds.md) | Find the source of client cancels at 17.8 seconds | finding | P2 | done, core `06d69160` |
-| [008](008-thinking-keep-mode.md) | Keep thinking blocks, as an opt-in mode that heals itself | proposal | P2 | in progress, James |
+| [008](008-thinking-keep-mode.md) | Keep thinking blocks, as an opt-in mode that heals itself | proposal | P2 | in progress, James (Phase 2 landed; live keep test open) |
 | [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | done, core `f759ff35`, plugins `0526e94d`, cli `6d29f5b` |
 | [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | blocked by 008, 009 |
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | done, plugins `5e25a37` |
 | [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
 | [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | done, delta-proxy `25965cd` |
 | [014](014-delta-proxy-upstream-eof.md) | delta-proxy waits for the upstream to close before it saves a turn | finding | P3 | open |
+| [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | open |
 
-Next number: **015**
+Next number: **016**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 

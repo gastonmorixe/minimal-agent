@@ -12,8 +12,8 @@ source: "Author of the spec."
 note: "Phase 2 of the thinking and cache work."
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T19:37:52-0500"
-updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
+updated-at: "2026-12-23T22:15:44-0500"
+updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -31,6 +31,16 @@ log: # oldest first, add new entries at the end
     sid: "c45d3426-7132-4149-bff9-51bea2746097"
     change: updated
     summary: "Added the Progress section: what is built in James's worktree, the findings of the reviews and live probes, and why it is not in main yet. Lead session of the work (continues Veronica 8232d9ac)."
+  - at: "2026-12-23T17:28:44-0500"
+    session: James
+    sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
+    change: updated
+    summary: "Added Phase 2 changelog entries in core, plugins and the umbrella; status stays in-progress until landing."
+  - at: "2026-12-23T22:07:56-0500"
+    session: James
+    sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
+    change: updated
+    summary: "Phase 2 landed (core 3b065683, plugins 54e39f25, cli d245b1db, web 3c118bb7). Rewrote Progress for the landed state; the live keep test is open, so status stays in-progress."
 ---
 
 # 008: Keep thinking blocks, as an opt-in mode that heals itself
@@ -55,29 +65,33 @@ A removed block must never come back, and no block between two kept blocks can b
 - Each step of the ladder has a fault test with a real error body. The loop continues, and the next request is legal.
 - Tests cover resume, fork, a session from strip mode, and the compaction request.
 
-## Progress (2026-12-23 19:37 EST)
+## Progress (2026-12-23 22:07 EST)
 
-Not in main. All work is local in the worktree `ma_WT-thinking-cache-p2` (branch `thinking-cache-p2`), rebased on umbrella `8e8f289`. Nothing is pushed.
+Landed in the umbrella as todo 008 Phase 2. Built and tested; the live keep test is open.
 
-Built (core 9 commits, plugins 5, cli 1):
+Landed:
+- Core `3b065683`, plugins `54e39f25`, cli `d245b1db`, web `3c118bb7`. Each of plugins, cli and web also gets one core pin refresh commit on top (listed below when the landing commit is made).
+- Root `bun run check` on these commits: exit 0 (core 7034 pass / 6 skip, plugins 11564 pass / 32 skip, cli 5779 pass / 7 skip, web 281 pass and 16 Playwright e2e pass; 0 fail everywhere).
 
-- Version gate: capability `thinkingHistoryKeep`, true only on the explicit 5.x caps objects. Ad-hoc or unknown model ids and Fable 5 / 5.1 get false.
-- Compaction requests send no `thinking` and no `redacted_thinking` blocks, and no empty text block.
-- A `thinking_policy` session record. Resume, fork and sub-agent start restore it. The strip-to-keep cut is saved as `keepFromAssistantIndex` and reset on compaction, rewind and history edit.
+Built (what is in the landed commits):
+
+- Version gate: capability `thinkingHistoryKeep`, true only on the explicit 5.x caps objects. Ad-hoc or unknown model ids and Fable 5 / 5.1 get false. The default stays `strip`; `keep` is opt-in only.
+- Compaction requests send no `thinking` and no `redacted_thinking` blocks. A turn that has only thinking gets the text block "(thinking omitted)" (in keep and in strip).
+- A `thinking_policy` session record. Resume, fork and sub-agent start restore it. The strip-to-keep cut is saved as `keepFromAssistantIndex` and reset on compaction, rewind and history edit. A session that ran in keep before gets a cleaned policy record in strip.
 - The plugin strip heal sends a `thinkingStripped` signal. Only core latches strip (reason `provider-healed`) and saves it.
 - Ladder: keep, then strip, then strip_all, then pause. At most one resend per step (2 per turn). One record and one `cache.thinking-fallback` event per step. It runs only in keep mode and never changes the request `thinking` field.
-- Re-probe of keep after a compaction, with a doubling wait.
-- Automatic retry after the strip_all pause: 30 s, 2 m, 10 m, cap 30 m, 4 tries, saved across a restart.
+- Re-probe of keep after a compaction, with a doubling wait (cap 64).
+- Automatic retry after the strip_all pause: 30 s, 2 m, 10 m, 30 m (cap 30 m, limit 4), each starting from strip. The schedule and the count are saved across a restart. One `retrying` status event per wait with a 30 s heartbeat. A target switch or an abort ends the wait and gives the attempt back. After the fourth retry the turn pauses waiting with the error text saying that automatic retries are exhausted.
+- The sub-agents plugin loads on an older core that has no `lastThinkingPolicy` export, and inherits strip from a failure-latched lead.
+
+Reviews: A25 (FAIL on 4 points), round 2 (state FAIL / loop FAIL, 1 blocker: no heartbeat during the ladder wait), round 3 PASS on core 3932a30b + af44b84f; fixes are in the landed commits. Known accepted changes: remote compaction sends "(thinking omitted)" for a turn that has only thinking; a session that ran in keep before gets a cleaned policy record in strip.
 
 Live probes (Opus 5.6 and 5.5, adaptive thinking): `thinking: {type: "disabled"}` is a 400 on 5.6, so the ladder never turns thinking off. Removing all thinking, also before a `tool_use`, is a 200 on 5.5 and 5.6. The real 400 bodies (bad signature, missing signature, bad `redacted_thinking` data) are test fixtures.
 
-Why it is not in main:
+Open: the live keep test (phase 2 keep run against strip on the same commit). `anthropic-plan-oauth-4` is at its 5-hour limit until about 04:50 UTC; oauth-3 has an expired refresh token; oauth-1 and oauth-2 give 403. Plan: `/tmp/phase2-live-keep-plan.md` (local, not in git) and analyzer `/tmp/phase2-live-analyze.py`. Run it after the landing.
 
-1. The last review (A25) failed the automatic retry on four points. An abort during the wait burns one try. The pause text shows the raw error, not "automatic retries exhausted". The wait is not clamped, so a clock jump can wait for days or skip the wait. A budget reset does not clear the saved retry time.
-2. Fixing them put `agent-core.ts` at 831 lines. The limit is 810, so code must move to a helper first.
-3. Each umbrella landing by another session means a new rebase, a new full gate and a wait for CI.
-4. The live keep run is blocked: `anthropic-plan-oauth-4` is at its 5-hour limit until about 04:50 UTC, oauth-3 has an expired refresh token, oauth-1 and oauth-2 give 403. This does not block the landing: keep stays opt-in, and the default strip path was tested live in phase 1. The live run is a report after the landing.
+Not tested: the live keep run itself (no free credential yet). Todo 010 stays blocked by 008 (and 009); 008 is marked done only after the live keep test passes.
 
-Next: fix the four points and the line limit, one more review, the full root gate, then land (core, `pins:core`, plugins, cli, web, umbrella). Then the live keep run and the resume of a strip session under keep.
+New finding while building: todo 015 (a failed partial write in `session-store.ts` can join the next record to the torn line; older than Phase 2).
 
 The full spec is in the local research folder `research/20261223T195500Z-8232d9ac-thinking-cache/` (`SPEC.md` and `FINDINGS.md`). That folder is not in git.
