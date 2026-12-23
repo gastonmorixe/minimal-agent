@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T17:05:47-0500"
-updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+updated-at: "2026-12-23T17:23:35-0500"
+updated-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -25,6 +25,11 @@ log: # oldest first, add new entries at the end
     sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
     change: metadata
     summary: "Added frontmatter with a session log to all todo files, and the rules for it. Set 002 to in progress, Amy."
+  - at: "2026-12-23T17:23:35-0500"
+    session: Sergio
+    sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf"
+    change: created
+    summary: "Added 011: a project skill runs its register.ts at session start."
 ---
 
 # Todos
@@ -43,8 +48,9 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [008](008-thinking-keep-mode.md) | Keep thinking blocks, as an opt-in mode that heals itself | proposal | P2 | in progress, James |
 | [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | open |
 | [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | blocked by 008, 009 |
+| [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | open |
 
-Next number: **011**
+Next number: **012**
 
 Priorities: P1 = security or data loss, do it first. P2 = costs money or stops work. P3 = improvement.
 
