@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T14:54:59-0500"
+updated-at: "2026-12-23T15:19:35-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-acp-cancel-test-race"
+    type: test
+    status: landed
+    detail: "Bump plugins 1ad79ce5 (ma-acp-plugin, test only). The ACP e2e case (h) cancels the second turn only when its tool runs. Before, a second answer that came 25 ms late or more gave usage 0/0/0 and failed umbrella CI. No product code, core pin or bun.lock change."
   - id: "2026-12-23-delta-client-resume"
     type: fix
     status: landed
@@ -401,6 +405,10 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-23: **An ACP end-to-end test failed when a mock answer came late.**
+  The test cancelled the second turn before its answer was complete, so the
+  usage was 0. It now waits until the tool of that turn runs (plugins
+  `1ad79ce5`, test only).
 - 2026-12-23: **The delta proxy client could continue from a history that
   differs from its own.** With broken or empty tool arguments, or a changed
   image `detail`, the provider got the version that the proxy had stored. The
