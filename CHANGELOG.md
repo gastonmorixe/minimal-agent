@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T15:35:24-0500"
+updated-at: "2026-12-23T15:44:58-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-system-cache-marker-cap-2"
+    type: feat
+    status: landed
+    detail: "Bump core 04a32b4a, plugins ee40a04d (also carries ACP test hardening 7ff3ad72), cli 98a7839 and web 34198d2. buildAgentSystemBody emits at most 2 system cache_control markers (global instructions + single per-session marker on the last per-session block), so the F1 rolling message anchor reaches the API within the 4-breakpoint limit (2 system + anchor + tail = 4). Regenerated 57 plugins request goldens and added narrow allow-rule isAfterInstructionsMarkerRemoval. Full root bun run check exit 0."
   - id: "2026-12-23-delta-proxy-020"
     type: feat
     status: landed
@@ -197,6 +201,15 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 - Approved: `minimal-agent-web` at `e353bcfda8b21461e1bce39595ec670083104eae` (lead, decision 20).
 - Approved: `minimal-agent-config` at `f5d11c0f9b5f95f5bdc9d50b6cfd8bc32f9a74eb` (lead, decision 20).
 <!-- pin-approvals:end -->
+
+### Changed
+
+- 2026-12-23: **System prompt cache markers capped at 2 (Phase 1 anchor fix).**
+  `buildAgentSystemBody` keeps the global marker on `instructions` and puts the
+  single per-session marker only on the last per-session block (`sessionContext`
+  when present, else `afterInstructions`), freeing slot 3 so the F1 rolling
+  message anchor reaches the API (`2 + anchor + tail = 4`). Also bumps plugins
+  to include ACP cancel test hardening (`7ff3ad72`) and updated request goldens.
 
 ### Added
 
