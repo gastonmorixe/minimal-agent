@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T15:44:58-0500"
+updated-at: "2026-12-23T15:51:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-bun-isolation-flags"
+    type: fix
+    status: landed
+    detail: "Security. Bump core 59907e79, plugins 08cd39e0, cli 6a16d7c6 and web a40cce1c. A start from source gives Bun --config=/dev/null, --no-env-file, --no-install and --tsconfig-override=/dev/null (core BUN_ISOLATION_FLAGS), so the tsconfig.json, jsconfig.json, bunfig.toml and .env of the start folder do not run code or set env variables before our script. Covers ma, the shebangs, sub-agents, background jobs, plugin scripts and web workers. Known limits: bun <path>/src/index.ts without the flags, and project plugins in <cwd>/.agents/minimal-agent/plugins, which still load with no trust prompt."
   - id: "2026-12-23-system-cache-marker-cap-2"
     type: feat
     status: landed
@@ -201,6 +205,16 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 - Approved: `minimal-agent-web` at `e353bcfda8b21461e1bce39595ec670083104eae` (lead, decision 20).
 - Approved: `minimal-agent-config` at `f5d11c0f9b5f95f5bdc9d50b6cfd8bc32f9a74eb` (lead, decision 20).
 <!-- pin-approvals:end -->
+
+### Security
+
+- 2026-12-23: **Bun does not run project code before Minimal Agent starts from
+  source.** Core exports `BUN_ISOLATION_FLAGS`. `ma`, the shebangs, sub-agents,
+  background jobs, plugin scripts and web workers use the flags. Before, a
+  `tsconfig.json`, `jsconfig.json` or `bunfig.toml` in the start folder could
+  run its code with no trust prompt. This does not make an untrusted folder
+  safe: plugins in `<cwd>/.agents/minimal-agent/plugins` still load with no
+  trust prompt.
 
 ### Changed
 
