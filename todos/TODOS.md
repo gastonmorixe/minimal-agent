@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T17:23:35-0500"
-updated-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
+updated-at: "2026-12-23T17:27:29-0500"
+updated-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -30,6 +30,11 @@ log: # oldest first, add new entries at the end
     sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf"
     change: created
     summary: "Added 011: a project skill runs its register.ts at session start."
+  - at: "2026-12-23T17:27:29-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: updated
+    summary: "Set 002 to done (plugins 436e1951). The question of the tools of the project stays open in 002."
 ---
 
 # Todos
@@ -39,7 +44,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | No. | Todo | Type | Priority | Status |
 | --- | --- | --- | --- | --- |
 | [001](001-project-plugin-trust.md) | Ask for trust before project plugins load | security | P1 | done, core `cfd992e2`, cli `12712641`, web `baa8de39` |
-| [002](002-diagnostics-loads-project-typescript.md) | Diagnostics plugin runs the TypeScript package of the project | security | P1 | in progress, Amy |
+| [002](002-diagnostics-loads-project-typescript.md) | Diagnostics plugin runs the TypeScript package of the project | security | P1 | done, plugins `436e1951` |
 | [003](003-plugin-subprocess-bun-isolation.md) | Isolate the Bun subprocesses of plugins from the project | security | P2 | open |
 | [004](004-limit-unknown-provider-error-retries.md) | Limit the retries of unknown provider errors | finding | P2 | open |
 | [005](005-reply-complete-connection-open.md) | Complete reply on an open connection can be billed two times | finding | P2 | open |

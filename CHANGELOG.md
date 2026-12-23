@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T16:27:49-0500"
+updated-at: "2026-12-23T17:27:29-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-diagnostics-no-project-typescript"
+    type: security
+    status: landed
+    detail: "Bump plugins 436e1951 (todo 002). ma-diagnostics-plugin no longer loads the typescript package of the project into the agent process after a TypeScript edit. The tsconfig scope check now reads tsconfig.json itself, with the files/include/exclude rules of tsc 7 (not extends). A crafted pattern cannot delay it. Reviewed by Sergio. Same open item in 002 remains: diagnostics starts node_modules/.bin tools of the project after an edit, with no question."
   - id: "2026-12-23-project-plugin-trust"
     type: security
     status: landed
