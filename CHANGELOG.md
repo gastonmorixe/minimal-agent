@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T13:54:36-0500"
+updated-at: "2026-12-23T14:54:59-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-delta-client-resume"
+    type: fix
+    status: landed
+    detail: "Bump plugins 68313fd7 (ma-llm-generic-endpoint-plugin). Before a delta resume, the client compares tool names, parsed arguments and all image fields with what the proxy stored, else it sends an earlier prefix or the full history. SSE error frames and cut streams are no longer a success. A fault after finish_reason keeps the reply. Works with delta-proxy v0.1.1 and v0.1.2. No core pin or bun.lock change."
   - id: "2026-12-23-config-event-hooks"
     type: feat
     status: landed
@@ -397,6 +401,12 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-23: **The delta proxy client could continue from a history that
+  differs from its own.** With broken or empty tool arguments, or a changed
+  image `detail`, the provider got the version that the proxy had stored. The
+  client now compares them and sends the difference again (plugins
+  `68313fd7`). It also reports an error or a cut inside a stream, and keeps a
+  reply that was complete before the fault.
 - 2026-12-23: **delta-proxy v0.1.2: cut replies are no longer saved as complete
   turns.** The proxy confirmed a turn when the upstream sent an error event
   inside a 200 stream, or closed the stream early. It now commits only after
