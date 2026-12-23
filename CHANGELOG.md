@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T13:25:00-0500"
+updated-at: "2026-12-23T13:38:03-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-delta-proxy-012"
+    type: fix
+    status: landed
+    detail: "Bump delta-proxy beaa1d8 (tag v0.1.2). A delta reply is committed only after [DONE] or a finish_reason. Before, an upstream error event in a 200 stream or a cut stream was saved as a complete turn. MAX_BODY_MB default 16 to 90, so a large session can do its full resend after a proxy restart. Gate: proxy bun run check exit 0 (71 Rust, 18 installer tests), Linux CI passed. No core pin or bun.lock change."
   - id: "2026-12-23-claude-56"
     type: feat
     status: unreleased
@@ -382,6 +386,11 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-23: **delta-proxy v0.1.2: cut replies are no longer saved as complete
+  turns.** The proxy confirmed a turn when the upstream sent an error event
+  inside a 200 stream, or closed the stream early. It now commits only after
+  `[DONE]` or a `finish_reason`. The default body limit is 90 MiB (was 16), so a
+  large session can resend its history after a proxy restart.
 - 2026-12-23: **Raw markdown fragments stayed in scrollback after the
   terminal became narrower.** mdstream kept its first width, so its live
   previews wrapped and each redraw left a fragment. The CLI now cuts each
