@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T17:27:29-0500"
-updated-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:35:11-0500"
+updated-by: { name: Debra, sid: "4233128d-0b03-4aee-a11a-5f522a671194" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -35,6 +35,11 @@ log: # oldest first, add new entries at the end
     sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
     change: updated
     summary: "Set 002 to done (plugins 436e1951). The question of the tools of the project stays open in 002."
+  - at: "2026-12-23T17:35:11-0500"
+    session: Debra
+    sid: "4233128d-0b03-4aee-a11a-5f522a671194"
+    change: updated
+    summary: "Added 012 (decision models for fast computer use) and the summary SUMMARY-computer-use.md."
 ---
 
 # Todos
@@ -54,8 +59,11 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | open |
 | [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | blocked by 008, 009 |
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | open |
+| [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
 
-Next number: **012**
+Next number: **013**
+
+Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
 Priorities: P1 = security or data loss, do it first. P2 = costs money or stops work. P3 = improvement.
 
