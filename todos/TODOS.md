@@ -4,7 +4,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 
 | No. | Todo | Type | Priority | Status |
 | --- | --- | --- | --- | --- |
-| [001](001-project-plugin-trust.md) | Ask for trust before project plugins load | security | P1 | in progress, Amy |
+| [001](001-project-plugin-trust.md) | Ask for trust before project plugins load | security | P1 | done, core `cfd992e2`, cli `12712641`, web `baa8de39` |
 | [002](002-diagnostics-loads-project-typescript.md) | Diagnostics plugin runs the TypeScript package of the project | security | P1 | open |
 | [003](003-plugin-subprocess-bun-isolation.md) | Isolate the Bun subprocesses of plugins from the project | security | P2 | open |
 | [004](004-limit-unknown-provider-error-retries.md) | Limit the retries of unknown provider errors | finding | P2 | open |

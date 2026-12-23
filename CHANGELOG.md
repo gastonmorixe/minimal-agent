@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T15:57:25-0500"
+updated-at: "2026-12-23T16:27:49-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-project-plugin-trust"
+    type: security
+    status: landed
+    detail: "Bump core cfd992e2, plugins f1ee4071, cli 12712641 and web baa8de39 (todo 001). Plugins in <cwd>/.agents/minimal-agent/plugins load only after the approval of the user. A terminal session asks, each other run skips them with one stderr line. An approval is for one real path and one content hash. New flag --trust-project-plugins (this project, one run) and env MINIMAL_AGENT_TRUST_PROJECT_PLUGINS. Gate before the pin commits: root bun run check exit 0."
   - id: "2026-12-23-delta-proxy-022"
     type: fix
     status: landed
@@ -216,6 +220,14 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 
 ### Security
 
+- 2026-12-23: **Project plugins need your approval before they load** (todo
+  001). Before, a cloned repo could run its own plugin code at startup. Now a
+  session on a terminal shows the folder and the plugin ids and asks (default
+  no), and asks again after a change in a file. A run that cannot ask (`-p`, a
+  sub-agent, web) skips plugins with no approval and writes one line to
+  stderr. `--trust-project-plugins` loads them for one run. Limit: the
+  approval does not cover files outside the plugin folder, for example the
+  `node_modules` of the project.
 - 2026-12-23: **Bun does not run project code before Minimal Agent starts from
   source.** Core exports `BUN_ISOLATION_FLAGS`. `ma`, the shebangs, sub-agents,
   background jobs, plugin scripts and web workers use the flags. Before, a

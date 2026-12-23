@@ -1,6 +1,6 @@
 # 001: Ask for trust before project plugins load
 
-- **Status:** in progress, Amy (3f90afc5)
+- **Status:** done, core `cfd992e2`, cli `12712641`, web `baa8de39` (Amy, 3f90afc5)
 - **Type:** security finding
 - **Priority:** P1
 - **Area:** cli, web, core plugin loader
@@ -8,7 +8,7 @@
 
 ## Problem
 
-Minimal Agent loads plugins from `<cwd>/.agents/minimal-agent/plugins` and does not ask first. Plugin code runs with the full rights of the user. So a start in a cloned repo can run code of the author of that repo, before the user types a prompt.
+This is the state before the fix. Minimal Agent loads plugins from `<cwd>/.agents/minimal-agent/plugins` and does not ask first. Plugin code runs with the full rights of the user. So a start in a cloned repo can run code of the author of that repo, before the user types a prompt.
 
 The project tier also has the highest precedence (project, then user, then embedded). A project plugin with the id of a first-party plugin replaces it.
 
@@ -37,7 +37,7 @@ Not tested: the compiled binary, web, ACP, sub-agents.
 
 ## Proposal
 
-The user approved this direction on 2026-12-23. The decisions below are still open.
+The user approved this direction on 2026-12-23.
 
 1. Skip project plugins until the user approves the project. The check must come before the first import or subprocess of a plugin.
 2. In the terminal, show the plugin ids and the folder, then ask. The default answer is no.
@@ -47,11 +47,11 @@ The user approved this direction on 2026-12-23. The decisions below are still op
 
 `ma-hooks-plugin` has a trust model for project hooks (`engine/trust.ts`, `--trust-hooks`, `MA_TRUST_HOOKS`). Examine it first and use the same model if possible.
 
-## Decisions to make
+## Decisions
 
-- Does a sub-agent get the approval of its lead?
-- Does a git worktree of an approved project need its own approval?
-- A plugin can import files outside its folder. A hash of the plugin folder does not cover them.
+- A sub-agent reads the same approval file and inherits the trust value of its lead. The flag trusts only the project where the run starts.
+- A git worktree is a different path, so it needs its own approval.
+- An import from outside the plugin folder is not covered, for example from the `node_modules` of the project. The CLI README says so. A manifest path outside the folder is refused.
 
 ## Done when
 
@@ -60,6 +60,10 @@ The user approved this direction on 2026-12-23. The decisions below are still op
 - An approved plugin loads, and a changed file brings the prompt back.
 - The README and the web module doc describe the new behavior.
 
-## Until then
+## Result
 
-Do not start Minimal Agent in a folder that you do not trust.
+Done on 2026-12-23. Reviewed by Sergio (0b777e51).
+
+- Automatic tests: a REPL with no terminal, `-p`, stream-json, a host mode (the route of ACP) and the web server.
+- Tested by hand on macOS before the last review fixes: the question in a terminal, and the compiled binary with a sub-agent.
+- Not tested: a real ACP client, and Linux by hand.

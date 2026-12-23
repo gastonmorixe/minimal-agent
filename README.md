@@ -501,6 +501,10 @@ The CLI loads it with no symlink and does not clone the plugins repo. To add a
 plugin for one project only, put or symlink the package into
 `<cwd>/.agents/minimal-agent/plugins/`.
 
+Project plugins run code with all your rights, so the CLI asks before it loads
+them and asks again after a change. A run that cannot ask skips them.
+`--trust-project-plugins` loads them for one run with no question.
+
 The CLI does not read `~/.agents/plugins/` or `<cwd>/.agents/plugins/`. If one
 holds plugin packages, the CLI prints a warning. Move those packages to
 `<cwd>/.agents/minimal-agent/plugins/`.

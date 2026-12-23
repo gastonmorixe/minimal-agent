@@ -178,6 +178,9 @@ skip themselves.
   `minimal-agent-plugins` into `~/.minimal-agent/plugins` on the first
   interactive start when that dir is empty. `MINIMAL_AGENT_NO_PLUGIN_SYNC=1`
   stops the clone. The web server never clones.
+- Project plugins load only after the user approved them (todo 001). A session
+  on a terminal asks. Each other run skips them with one stderr line, unless
+  `--trust-project-plugins` or `MINIMAL_AGENT_TRUST_PROJECT_PLUGINS=1` is set.
 - The CLI does not read `~/.agents/plugins` or `<cwd>/.agents/plugins`. If one
   holds plugin packages, the CLI prints an "ignored legacy plugin root"
   warning. It moves nothing. Move the packages to
