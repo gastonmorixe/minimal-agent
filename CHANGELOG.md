@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T13:17:58-0500"
+updated-at: "2026-12-23T13:25:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-claude-56"
+    type: feat
+    status: unreleased
+    detail: "Register Claude Opus 5.6 and Sonnet 5.6, make Opus 5.6 the anthropic default. Self-heal the 5.6 thinking-binding 400 (drop_block) and the schema_enforcement_failed stop reason (discard and bounded retry). Refresh the core pin in plugins, CLI and web."
   - id: "2026-12-23-resize-scrollback"
     type: fix
     status: unreleased
@@ -175,6 +179,12 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 <!-- pin-approvals:end -->
 
 ### Added
+
+2026-12-23: Claude Opus 5.6 and Sonnet 5.6 are in the anthropic plugin, and
+Opus 5.6 is its default model. Core and the anthropic plugin heal two new 5.6
+errors without a stop: the thinking-binding 400 (resend with `drop_block`) and
+the `schema_enforcement_failed` stop reason (discard, at most 2 retries, then
+pause). Plugins, CLI and web refresh their core pins.
 
 2026-12-20: The [CLI](./minimal-agent-cli/README.md) adds `--subagent-unclamped-tools`.
 On spawn and resume, a sub-agent can use its role's full tool list, including tools
