@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T15:19:35-0500"
+updated-at: "2026-12-23T15:35:24-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-delta-proxy-020"
+    type: feat
+    status: landed
+    detail: "Bump delta-proxy 68b34a6 (tag v0.2.0). Hybrid cache: with cache.layers ram and disk, sessions and images are also on disk and survive a restart. Off by default. The disk layer stores plaintext, 24 h after the last use by default. The monitor shows the version and commit of the server. Gate: bun run check exit 0 (200 Rust, 18 installer tests), slow tests and Linux CI passed. No core pin or bun.lock change."
   - id: "2026-12-23-acp-cancel-test-race"
     type: test
     status: landed
@@ -195,6 +199,11 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 <!-- pin-approvals:end -->
 
 ### Added
+
+- 2026-12-23: **delta-proxy v0.2.0: sessions survive a proxy restart.** A
+  hybrid cache keeps sessions and images in RAM and, when the settings select
+  it, also on disk as plaintext. A disk fault costs at most one full resend.
+  The monitor shows the version and commit of the running server.
 
 2026-12-23: Config hooks can run on plugin events. A `hooks.json` key
 `event.NAME`, for example `event.title.saved`, runs a command for each public
