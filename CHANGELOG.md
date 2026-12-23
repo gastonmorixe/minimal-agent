@@ -6,9 +6,17 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T15:51:00-0500"
+updated-at: "2026-12-23T15:57:25-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-delta-proxy-022"
+    type: fix
+    status: landed
+    detail: "Bump delta-proxy 86d7446 (v0.2.2). macOS 27 launchd changes an ExitTimeOut above 60 s to 60 s, but the proxy waited up to 120 s for active turns before it saved the cache, so launchd could kill it before the save. On macOS it now waits up to 40 s for turns and 15 s to save, and the plist has 60. Linux keeps 120 s, 15 s and 150 s. Gate: bun run check exit 0 (201 Rust, 18 installer tests), slow tests passed. No core pin or bun.lock change."
+  - id: "2026-12-23-delta-proxy-021"
+    type: fix
+    status: landed
+    detail: "Bump delta-proxy 9d6074e (tag v0.2.1). ratatui 0.29 to 0.30.2 replaces lru 0.12.5 (GHSA-rhfx-m35p-ff5j, low severity) with lru 0.18.5. Only the monitor view used lru, and it did not call the affected function. The GitHub alert is now fixed. Gate: bun run check exit 0 (200 Rust, 18 installer tests), Linux CI passed. No core pin or bun.lock change."
   - id: "2026-12-23-bun-isolation-flags"
     type: fix
     status: landed
@@ -441,6 +449,15 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-23: **delta-proxy v0.2.2: on macOS, a stop could lose the cache.**
+  macOS 27 launchd changes an `ExitTimeOut` above 60 s to 60 s, but the proxy
+  waited up to 120 s for active turns before it saved the cache. So launchd
+  could kill it before the save. On macOS it now waits up to 40 s for turns and
+  15 s to save, and the plist has 60. Linux keeps its limits.
+- 2026-12-23: **delta-proxy v0.2.1: the vulnerable `lru` crate is gone.**
+  `ratatui` 0.30.2 replaces the version that used `lru` 0.12.5
+  (GHSA-rhfx-m35p-ff5j, low severity). Only the monitor view used `lru`, and it
+  did not call the affected function.
 - 2026-12-23: **An ACP end-to-end test failed when a mock answer came late.**
   The test cancelled the second turn before its answer was complete, so the
   usage was 0. It now waits until the tool of that turn runs (plugins
