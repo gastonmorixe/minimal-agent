@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T17:47:59-0500"
+updated-at: "2026-12-23T17:56:58-0500"
 updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -45,6 +45,11 @@ log: # oldest first, add new entries at the end
     sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
     change: updated
     summary: "Set 011 to done (plugins 5e25a37)."
+  - at: "2026-12-23T17:56:58-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: updated
+    summary: "Set 004 to done (core 2e6ae2c, plugins cc041140)."
 ---
 
 # Todos
@@ -56,7 +61,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [001](001-project-plugin-trust.md) | Ask for trust before project plugins load | security | P1 | done, core `cfd992e2`, cli `12712641`, web `baa8de39` |
 | [002](002-diagnostics-loads-project-typescript.md) | Diagnostics plugin runs the TypeScript package of the project | security | P1 | done, plugins `436e1951` |
 | [003](003-plugin-subprocess-bun-isolation.md) | Isolate the Bun subprocesses of plugins from the project | security | P2 | open |
-| [004](004-limit-unknown-provider-error-retries.md) | Limit the retries of unknown provider errors | finding | P2 | open |
+| [004](004-limit-unknown-provider-error-retries.md) | Limit the retries of unknown provider errors | finding | P2 | done, core `2e6ae2c`, plugins `cc041140` |
 | [005](005-reply-complete-connection-open.md) | Complete reply on an open connection can be billed two times | finding | P2 | open |
 | [006](006-delta-proxy-save-latency.md) | Faster session saves in delta-proxy | performance | P3 | open |
 | [007](007-client-cancels-at-17-seconds.md) | Find the source of client cancels at 17.8 seconds | finding | P2 | open |

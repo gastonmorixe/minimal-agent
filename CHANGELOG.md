@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T17:47:59-0500"
+updated-at: "2026-12-23T17:56:58-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-unknown-code-retry-limit"
+    type: fix
+    status: landed
+    detail: "Core 2e6ae2c and plugins cc041140 (todo 004). A transient error that carries an unknown provider code after the provider ran stops after 3 retries with the code named, instead of retrying with no limit. Known transient faults (timeouts, 5xx, 429, overload, connection drops, proxy upstream_timeout/upstream_error) keep the unlimited retry. Core pins refreshed in plugins, cli and web. No bun.lock change other than the core pin."
   - id: "2026-12-23-skill-register-skip"
     type: security
     status: landed
@@ -468,6 +472,12 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-23: **An unknown provider error code was retried with no limit.**
+  A provider error with an unrecognized code in a stream counted as a transient
+  fault and was sent again about each minute, each time possibly billed. It now
+  stops after 3 retries with the code named. Known transient faults stay
+  unlimited (core `2e6ae2c`, plugins `cc041140`).
 
 - 2026-12-23: **A project skill could run `scripts/register.ts` in the agent
   process at session start, with no question.** The plugin approval of 001 did
