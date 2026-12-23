@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T18:36:05-0500"
-updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+updated-at: "2026-12-23T18:55:59-0500"
+updated-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -60,6 +60,16 @@ log: # oldest first, add new entries at the end
     sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
     change: updated
     summary: "Set 003 to done (core b111e6a8, plugins 5825c3ff, cli 2a85116)."
+  - at: "2026-12-23T18:11:26-0500"
+    session: Sergio
+    sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf"
+    change: started
+    summary: "Took 006 (delta-proxy save latency). Part A pushed as delta-proxy 521c134."
+  - at: "2026-12-23T18:20:30-0500"
+    session: Sergio
+    sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf"
+    change: done
+    summary: "006 part A landed (delta-proxy 613ade8). Added 013 for part B."
   - at: "2026-12-23T18:36:05-0500"
     session: Gary
     sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
@@ -78,15 +88,16 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [003](003-plugin-subprocess-bun-isolation.md) | Isolate the Bun subprocesses of plugins from the project | security | P2 | done, core `b111e6a8` |
 | [004](004-limit-unknown-provider-error-retries.md) | Limit the retries of unknown provider errors | finding | P2 | done, core `2e6ae2c`, plugins `cc041140` |
 | [005](005-reply-complete-connection-open.md) | Complete reply on an open connection can be billed two times | finding | P2 | open |
-| [006](006-delta-proxy-save-latency.md) | Faster session saves in delta-proxy | performance | P3 | open |
+| [006](006-delta-proxy-save-latency.md) | Faster session saves in delta-proxy | performance | P3 | done, delta-proxy `613ade8` |
 | [007](007-client-cancels-at-17-seconds.md) | Find the source of client cancels at 17.8 seconds | finding | P2 | done, core `06d69160` |
 | [008](008-thinking-keep-mode.md) | Keep thinking blocks, as an opt-in mode that heals itself | proposal | P2 | in progress, James |
 | [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | done, core `f759ff35`, plugins `0526e94d`, cli `6d29f5b` |
 | [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | blocked by 008, 009 |
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | done, plugins `5e25a37` |
 | [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
+| [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | open |
 
-Next number: **013**
+Next number: **014**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 

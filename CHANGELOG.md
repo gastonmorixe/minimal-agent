@@ -6,13 +6,17 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T18:36:05-0500"
+updated-at: "2026-12-23T18:55:59-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
   - id: "2026-12-23-cache-miss-summary"
     type: feat
     status: landed
     detail: "Core f759ff35, plugins 0526e94d and cli 6d29f5b, core pins in plugins 672f4a0b, cli 2760ede and web 0824734 (todo 009). Each cache miss is sorted into fixable, expected, external or unknown. The per-turn cache-miss warning becomes one summary notice per session at count milestones, loud only for a fixable miss with real cost. After 3 fixable misses with the same cause the plugin records and logs an intended strategy; nothing saves or applies it yet. No resend on a miss. Reviewed by Sergio (block fixed: the text no longer claims a save)."
+  - id: "2026-12-23-session-save-hash-new-texts"
+    type: performance
+    status: landed
+    detail: "Bump delta-proxy 613ade8 (todo 006 part A; also 521c134, 681e2c0). A session save hashes only the new texts: the store format is version 2 (texts, JSON index, index length) and each message keeps its SHA-256 state. p95 on this Mac: 20 MB text 6.4 to 11.7 ms (before 15.5), 500 images 12.5 to 14.8 ms (before 13.5). Upgrade: every v0.2.2 session file is a clean miss, so after the next proxy restart each open session does one full resend. Part B (utimensat) is todo 013."
   - id: "2026-12-23-plugin-neutral-cwd"
     type: security
     status: landed
@@ -261,6 +265,13 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
   trust prompt.
 
 ### Changed
+
+- 2026-12-23: **A session save hashes only the new text (todo 006, delta-proxy
+  `613ade8`).** The delta-proxy store format is version 2: the texts, then the
+  JSON index and its length. Every session file of v0.2.2 is a clean miss, so
+  after the next proxy restart each open session sends its full history once.
+  Part B (the image touches) is todo
+  [013](todos/013-delta-proxy-image-touch-speed.md).
 
 - 2026-12-23: **System prompt cache markers capped at 2 (Phase 1 anchor fix).**
   `buildAgentSystemBody` keeps the global marker on `instructions` and puts the
