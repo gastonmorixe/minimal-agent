@@ -6,9 +6,17 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T17:56:58-0500"
+updated-at: "2026-12-23T18:04:54-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-plugin-neutral-cwd"
+    type: security
+    status: landed
+    detail: "Core b111e6a8, plugins 5825c3ff and cli 2a85116, with core pins in plugins c47353b6, cli a240b00 and web 74540e8 (todo 003). Plugin subprocesses (tool, event, prompt fragment, live-area slot) start in a neutral empty folder, so Bun reads no tsconfig.json, jsconfig.json, bunfig.toml or .env of the project. Bun-shebang scripts start through this Bun with the isolation flags. The project folder arrives as MINIMAL_AGENT_CWD and the plugin dir as TUI_PLUGIN_DIR; ma-env-info-plugin and ma-intercom-plugin read it. Reviewed by Sergio. Third-party plugin subprocesses that read $PWD for the project must read MINIMAL_AGENT_CWD."
+  - id: "2026-12-23-wrap-up-no-retry-after-cut"
+    type: fix
+    status: landed
+    detail: "Core 06d69160 and core pins in plugins d0a5dfbe, cli 6e01f94, web e2ea520 (todo 007). The wrap-up final turn no longer retries after a watchdog cut of an attempt that was in flight (attempt_too_long, stream_idle): the provider can still bill that prompt. A pre-send failure (network_error) and a short Retry-After still retry. The 17.8 s cancels seen on delta-proxy were this retry; the same prompt was sent two times about 18 s apart. Reviewed by Sergio. No bun.lock change other than the core pin."
   - id: "2026-12-23-unknown-code-retry-limit"
     type: fix
     status: landed
@@ -472,6 +480,16 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-23: **Plugin subprocesses ran with the project folder as cwd, so Bun
+  read the project's `tsconfig.json`, `bunfig.toml` and `.env`.** Core now starts
+  plugin subprocesses in a neutral folder, with the project in
+  `MINIMAL_AGENT_CWD` (core `b111e6a8`, plugins `5825c3ff`, cli `2a85116`).
+
+- 2026-12-23: **The wrap-up final turn sent the same prompt again after its 18 s
+  cut.** The watchdog cut the attempt after the prompt was already sent, and the
+  wrap-up turn retried at once, so the provider could bill it twice. It no
+  longer retries after an in-flight cut (core `06d69160`).
 
 - 2026-12-23: **An unknown provider error code was retried with no limit.**
   A provider error with an unrecognized code in a stream counted as a transient
