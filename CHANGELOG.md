@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T18:04:54-0500"
+updated-at: "2026-12-23T18:36:05-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-cache-miss-summary"
+    type: feat
+    status: landed
+    detail: "Core f759ff35, plugins 0526e94d and cli 6d29f5b, core pins in plugins 672f4a0b, cli 2760ede and web 0824734 (todo 009). Each cache miss is sorted into fixable, expected, external or unknown. The per-turn cache-miss warning becomes one summary notice per session at count milestones, loud only for a fixable miss with real cost. After 3 fixable misses with the same cause the plugin records and logs an intended strategy; nothing saves or applies it yet. No resend on a miss. Reviewed by Sergio (block fixed: the text no longer claims a save)."
   - id: "2026-12-23-plugin-neutral-cwd"
     type: security
     status: landed
@@ -266,6 +270,11 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
   to include ACP cancel test hardening (`7ff3ad72`) and updated request goldens.
 
 ### Added
+
+- 2026-12-23: **Cache misses are sorted by cause and reported in one summary
+  per session.** The warning of each turn becomes a summary notice, loud only
+  when the miss is ours and the cost is real (core `f759ff35`, plugins
+  `0526e94d`, cli `6d29f5b`).
 
 - 2026-12-23: **delta-proxy v0.2.0: sessions survive a proxy restart.** A
   hybrid cache keeps sessions and images in RAM and, when the settings select

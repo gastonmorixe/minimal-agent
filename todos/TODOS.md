@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T18:04:54-0500"
+updated-at: "2026-12-23T18:36:05-0500"
 updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -60,6 +60,11 @@ log: # oldest first, add new entries at the end
     sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
     change: updated
     summary: "Set 003 to done (core b111e6a8, plugins 5825c3ff, cli 2a85116)."
+  - at: "2026-12-23T18:36:05-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: updated
+    summary: "Set 009 to done (core f759ff35, plugins 0526e94d, cli 6d29f5b)."
 ---
 
 # Todos
@@ -76,7 +81,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [006](006-delta-proxy-save-latency.md) | Faster session saves in delta-proxy | performance | P3 | open |
 | [007](007-client-cancels-at-17-seconds.md) | Find the source of client cancels at 17.8 seconds | finding | P2 | done, core `06d69160` |
 | [008](008-thinking-keep-mode.md) | Keep thinking blocks, as an opt-in mode that heals itself | proposal | P2 | in progress, James |
-| [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | open |
+| [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | done, core `f759ff35`, plugins `0526e94d`, cli `6d29f5b` |
 | [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | blocked by 008, 009 |
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | done, plugins `5e25a37` |
 | [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
