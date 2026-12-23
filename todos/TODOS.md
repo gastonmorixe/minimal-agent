@@ -1,3 +1,32 @@
+---
+project: "minimal-agent"
+title: "Todos"
+type: index
+status: living
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the index with the todos 001 to 010."
+  - at: "2026-12-23T16:27:52-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: updated
+    commit: "76ea6c5"
+    summary: "Set 001 to done."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added frontmatter with a session log to all todo files, and the rules for it. Set 002 to in progress, Amy."
+---
+
 # Todos
 
 Index of open findings and proposals. Each todo has a number and its own spec file in this folder.
@@ -5,7 +34,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | No. | Todo | Type | Priority | Status |
 | --- | --- | --- | --- | --- |
 | [001](001-project-plugin-trust.md) | Ask for trust before project plugins load | security | P1 | done, core `cfd992e2`, cli `12712641`, web `baa8de39` |
-| [002](002-diagnostics-loads-project-typescript.md) | Diagnostics plugin runs the TypeScript package of the project | security | P1 | open |
+| [002](002-diagnostics-loads-project-typescript.md) | Diagnostics plugin runs the TypeScript package of the project | security | P1 | in progress, Amy |
 | [003](003-plugin-subprocess-bun-isolation.md) | Isolate the Bun subprocesses of plugins from the project | security | P2 | open |
 | [004](004-limit-unknown-provider-error-retries.md) | Limit the retries of unknown provider errors | finding | P2 | open |
 | [005](005-reply-complete-connection-open.md) | Complete reply on an open connection can be billed two times | finding | P2 | open |
@@ -23,6 +52,43 @@ Priorities: P1 = security or data loss, do it first. P2 = costs money or stops w
 
 1. Take the next number and increase it here. Never use a number again and never change one.
 2. Name the file `NNN-short-name.md`. Write the problem, the evidence, the proposal and "Done when". Say what is not tested.
-3. Before you start a todo, set its status to `in progress` with your name, here and in its file.
-4. When it is complete, set the status to `done` with the commit. When it is rejected, set `rejected` with the reason. Keep the file.
-5. Do not write secrets, tokens or full paths of one machine.
+3. Each file starts with YAML frontmatter. See [Frontmatter](#frontmatter).
+4. Each session that changes a file adds one entry at the end of its `log`, and sets `updated-at` and `updated-by`. Never change or remove an old entry. Do the same in this file.
+5. Before you start a todo, set `status: in-progress` and `owner` in its file, and the status here.
+6. When it is complete, set `status: done` and `landed` with the commits. When it is rejected, set `rejected` and give the reason in `note`. Keep the file.
+7. Do not write secrets, tokens or full paths of one machine.
+
+## Frontmatter
+
+```yaml
+---
+project: "minimal-agent"
+id: "011"
+title: "Short title"
+type: finding # security, finding, performance, proposal
+status: open # open, in-progress, blocked, done, rejected
+priority: P2
+area: ["core"]
+owner: { name: Name, sid: "full session id" } # when a session works on it
+found-by: { name: Name, sid: "full session id" } # or spec-author
+source: "How it was found, and if it was reproduced."
+note: "Optional."
+blocked-by: ["008"] # optional
+landed: { core: "commit", umbrella: "commit" } # when done
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Name, sid: "full session id" }
+updated-at: "2026-12-23T16:00:20-0500"
+updated-by: { name: Name, sid: "full session id" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Name
+    sid: "full session id"
+    change: created # created, started, updated, metadata, blocked, done, rejected
+    commit: "commit" # optional, a commit cannot contain its own SHA
+    summary: "What changed and why, in one or two sentences."
+---
+```
+
+- Get the time from `date +%Y-%m-%dT%H:%M:%S%z`. Do not guess it.
+- The session id is `MINIMAL_AGENT_SESSION_ID`. Write the full id.
+- The times of the first entries are the commit times.

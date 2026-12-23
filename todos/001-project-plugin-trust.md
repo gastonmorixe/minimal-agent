@@ -1,10 +1,46 @@
-# 001: Ask for trust before project plugins load
+---
+project: "minimal-agent"
+id: "001"
+title: "Ask for trust before project plugins load"
+type: security
+status: done
+priority: P1
+area: ["cli", "web", "core plugin loader"]
+owner: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+found-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
+source: "Reproduced by Amy on umbrella 595996b."
+landed: { core: "cfd992e2", cli: "12712641", web: "baa8de39", umbrella: "76ea6c5", docs: "93f0780" }
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the finding and the proposal. Status: in progress."
+  - at: "2026-12-23T16:27:52-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: done
+    commit: "76ea6c5"
+    summary: "Implemented and landed. Wrote the decisions, the test results and the limits. Reviewed by Sergio."
+  - at: "2026-12-23T17:02:13-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: updated
+    commit: "93f0780"
+    summary: "Corrected the CLI help text and README (cli da199c68). This file did not change in that commit."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** done, core `cfd992e2`, cli `12712641`, web `baa8de39` (Amy, 3f90afc5)
-- **Type:** security finding
-- **Priority:** P1
-- **Area:** cli, web, core plugin loader
-- **Found by:** Sergio (0b777e51), 2026-12-23. Reproduced by Amy (3f90afc5) on umbrella `595996b`.
+# 001: Ask for trust before project plugins load
 
 ## Problem
 

@@ -1,10 +1,32 @@
-# 005: Complete reply on an open connection can be billed two times
+---
+project: "minimal-agent"
+id: "005"
+title: "Complete reply on an open connection can be billed two times"
+type: finding
+status: open
+priority: P2
+area: ["core", "delta-proxy"]
+found-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+source: "Older than delta-proxy v0.2.0."
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the finding, from a message by Gary."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** open
-- **Type:** finding
-- **Priority:** P2
-- **Area:** core, delta-proxy
-- **Found by:** Gary (bdf965f5), 2026-12-23. Older than delta-proxy v0.2.0.
+# 005: Complete reply on an open connection can be billed two times
 
 ## Problem
 

@@ -1,10 +1,33 @@
-# 007: Find the source of client cancels at 17.8 seconds
+---
+project: "minimal-agent"
+id: "007"
+title: "Find the source of client cancels at 17.8 seconds"
+type: finding
+status: open
+priority: P2
+area: ["delta-proxy client", "core transport"]
+found-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+source: "Seen on the live proxy v0.1.2."
+note: "Needs investigation."
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the finding, from a message by Gary."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** open, needs investigation
-- **Type:** finding
-- **Priority:** P2
-- **Area:** delta-proxy client, core transport
-- **Found by:** Gary (bdf965f5), on the live proxy v0.1.2, 2026-12-23
+# 007: Find the source of client cancels at 17.8 seconds
 
 ## Problem
 

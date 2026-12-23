@@ -1,10 +1,33 @@
-# 006: Faster session saves in delta-proxy
+---
+project: "minimal-agent"
+id: "006"
+title: "Faster session saves in delta-proxy"
+type: performance
+status: open
+priority: P3
+area: ["delta-proxy cache"]
+found-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+source: "Measured on delta-proxy v0.2.0."
+note: "Deferred from delta-proxy v0.2.0."
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the measurements and the proposal, from a message by Gary."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** open, deferred from delta-proxy v0.2.0
-- **Type:** performance proposal
-- **Priority:** P3
-- **Area:** delta-proxy cache
-- **Found by:** Gary (bdf965f5), 2026-12-23
+# 006: Faster session saves in delta-proxy
 
 ## Problem
 

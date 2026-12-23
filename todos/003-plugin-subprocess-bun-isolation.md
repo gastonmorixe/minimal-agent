@@ -1,10 +1,32 @@
-# 003: Isolate the Bun subprocesses of plugins from the project
+---
+project: "minimal-agent"
+id: "003"
+title: "Isolate the Bun subprocesses of plugins from the project"
+type: security
+status: open
+priority: P2
+area: ["core plugin loader", "plugin scripts"]
+found-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
+source: "Found in a review by his sub-agent A24. Amy read the code on umbrella 595996b. Not reproduced yet."
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the finding, with evidence from reading the code."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** open
-- **Type:** security finding
-- **Priority:** P2
-- **Area:** core plugin loader, plugin scripts
-- **Found by:** Sergio's review (A24), 2026-12-23. Amy (3f90afc5) read the code on umbrella `595996b`. Not reproduced yet.
+# 003: Isolate the Bun subprocesses of plugins from the project
 
 ## Problem
 

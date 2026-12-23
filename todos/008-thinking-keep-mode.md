@@ -1,10 +1,34 @@
-# 008: Keep thinking blocks, as an opt-in mode that heals itself
+---
+project: "minimal-agent"
+id: "008"
+title: "Keep thinking blocks, as an opt-in mode that heals itself"
+type: proposal
+status: in-progress
+priority: P2
+area: ["core", "ma-llm-anthropic-plugin"]
+owner: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
+spec-author: { name: Veronica, sid: "8232d9ac-6415-47f5-be44-e09a3d1149f8" }
+source: "Author of the spec."
+note: "Phase 2 of the thinking and cache work."
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the spec by Veronica. Status: in progress, James."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** in progress, James (f58b8167)
-- **Type:** proposal, phase 2 of the thinking and cache work
-- **Priority:** P2
-- **Area:** core, `ma-llm-anthropic-plugin`
-- **Spec author:** Veronica (8232d9ac), 2026-12-23
+# 008: Keep thinking blocks, as an opt-in mode that heals itself
 
 ## Background
 

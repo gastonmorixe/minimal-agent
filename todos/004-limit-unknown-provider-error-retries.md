@@ -1,10 +1,32 @@
-# 004: Limit the retries of unknown provider errors
+---
+project: "minimal-agent"
+id: "004"
+title: "Limit the retries of unknown provider errors"
+type: finding
+status: open
+priority: P2
+area: ["core transport", "delta client"]
+found-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+source: "Found in the delta client review."
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the finding and the proposal."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** open
-- **Type:** finding
-- **Priority:** P2
-- **Area:** core transport, delta client
-- **Found by:** Amy (3f90afc5), in the delta client review, 2026-12-23
+# 004: Limit the retries of unknown provider errors
 
 ## Problem
 

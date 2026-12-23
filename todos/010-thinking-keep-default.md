@@ -1,10 +1,34 @@
-# 010: Make keep the default thinking mode for Claude 5.x
+---
+project: "minimal-agent"
+id: "010"
+title: "Make keep the default thinking mode for Claude 5.x"
+type: proposal
+status: blocked
+priority: P3
+area: ["core"]
+spec-author: { name: Veronica, sid: "8232d9ac-6415-47f5-be44-e09a3d1149f8" }
+source: "Author of the spec."
+note: "Phase 4 of the thinking and cache work."
+blocked-by: ["008", "009"]
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the spec by Veronica. Status: blocked by 008 and 009."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** blocked by [008](008-thinking-keep-mode.md) and [009](009-cache-miss-causes.md)
-- **Type:** proposal, phase 4 of the thinking and cache work
-- **Priority:** P3
-- **Area:** core
-- **Spec author:** Veronica (8232d9ac), 2026-12-23
+# 010: Make keep the default thinking mode for Claude 5.x
 
 ## Proposal
 

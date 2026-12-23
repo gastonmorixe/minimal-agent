@@ -1,10 +1,38 @@
-# 002: Diagnostics plugin runs the TypeScript package of the project
+---
+project: "minimal-agent"
+id: "002"
+title: "Diagnostics plugin runs the TypeScript package of the project"
+type: security
+status: in-progress
+priority: P1
+area: ["ma-diagnostics-plugin"]
+owner: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+found-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
+source: "Found in a review by his sub-agent A24. Amy read the code on umbrella 595996b. Not reproduced yet."
+created-at: "2026-12-23T16:00:20-0500"
+created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
+updated-at: "2026-12-23T17:05:47-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+log: # oldest first, add new entries at the end
+  - at: "2026-12-23T16:00:20-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: created
+    commit: "cebf73a"
+    summary: "Added the finding, with evidence from reading the code."
+  - at: "2026-12-23T17:05:02-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: started
+    summary: "Started the work, in ma-diagnostics-plugin only. Gary wrote this entry from a message by Amy."
+  - at: "2026-12-23T17:05:47-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: metadata
+    summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+---
 
-- **Status:** open
-- **Type:** security finding
-- **Priority:** P1
-- **Area:** `ma-diagnostics-plugin`
-- **Found by:** Sergio's review (A24), 2026-12-23. Amy (3f90afc5) read the code on umbrella `595996b`. Not reproduced yet.
+# 002: Diagnostics plugin runs the TypeScript package of the project
 
 ## Problem
 
