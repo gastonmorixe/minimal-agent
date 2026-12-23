@@ -12,7 +12,7 @@ found-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
 source: "Found in a review by his sub-agent A24. Amy reproduced it on 2026-12-23: a false node_modules/typescript ran in the agent process after one call of the real edit handler."
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T17:33:53-0500"
+updated-at: "2026-12-23T17:52:14-0500"
 updated-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -48,6 +48,11 @@ log: # oldest first, add new entries at the end
     sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
     change: updated
     summary: "Set landed.umbrella to eb3d0da, the umbrella commit. Gary found the placeholder on review."
+  - at: "2026-12-23T17:52:14-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: updated
+    summary: "The user decided: no approval question for the tools of the project. The diagnostics plugin keeps starting them after an edit. The README now names this as a limit of the plugin approval."
 ---
 
 # 002: Diagnostics plugin runs the TypeScript package of the project
@@ -88,9 +93,11 @@ Done in `ma-diagnostics-plugin`. Reviewed by Sergio (0b777e51).
 - Limit: it does not follow `extends`. A config that extends a base and has no own `include` counts as in-project, which can skip the extra check for a child config.
 - Compared with `tsc 7.0.2 --listFilesOnly` by Sergio: 51 configs, 1014 answers the same, 0 bad-config throws. Remaining wrong answers: a folder whose case differs from a case-insensitive pattern, and `extends`.
 
-## Still open: the tools of the project
+## Decision: the tools of the project
 
-Reproduced by Amy before the fix: after one Edit of `src/a.ts`, the same handler also started `node_modules/.bin/tsgo` and `node_modules/.bin/biome` of the project as separate processes, with no question. That is the purpose of the plugin, so it needs the decision of the user: ask once per project (the approval of 001), or leave it.
+Reproduced by Amy before the fix: after one Edit of `src/a.ts`, the same handler also started `node_modules/.bin/tsgo` and `node_modules/.bin/biome` of the project as separate processes, with no question. That is the purpose of the plugin.
+
+The user decided on 2026-12-23: no approval question for these tools. The diagnostics plugin keeps starting them after an edit, also in a repo that was never approved. The CLI README now names this as a limit of the plugin approval. To turn it off, set `MINIMAL_AGENT_DIAGNOSTICS_DISABLED=1`.
 
 ## Done when
 
