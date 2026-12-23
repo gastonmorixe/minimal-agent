@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T13:38:03-0500"
+updated-at: "2026-12-23T13:54:36-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-config-event-hooks"
+    type: feat
+    status: landed
+    detail: "Bump core a4d7952 and plugins 366bb4e. hooks.json accepts event.NAME keys for each public EventBus event (observe only, in order, at most 32 waiting). Core adds ctx.hookEvents, a private event list and the manifest field headless.privateEvents. Refresh the core pin in plugins, CLI d05a979 and web 006e5f2."
   - id: "2026-12-23-delta-proxy-012"
     type: fix
     status: landed
@@ -183,6 +187,13 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 <!-- pin-approvals:end -->
 
 ### Added
+
+2026-12-23: Config hooks can run on plugin events. A `hooks.json` key
+`event.NAME`, for example `event.title.saved`, runs a command for each public
+event of that name. These hooks only observe. Core keeps events with raw editor
+input, command text, full conversations or memory text private. The hooks plugin
+has an example that sets the label of a Rex block from the session title.
+Plugins, CLI and web refresh their core pins.
 
 2026-12-23: Claude Opus 5.6 and Sonnet 5.6 are in the anthropic plugin, and
 Opus 5.6 is its default model. Core and the anthropic plugin heal two new 5.6
