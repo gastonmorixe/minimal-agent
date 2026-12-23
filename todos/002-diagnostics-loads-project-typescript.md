@@ -4,7 +4,7 @@ id: "002"
 title: "Diagnostics plugin runs the TypeScript package of the project"
 type: security
 status: done
-landed: { plugins: "436e1951", umbrella: "umbrella-next" }
+landed: { plugins: "436e1951", umbrella: "eb3d0da" }
 priority: P1
 area: ["ma-diagnostics-plugin"]
 owner: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
@@ -12,7 +12,7 @@ found-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
 source: "Found in a review by his sub-agent A24. Amy reproduced it on 2026-12-23: a false node_modules/typescript ran in the agent process after one call of the real edit handler."
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T17:27:29-0500"
+updated-at: "2026-12-23T17:33:53-0500"
 updated-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -43,6 +43,11 @@ log: # oldest first, add new entries at the end
     change: done
     commit: "436e1951"
     summary: "Plugins main has the fix. Landed in the umbrella in this session. Still open in this todo: the tools of the project."
+  - at: "2026-12-23T17:33:53-0500"
+    session: Amy
+    sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1"
+    change: updated
+    summary: "Set landed.umbrella to eb3d0da, the umbrella commit. Gary found the placeholder on review."
 ---
 
 # 002: Diagnostics plugin runs the TypeScript package of the project
