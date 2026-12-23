@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-22T15:07:31-0500"
+updated-at: "2026-12-23T13:17:58-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-resize-scrollback"
+    type: fix
+    status: unreleased
+    detail: "Bump cli 3d403f4. mdstream reads COLUMNS once, at spawn, so after a terminal shrink its raw previews wrapped and each redraw left a fragment in scrollback. PreviewRowFilter cuts each preview to the live width. Accepted limit: a preview painted before the shrink can leave one wrapped fragment on a terminal that reflows. No core pin or bun.lock change."
   - id: "2026-12-22-child-launches"
     type: fix
     status: unreleased
@@ -368,6 +372,11 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-23: **Raw markdown fragments stayed in scrollback after the
+  terminal became narrower.** mdstream kept its first width, so its live
+  previews wrapped and each redraw left a fragment. The CLI now cuts each
+  preview to the live width (cli `3d403f4`). One fragment can still stay
+  when a long preview is on screen at the moment of the resize.
 - 2026-12-22: Plugins, CLI and web now use core `9bde081` to recover child
   process launches after a Bun upgrade. ChromeCDP can now find headless
   Chrome and reconnect on demand.
