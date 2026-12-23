@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T17:27:29-0500"
+updated-at: "2026-12-23T17:47:59-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-skill-register-skip"
+    type: security
+    status: landed
+    detail: "Bump plugins 5e25a37 (todo 011). ma-skills-plugin no longer imports scripts/register.ts of a project skill (<cwd>/.agents/skills, <cwd>/.claude/skills) at session start. The tools of that script do not load, one warning is logged, the skill keeps metadata.tools and its place in the catalog. This release has no approval step for project skills. Home skills (~/.agents/skills, ~/.minimal-agent/skills) do not change. Reviewed by Sergio. No core pin or bun.lock change."
   - id: "2026-12-23-diagnostics-no-project-typescript"
     type: security
     status: landed
@@ -464,6 +468,13 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-23: **A project skill could run `scripts/register.ts` in the agent
+  process at session start, with no question.** The plugin approval of 001 did
+  not cover skills. `ma-skills-plugin` now skips `scripts/register.ts` of a skill
+  in a project root, logs one warning, and keeps the skill in the catalog.
+  This release has no approval step for project skills. Move the skill to
+  `~/.agents/skills/` to load its script.
 
 - 2026-12-23: **delta-proxy v0.2.2: on macOS, a stop could lose the cache.**
   macOS 27 launchd changes an `ExitTimeOut` above 60 s to 60 s, but the proxy
