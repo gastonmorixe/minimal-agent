@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-24T14:00:31-0500"
+updated-at: "2026-12-24T15:09:10-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-24-computer-use-v8"
+    type: feat
+    status: landed
+    detail: "Bump plugins 56b2512f (ma-computer-use-plugin, 8 commits, helper version 8, protocol 3). `Computer` input starts at once when the user is idle: the fixed wait of 2 s is gone. A snapshot is a short text by default. After a click on a password field, the next `type` or `key` is refused. A pull no longer makes the client stop a helper that it cannot replace. The kill switch error tells the agent to ask the user. Known limit: characters can reach a password field with no secure input when the focus moves late, up to 25 and more if the app reports its focus late. Build the helper (`cud build --if-needed`) after the update. The plugins changelog names the live tests of the speed commit. No core pin or bun.lock change."
   - id: "2026-12-24-computer-use-hardening"
     type: security
     status: landed
