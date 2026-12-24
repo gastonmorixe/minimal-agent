@@ -50,7 +50,7 @@ Core retries each transient error with no limit. A provider error with an unknow
 
 - `minimal-agent-core/src/llm/transport/retry.ts`: no attempt limit, on purpose.
 - `minimal-agent-core/src/sdk/stop-policy.ts`
-- `deltaFrameError` in `minimal-agent-plugins/ma-llm-generic-endpoint-plugin/delta-errors.ts`
+- `deltaFrameError` in `minimal-agent-core/plugin-api/src/llm/delta-proxy/errors.ts`
 
 ## Proposal
 
@@ -72,9 +72,9 @@ Core retries each transient error with no limit. A provider error with an unknow
 Done. Core `2e6ae2c` and plugins `cc041140`, written by a sub-agent of Gary
 (A39) with tests first, reviewed by Gary.
 
-- The limit lives in core, which counts the attempts of a round. The plugin
-  only marks the error: `deltaFrameError` in
-  `ma-llm-generic-endpoint-plugin/delta-errors.ts` sets `unknownProviderCode`
+- The limit lives in core, which counts the attempts of a round. The delta
+  client only marks the error: `deltaFrameError` in
+  `minimal-agent-core/plugin-api/src/llm/delta-proxy/errors.ts` sets `unknownProviderCode`
   on an error frame whose code is neither a known core class nor a delta proxy
   transient code (`upstream_timeout`, `upstream_error`, `upstream_too_large`).
 - `retry-policy.ts`: `MAX_UNKNOWN_PROVIDER_CODE_RETRIES = 3`. An error that

@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T22:33:19-0500"
-updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
+updated-at: "2026-12-24T17:00:35-0500"
+updated-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -105,6 +105,11 @@ log: # oldest first, add new entries at the end
     sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
     change: updated
     summary: "Set 008 to done (live keep test passed on core 3b065683) and 010 from blocked to open. Next number stays 016."
+  - at: "2026-12-24T17:00:35-0500"
+    session: Mateo
+    sid: "5ad95f33-fe98-4086-bada-1886cf8343f0"
+    change: updated
+    summary: "Added 016 (an abandoned reply keeps the delta session in flight). Next number 017."
 ---
 
 # Todos
@@ -128,8 +133,9 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | done, delta-proxy `25965cd` |
 | [014](014-delta-proxy-upstream-eof.md) | delta-proxy waits for the upstream to close before it saves a turn | finding | P3 | open |
 | [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | open |
+| [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open |
 
-Next number: **016**
+Next number: **017**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 

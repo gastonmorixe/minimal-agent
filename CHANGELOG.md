@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-24T15:11:00-0500"
+updated-at: "2026-12-24T15:37:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-24-native-delta-proxy"
+    type: feat
+    status: landed
+    detail: "Bump core 6fab8628, plugins 7c05238f, cli ce5c2dda, web 01148150 (pin refresh only) and delta-proxy 3003e670 (0.3.0). Native providers through the delta proxy. --provider X with --proxy-speedup-endpoint now keeps provider X with its stored credential, headers and URL, and the proxy forwards the client headers. Upgrade order: the delta proxy first, then the CLI. Rollback order: the CLI first, then the proxy. The previous CLI (63b4f1c) with the new proxy had no regression in the tested cases. The new CLI with proxy 0.2.3 or older works in this form only for a provider that needs just Authorization: Bearer. Others fail with 400 or 401 (opencode-go: MissingSessionID), and the CLI adds a line that the proxy is possibly old. BREAKING in the CLI: with --provider X and the endpoint, --api-key is ignored, so the run can use a different account. To use the key as before, remove --provider X, and set --proxy-speedup-upstream if the proxy default is not the correct upstream. A model that does not use Chat Completions, or is not in the catalog, now fails at the start. Security: the CLI no longer saves --api-key and --proxy-speedup-key in the session index. Old index files can still hold them, so rotate a key that was used as a flag. Tested live with opencode-go through a local build of the proxy. The version pairs were tested offline with a fake upstream. The deployed proxy and an OAuth refresh were not tested."
   - id: "2026-12-24-computer-use-v8"
     type: feat
     status: landed
@@ -322,6 +326,12 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
   with weak Accessibility support can refuse `type` and `key`. No live input
   test ran.
 
+- 2026-12-24: **The CLI no longer saves keys in the session index.** The values
+  of `--api-key` and `--proxy-speedup-key` are now `[REDACTED]` there. Old index
+  files can still hold them: rotate a key that you used as a flag. The delta
+  proxy also redacts more credentials in upstream errors. Its changelog has the
+  list and the known limits.
+
 - 2026-12-23: **The `Computer` tool is safer, and input needs a new macOS
   permission (plugins `6f130253`).** Input goes only to the window that the
   call names. A click or typed text is never sent again after a timeout. The
@@ -349,6 +359,20 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
   safe: the tools and commands of a session still run in that folder.
 
 ### Changed
+
+- 2026-12-24: **Native providers work through the delta proxy. Upgrade the proxy
+  first, then the CLI.** For a rollback, do the CLI first, then the proxy. The
+  previous CLI (`63b4f1c`) with the new proxy had no regression in the tested
+  cases. The new CLI with proxy 0.2.3 or older works with `--provider` only if
+  the provider needs just `Authorization: Bearer`. Others fail with 400 or 401
+  (`opencode-go`: `MissingSessionID`).
+  **Breaking:** `--provider X --proxy-speedup-endpoint E --api-key K` now keeps
+  provider X, its stored credential and its URL, and ignores K. So the run can
+  use a different account. To use K as before, remove `--provider X`, and set
+  `--proxy-speedup-upstream` if the proxy default is not the correct upstream.
+  A model that does not use Chat Completions, or is not in the catalog, now
+  fails at the start. Tested live with `opencode-go` through a local build of
+  the proxy. The deployed proxy and an OAuth refresh were not tested.
 
 - 2026-12-23: **Image touches on a proxy session save are faster.** The touch
   goes through a cached tenant directory descriptor (delta-proxy `25965cd`).
