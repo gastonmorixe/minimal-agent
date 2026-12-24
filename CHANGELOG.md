@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-24T12:57:37-0500"
+updated-at: "2026-12-24T14:00:31-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-24-computer-use-hardening"
+    type: security
+    status: landed
+    detail: "Bump plugins 8bd498a9 (ma-computer-use-plugin, 4 commits, helper version 7, protocol 3). `type` and `key` refuse a password field that the helper can detect, and check the focus again after an action that can move it. `focusUnknown` in a result means that this check was not possible. The input of the user is no longer suppressed after the agent posts an event. An unknown modifier in a shortcut is an error. The plugin signals a process from the lock file only when its start time agrees. Known limits: up to 25 characters can reach a password field with no secure input when a page moves the focus by itself or later than 500 ms, and some apps with weak Accessibility support can refuse `type` and `key`. Rebuild the helper (`cud build`) together with the update: the new client refuses version 6. Verified offline only, no live input test. No core pin or bun.lock change."
   - id: "2026-12-24-user-rollback-draft-doubling"
     type: fix
     status: landed
@@ -303,6 +307,16 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 <!-- pin-approvals:end -->
 
 ### Security
+
+- 2026-12-24: **The `Computer` tool refuses to type into password fields that
+  it can detect (plugins `8bd498a9`, helper version 7).** It checks the focus
+  again after a click, a Tab or a shortcut. Your own keyboard and mouse input
+  is no longer held back after the agent posts an event. Rebuild the helper
+  (`cud build`) together with the update: the new client refuses version 6.
+  Known limits: up to 25 characters can reach a password field with no secure
+  input when a page moves the focus by itself, or later than 500 ms. Some apps
+  with weak Accessibility support can refuse `type` and `key`. No live input
+  test ran.
 
 - 2026-12-23: **The `Computer` tool is safer, and input needs a new macOS
   permission (plugins `6f130253`).** Input goes only to the window that the
