@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T20:36:29-0500"
+updated-at: "2026-12-23T20:43:50-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-delta-proxy-013-utimensat"
+    type: perf
+    status: landed
+    detail: "Bump delta-proxy 25965cd (todo 013, part B of 006, files.rs only). Image touches on a session save use utimensat on a cached tenant directory descriptor with the S6 checks kept; 500 touches 13.08 ms -> 5.59 ms. Storage review by Gary: OK. Linux CI green. No delta-proxy release or restart; the gitlink only."
   - id: "2026-12-23-computer-use-test-guard"
     type: test
     status: landed
@@ -292,6 +296,9 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
   trust prompt.
 
 ### Changed
+
+- 2026-12-23: **Image touches on a proxy session save are faster.** The touch
+  goes through a cached tenant directory descriptor (delta-proxy `25965cd`).
 
 - 2026-12-23: **A session save hashes only the new text (todo 006, delta-proxy
   `613ade8`).** The delta-proxy store format is version 2: the texts, then the

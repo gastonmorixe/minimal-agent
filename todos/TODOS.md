@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T19:51:01-0500"
+updated-at: "2026-12-23T20:30:53-0500"
 updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -85,6 +85,11 @@ log: # oldest first, add new entries at the end
     sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
     change: updated
     summary: "Set 005 to done (core ea652f83, plugins 6536a828)."
+  - at: "2026-12-23T20:30:53-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: updated
+    summary: "Set 013 to done (delta-proxy 25965cd)."
 ---
 
 # Todos
@@ -105,7 +110,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | blocked by 008, 009 |
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | done, plugins `5e25a37` |
 | [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
-| [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | in progress, Sergio |
+| [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | done, delta-proxy `25965cd` |
 
 Next number: **014**
 
