@@ -560,9 +560,9 @@ scoped to core, config, plugins, cli and web. `actions/checkout@v7` takes
 (as `https://x-access-token:<token>@github.com/`) also rewrites the `git+ssh`
 URLs the cli, plugins, and web use to install `@minimal-agent/core` and
 `@minimal-agent/config`. Default `GITHUB_TOKEN` cannot clone
-other private repos, which is why only the monorepo runs the full gate. CI pins public Bun **1.4.4**
-(`engines.bun` `>=1.4.4`); local canary/patched Bun is not what workflows
-download. Action majors: `actions/checkout@v7`, `oven-sh/setup-bun@v2`,
+other private repos, which is why only the monorepo runs the full gate. CI pins public Bun **1.5.0** and Node **26** (the current LTS), the same as
+local (`engines.bun` stays `>=1.4.4`); local canary/patched Bun is not what workflows
+download. Action majors: `actions/checkout@v7`, `actions/setup-node@v7`, `oven-sh/setup-bun@v2`,
 `actions/upload-artifact@v7` (core release), `softprops/action-gh-release@v3`.
 
 ## Related remotes
