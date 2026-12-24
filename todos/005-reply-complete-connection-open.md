@@ -5,15 +5,15 @@ title: "Complete reply on an open connection can be billed two times"
 type: finding
 status: done
 priority: P2
-landed: { core: "ea652f83", plugins: "6536a828" }
+landed: { core: "c7a10724", plugins: "9c9eead7" }
 area: ["core", "delta-proxy"]
 owner: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 found-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 source: "Older than delta-proxy v0.2.0."
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T19:51:01-0500"
-updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+updated-at: "2026-12-23T21:57:22-0500"
+updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -32,6 +32,11 @@ log: # oldest first, add new entries at the end
     change: done
     commit: "ea652f83"
     summary: "Found, fixed and tested. Core ea652f83 (parseSse stops after finish_reason and cancels the open wire) and plugins 6536a828 (parseDeltaSse ends at delta.done or after a grace from [DONE]; every plain-chat provider passes the stop condition). Core pins refreshed (plugins a499a6a9, cli 7426940, web 8ea5e65)."
+  - at: "2026-12-23T21:57:22-0500"
+    session: Shirley
+    sid: "c45d3426-7132-4149-bff9-51bea2746097"
+    change: done
+    summary: "Two reviews found that the first fix was not complete. Review A: core b2f9846f (gzip crash). Review B: core c7a10724 and plugins 9c9eead7. See 'Review' at the end."
 ---
 
 # 005: Complete reply on an open connection can be billed two times
@@ -83,3 +88,37 @@ Done. Core `ea652f83` and plugins `6536a828`, found by A40/A45, finished by Gary
   than 250 ms later loses the usage for that turn (tokens show 0). A fault
   after `delta.done` is no longer seen; the proxy has already committed the
   turn, so the client keeps it. Not tested with a real provider.
+
+## Review
+
+Two rounds of review followed the first landing. This section replaces the
+parts of "Result" that do not agree with it.
+
+- **Review A, core `b2f9846f`.** A gzip reply that stopped early threw an
+  unhandled error, because the reader lock was released before the cancel.
+- **Review B, core `c7a10724` and plugins `9c9eead7`.** The first fix covered
+  plain chat and the delta stream only. Now Responses, Anthropic, Gemini and
+  Ollama also stop at their end event. A socket reset after the end event ends
+  the stream normally. Before, it sent the request again: 6 to 8 requests in
+  12 s on chat, Responses, Anthropic, Gemini and Ollama, measured with a local
+  TCP server, the real adapters and the real retry code. Now it is 1.
+- A user stop after the end event is still a stop.
+- The generic endpoint waits up to 4 s for `delta.done`, only when the reply
+  has the `x-delta-proxy` header.
+
+Known limits, accepted at the landing:
+
+- A watchdog limit that trips in the short grace still sends the request
+  again: about 0.25 s for chat, Responses and Gemini, and 2 s for Gemini with
+  no usage. This is not larger than before. The fix needs a change in
+  `src/llm/transport/watchdog.ts`.
+- A reset at the same instant as the end event can still cause a resend. The
+  client does not get the last bytes.
+- Behind delta-proxy, an upstream that holds its socket after `[DONE]` makes a
+  turn 4 s longer: one time in a session, and again after each turn that the
+  proxy stored. See [014](014-delta-proxy-upstream-eof.md).
+- Gemini: a server that sends STOP early and is then silent for more than 2 s
+  loses the content after that. No capture shows this.
+- Usage that comes more than 250 ms after `finish_reason` is lost on plain
+  chat, as in the first fix.
+- Not tested with a real provider.

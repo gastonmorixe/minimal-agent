@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T20:43:50-0500"
+updated-at: "2026-12-23T22:02:33-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-complete-reply-kept"
+    type: fix
+    status: landed
+    detail: "Core c7a10724, plugins 807cabb8 (fix 9c9eead7), cli b5eea956, web 3c118bb7 (todo 005 review B). A socket reset or a held socket after the end event of a reply no longer sends the request again, on chat, Responses, Anthropic, Gemini, Ollama and the delta stream. A cut before the end event is still retried. Known limits are in todo 005. Cli also has a test fix: two live-area tests read the real clock and failed in the last 400 ms of each minute. Added todo 014 (delta-proxy waits for the upstream to close before it saves a turn)."
   - id: "2026-12-23-delta-proxy-013-utimensat"
     type: perf
     status: landed
