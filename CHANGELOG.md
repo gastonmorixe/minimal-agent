@@ -6,7 +6,7 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T22:17:57-0500"
+updated-at: "2026-12-23T22:34:11-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
   - id: "2026-12-23-thinking-history-keep-phase-2"
@@ -332,7 +332,12 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
   thinking becomes "(thinking omitted)"), adds the bounded `keep -> strip -> strip_all` ladder
   and automatic post-`strip_all` retries (30 s, 2 m, 10 m, 30 m, then a pause; persisted
   across a restart; heartbeat during the wait; a target switch or abort gives the attempt
-  back). `strip` stays default and never starts the ladder. Open: the live keep test.
+  back). `strip` stays default and never starts the ladder. Live keep test passed (core
+  `3b065683`, Opus 5.6 effort high, same commit, keep vs strip): 17 requests each, all 200,
+  no ladder step; requests 2..17 keep $1.5161 against strip $2.6225, cache write 142212
+  against 266661, cache read 1274052 (grows each request) against 1139894. One run of each
+  mode on one read-only task; the ladder and the automatic retries are tested with simulated
+  errors only, and a live resume under keep was not run. Todo 010 stays open.
 - 2026-12-23: **Cache misses are sorted by cause and reported in one summary
   per session.** The warning of each turn becomes a summary notice, loud only
   when the miss is ours and the cost is real (core `f759ff35`, plugins

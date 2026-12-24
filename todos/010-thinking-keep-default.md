@@ -3,17 +3,16 @@ project: "minimal-agent"
 id: "010"
 title: "Make keep the default thinking mode for Claude 5.x"
 type: proposal
-status: blocked
+status: open
 priority: P3
 area: ["core"]
 spec-author: { name: Veronica, sid: "8232d9ac-6415-47f5-be44-e09a3d1149f8" }
 source: "Author of the spec."
 note: "Phase 4 of the thinking and cache work."
-blocked-by: ["008", "009"]
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T17:05:47-0500"
-updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+updated-at: "2026-12-23T22:33:12-0500"
+updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -26,6 +25,11 @@ log: # oldest first, add new entries at the end
     sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
     change: metadata
     summary: "Added this frontmatter. Moved the Status, Type, Priority, Area and Found by lines into it. The text of the spec did not change."
+  - at: "2026-12-23T22:33:12-0500"
+    session: James
+    sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
+    change: updated
+    summary: "Changed status from blocked to open: 008 and 009 are done. The default stays strip; the conditions of this todo (long live test on Opus 5.6 and Sonnet 5.6) are not met. The user decides if that test runs."
 ---
 
 # 010: Make keep the default thinking mode for Claude 5.x
@@ -36,7 +40,8 @@ Change the default from strip to keep for Claude 5.x only. Claude 4.x and other 
 
 ## Conditions before the change
 
-- 008 and 009 are on `main` and their tests pass.
+- 008 and 009 are on `main` and their tests pass. Done: 008 landed in umbrella `eb94652`, 009 landed earlier.
+- Open, not met: the long live test below. With 008 and 009 done, the status is open; the user decides if the live test runs.
 - A long live test on Opus 5.6 and on Sonnet 5.6: at least 50 turns, more than 200,000 tokens, heavy and interleaved thinking, and more than 250 KB of kept signatures.
 - The live test has no stop and no unexplained 400 error.
 

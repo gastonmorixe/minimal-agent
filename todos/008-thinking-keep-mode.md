@@ -3,7 +3,7 @@ project: "minimal-agent"
 id: "008"
 title: "Keep thinking blocks, as an opt-in mode that heals itself"
 type: proposal
-status: in-progress
+status: done
 priority: P2
 area: ["core", "ma-llm-anthropic-plugin"]
 owner: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
@@ -12,7 +12,7 @@ source: "Author of the spec."
 note: "Phase 2 of the thinking and cache work."
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T22:17:57-0500"
+updated-at: "2026-12-23T22:33:00-0500"
 updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -41,6 +41,11 @@ log: # oldest first, add new entries at the end
     sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
     change: updated
     summary: "Phase 2 landed (core 3b065683, plugins 54e39f25, cli d245b1db, web 3c118bb7). Rewrote Progress for the landed state; the live keep test is open, so status stays in-progress."
+  - at: "2026-12-23T22:33:00-0500"
+    session: James
+    sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
+    change: done
+    summary: "Live keep test passed (core 3b065683, Opus 5.6 high, keep vs strip same commit: requests 2..17 keep $1.5161 vs strip $2.6225, no 400, no ladder step). Todo 008 done; default stays strip."
 ---
 
 # 008: Keep thinking blocks, as an opt-in mode that heals itself
@@ -65,13 +70,51 @@ A removed block must never come back, and no block between two kept blocks can b
 - Each step of the ladder has a fault test with a real error body. The loop continues, and the next request is legal.
 - Tests cover resume, fork, a session from strip mode, and the compaction request.
 
-## Progress (2026-12-23 22:07 EST)
+## Progress (2026-12-23 22:33 EST)
 
-Landed in the umbrella as todo 008 Phase 2. Built and tested; the live keep test is open.
+DONE. Phase 2 landed in umbrella `eb94652`; the live keep test passed on 2026-12-24 (see the table below).
 
 Landed:
-- Core `3b065683`, plugins `54e39f25` + pin refresh `af04d733`, cli `d245b1db` + pin refresh `8d50a7f`, web pin refresh `fecdb3f` (no Phase 2 code in web; its previous commit is upstream `3c118bb7`).
+- Core `3b065683`, plugins `54e39f25` + pin refresh `af04d733`, cli `d245b1db` + pin refresh `8d50a7f`, web pin refresh `fecdb3f` (no Phase 2 code in web; its previous commit is upstream `3c118bb7`). Umbrella landing `eb94652`.
 - Root `bun run check` on these commits: exit 0 (core 7034 pass / 6 skip, plugins 11564 pass / 32 skip, cli 5779 pass / 7 skip, web 281 pass and 16 Playwright e2e pass; 0 fail everywhere).
+
+## Live keep test (2026-12-24, core `3b065683`, Opus 5.6, effort high, credential anthropic-plan-oauth-4)
+
+Same commit, same prompt (16 `cat` calls, one read-only file list), two runs: keep first, then strip. Check request on
+haiku-5-5 "say ok" -> OK, no 429. Keep: session `cf4a5574-527b-4b00-8be7-851af7d3dc9d`, net-dbg
+`1798082880345-...-cf4a5574-527b-4b00-8be7-851af7d3dc9d`. Strip: session `b33c9c60-b2c2-4b24-9577-b8a791d0d31c`,
+net-dbg `1798082955031-...-b33c9c60-b2c2-4b24-9577-b8a791d0d31c`. Both 17 requests, all HTTP 200, no 400, no
+ladder step, no policy record in strip, one `thinking_policy` keep record in keep. Keep sent up to 25 thinking blocks,
+strip never more than 2.
+
+| n | keep cost | strip cost | keep cw | strip cw | keep cr | strip cr |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.2520 | 0.0586 | 31219 | 6424 | 0 | 24796 |
+| 2 | 0.0521 | 0.0498 | 4598 | 4598 | 31219 | 31220 |
+| 3 | 0.0425 | 0.0419 | 3843 | 3714 | 35817 | 35818 |
+| 4 | 0.0531 | 0.0858 | 4802 | 8326 | 39660 | 35818 |
+| 5 | 0.0316 | 0.0736 | 2161 | 7114 | 44462 | 39320 |
+| 6 | 0.0791 | 0.1065 | 7938 | 10054 | 46623 | 44012 |
+| 7 | 0.0749 | 0.1464 | 7404 | 15756 | 54561 | 45952 |
+| 8 | 0.0769 | 0.1473 | 7317 | 14865 | 61965 | 53743 |
+| 9 | 0.0757 | 0.1473 | 7073 | 14860 | 69282 | 60966 |
+| 10 | 0.0855 | 0.1604 | 7958 | 15404 | 76355 | 68170 |
+| 11 | 0.1009 | 0.1813 | 9447 | 18107 | 84313 | 75071 |
+| 12 | 0.1050 | 0.2059 | 10098 | 19992 | 93760 | 82877 |
+| 13 | 0.1101 | 0.2144 | 10237 | 21242 | 103858 | 92118 |
+| 14 | 0.1207 | 0.2146 | 11387 | 23138 | 114095 | 101923 |
+| 15 | 0.1309 | 0.2332 | 12608 | 23853 | 125482 | 112743 |
+| 16 | 0.1698 | 0.2745 | 16420 | 29562 | 138090 | 123874 |
+| 17 | 0.2073 | 0.3395 | 18921 | 36076 | 154510 | 136269 |
+| all | 1.7681 | 2.6811 | 173431 | 273085 | 1274052 | 1164690 |
+| 2..17 | 1.5161 | 2.6225 | 142212 | 266661 | 1274052 | 1139894 |
+
+Input 36 tokens each. Output: keep 6287 (thinking 1803), strip 13166. keep cache_read grows every request 2..17;
+strip repeats at n=4 (35818, 35818). Cost at 4/20/8/0.2 USD/MTok (1h cache write).
+
+Limits: one run of each mode on one read-only task. Strip gave more output (13054 against 6175 tokens on requests
+2..17), so a part of the difference is chance. No rejection occurred, so the ladder and the automatic retries are
+tested only with simulated errors, not live. A live resume under keep was not run.
 
 Built (what is in the landed commits):
 
@@ -88,9 +131,8 @@ Reviews: A25 (FAIL on 4 points), round 2 (state FAIL / loop FAIL, 1 blocker: no 
 
 Live probes (Opus 5.6 and 5.5, adaptive thinking): `thinking: {type: "disabled"}` is a 400 on 5.6, so the ladder never turns thinking off. Removing all thinking, also before a `tool_use`, is a 200 on 5.5 and 5.6. The real 400 bodies (bad signature, missing signature, bad `redacted_thinking` data) are test fixtures.
 
-Open: the live keep test (phase 2 keep run against strip on the same commit). `anthropic-plan-oauth-4` is at its 5-hour limit until about 04:50 UTC; oauth-3 has an expired refresh token; oauth-1 and oauth-2 give 403. Plan: `/tmp/phase2-live-keep-plan.md` (local, not in git) and analyzer `/tmp/phase2-live-analyze.py`. Run it after the landing.
 
-Not tested: the live keep run itself (no free credential yet). Todo 010 stays blocked by 008 (and 009); 008 is marked done only after the live keep test passes.
+Not tested: live resume under keep; live ladder/retry rejection paths (only simulated errors). Todo 010 is open, not blocked (008 and 009 are done); its own conditions are not met, so the default stays strip.
 
 New finding while building: todo 015 (a failed partial write in `session-store.ts` can join the next record to the torn line; older than Phase 2).
 
