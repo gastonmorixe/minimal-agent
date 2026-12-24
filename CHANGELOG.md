@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T20:07:26-0500"
+updated-at: "2026-12-23T20:36:29-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-computer-use-test-guard"
+    type: test
+    status: landed
+    detail: "Bump plugins 9a99f268 (ma-computer-use-plugin, tests only). One test used the real lock file of the user and could stop the live Computer helper, or a different process that now had the old PID. A preload in the root and package bunfig.toml now gives each test process a private CUD_DIR, socket and logs. Limit: bun test from the umbrella root or a different package folder does not load the preload, so run these tests from the plugins root or the package. Gate: root bun run check exit 0 on the second run. The first run had 1 failure in the cli test abort-keystroke-tmux, which passes 5 of 5 alone. No core pin or bun.lock change."
   - id: "2026-12-23-reply-open-connection-gzip-fix"
     type: fix
     status: landed
