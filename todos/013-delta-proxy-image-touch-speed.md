@@ -3,15 +3,16 @@ project: "minimal-agent"
 id: "013"
 title: "Touch the images of a session save with utimensat"
 type: performance
-status: open
+status: in-progress
 priority: P3
 area: ["delta-proxy cache"]
+owner: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
 found-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 source: "Part B of todo 006. Measured on delta-proxy v0.2.0."
 note: "Split from 006 when part A landed (delta-proxy 613ade8). Changes a storage safety check (S6) and needs a storage review."
 created-at: "2026-12-23T18:17:00-0500"
 created-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
-updated-at: "2026-12-23T18:17:00-0500"
+updated-at: "2026-12-23T19:17:52-0500"
 updated-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T18:17:00-0500"
@@ -19,6 +20,11 @@ log: # oldest first, add new entries at the end
     sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf"
     change: created
     summary: "Split part B out of 006 after part A landed. Not started."
+  - at: "2026-12-23T19:17:52-0500"
+    session: Sergio
+    sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf"
+    change: started
+    summary: "Claimed 013: utimensat for the image touches of a session save (todo 006 part B)."
 ---
 
 # 013: Touch the images of a session save with utimensat
