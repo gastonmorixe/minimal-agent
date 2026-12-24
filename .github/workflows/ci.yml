@@ -166,6 +166,12 @@ jobs:
         working-directory: minimal-agent-plugins
         run: bun run check
 
+      # `bun test` does not run the Swift helper. This compiles it with the code of
+      # `cud build` and fails when one check of its self-test fails.
+      - name: Check computer-use helper (self-test)
+        timeout-minutes: 10
+        run: bun run scripts/check-computer-helper.ts
+
       - name: Check cli
         working-directory: minimal-agent-cli
         env:
