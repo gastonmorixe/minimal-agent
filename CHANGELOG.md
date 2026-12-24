@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-24T14:00:31-0500"
+updated-at: "2026-12-24T15:11:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-24-computer-use-v8"
+    type: feat
+    status: landed
+    detail: "Bump plugins 8e3206b0 (ma-computer-use-plugin, 9 commits, helper version 8, protocol 3). `Computer` input starts at once when the user is idle: the fixed wait of 2 s is gone. The helper draws its own cursor. A single left click on a native button, check box, radio button, disclosure triangle or empty text field does not move the mouse of the user. The other clicks and a drag move it for a short time and put it back, and move, down, up and a scroll at a point still move it. A snapshot is a short text by default. After a click on a password field, the next `type` or `key` is refused. A pull no longer makes the client stop a helper that it cannot replace. The kill switch error tells the agent to ask the user. Known limit: characters can reach a password field with no secure input when the focus moves late, up to 25 and more if the app reports its focus late. Build the helper (`cud build --if-needed`) after the update. The plugins changelog names the live tests. No core pin or bun.lock change."
   - id: "2026-12-24-computer-use-hardening"
     type: security
     status: landed
