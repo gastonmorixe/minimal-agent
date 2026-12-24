@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T18:55:59-0500"
+updated-at: "2026-12-23T19:27:42-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-computer-use-safe-input"
+    type: security
+    status: landed
+    detail: "Bump plugins 6f130253 (ma-computer-use-plugin, 8 commits). Input goes only to the window that the call names, and a mutating call is never sent again after a timeout. Password field values are not returned or logged. Screen text is marked as untrusted. The agent stops when the user touches the Mac. Adds batch, wait and viewable screenshots. Helper protocol 3, version 6: rebuild the helper, the client refuses an older one. Input now needs the Input Monitoring permission of macOS, else no input is sent. Known limits: trackpad gestures (for example a swipe between Spaces) and media keys do not stop the agent, and one event can still go out as the user starts. A show-password field, window titles and screenshots have no filter. Gate: root bun run check exit 0. Verified offline only, no live input test. No core pin or bun.lock change."
   - id: "2026-12-23-cache-miss-summary"
     type: feat
     status: landed
@@ -247,6 +251,17 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 <!-- pin-approvals:end -->
 
 ### Security
+
+- 2026-12-23: **The `Computer` tool is safer, and input needs a new macOS
+  permission (plugins `6f130253`).** Input goes only to the window that the
+  call names. A click or typed text is never sent again after a timeout. The
+  value of a password field is not returned or logged. The agent stops when
+  you touch the Mac. Grant Input Monitoring to the app that runs the helper,
+  else the tool can read the screen but sends no input. Rebuild the helper
+  (`cud build`): the new client refuses an older one. Known limits: trackpad
+  gestures (for example a swipe between Spaces) and media keys do not stop the
+  agent, and one event can still go out as you start. A "show password" field,
+  window titles and screenshots have no filter. No live input test ran.
 
 - 2026-12-23: **Project plugins need your approval before they load** (todo
   001). Before, a cloned repo could run its own plugin code at startup. Now a
