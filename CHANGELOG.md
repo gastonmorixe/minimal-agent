@@ -6,9 +6,21 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T22:37:23-0500"
+updated-at: "2026-12-24T12:06:25-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-24-release-0.1.2"
+    type: release
+    status: landed
+    detail: "Release 0.1.2 of the umbrella, core aea199a6, plugins 9dc40e12, cli 5a46fed3 and web a58e1616 (first tag of web; web had the version 0.1.0 before). It holds all entries below that are newer than 0.1.1. The changelogs of core, plugins and cli have a 0.1.2 part. The Computer input changes are tested offline only, with no live input test."
+  - id: "2026-12-24-delta-proxy-0.2.3"
+    type: release
+    status: landed
+    detail: "Bump delta-proxy a8c26968 (v0.2.3, published). It releases the faster session saves of todos 006 and 013. After the upgrade from 0.2.2, each open session sends its full history again once: 0.2.3 does not read the session and image files of 0.2.2, and deletes them at the start. A rollback has the same cost. Tested with the published 0.2.2 binary: no reply was lost."
+  - id: "2026-12-24-error-tool-result-media-hoist"
+    type: fix
+    status: landed
+    detail: "Bump core d3b16819, plugins dada2db8 (pin refresh 7b323776), cli 24c75e1 and web 3cd8344 (pin refresh only). The Anthropic Messages API rejects a tool_result with is_error true that holds an image or a document, for example a Computer batch that failed after a screenshot step. Core and the opencode-zen and opencode-go plugins now move the image and document blocks after all other blocks of the message and leave a text marker in the tool_result. Other blocks that are not text become a short text. The request for a result with no error does not change."
   - id: "2026-12-23-media-reject-recovery"
     type: fix
     status: landed
@@ -16,7 +28,7 @@ latest-unreleased:
   - id: "2026-12-23-thinking-history-keep-phase-2"
     type: feat
     status: landed
-    detail: "Bump core 3b065683, plugins 54e39f25 (pin refresh af04d733), cli d245b1db (pin refresh 8d50a7f), web fecdb3f (pin refresh only); todo 008. Phase 2 of thinking-cache stability. The default stays strip: keep requires the explicit Capabilities.thinkingHistoryKeep flag (with priorThinking keep-all and explicit cache markers), and every other model stays on strip. ThinkingPolicyRecord persists mode, ladderStep, reason, reprobeAfterCompactions, compactionsSinceLatch, keepFromAssistantIndex and ladder retry state (ladderRetryCount, nextLadderRetryAt, ladderRetryDelayMs, ladderRetryLimitReached) across save, resume and fork; a strip-to-keep resume removes prior assistant thinking once at that boundary, and a session that ran in keep before gets a cleaned policy record in strip. Remote compaction sends no thinking or redacted_thinking blocks; a turn that has only thinking gets the text block "(thinking omitted)" (in keep and in strip). A rejected kept history steps down the bounded ladder keep -> strip -> strip_all with at most 2 resends per turn and req.thinking unchanged; StreamedResponse.thinkingStripped latches a provider-side strip; post-compaction re-probes back off exponentially (cap 64). After strip_all exhaustion, automatic ladder retries wait 30 s, 2 min, 10 min, then 30 min (limit 4) and start each retry from strip; the schedule and count are saved across a restart, one retrying status event with a 30 s heartbeat runs during each wait, a target switch or an abort ends the wait and gives the attempt back, and after the fourth retry the turn pauses waiting with the pause error text saying that automatic retries are exhausted. Plugins add the explicit 5.x allowlist, tag message_start with thinkingStripped on the withoutThinkingBlocks heal (no plugin latch), let sub-agents inherit strip from a failure-latched lead, and load on a core that has no lastThinkingPolicy export. strip mode never starts the ladder. Open: the live keep test; todo 010 stays blocked by 008."
+    detail: "Bump core 3b065683, plugins 54e39f25 (pin refresh af04d733), cli d245b1db (pin refresh 8d50a7f), web fecdb3f (pin refresh only); todo 008. Phase 2 of thinking-cache stability. The default stays strip: keep requires the explicit Capabilities.thinkingHistoryKeep flag (with priorThinking keep-all and explicit cache markers), and every other model stays on strip. ThinkingPolicyRecord persists mode, ladderStep, reason, reprobeAfterCompactions, compactionsSinceLatch, keepFromAssistantIndex and ladder retry state (ladderRetryCount, nextLadderRetryAt, ladderRetryDelayMs, ladderRetryLimitReached) across save, resume and fork; a strip-to-keep resume removes prior assistant thinking once at that boundary, and a session that ran in keep before gets a cleaned policy record in strip. Remote compaction sends no thinking or redacted_thinking blocks; a turn that has only thinking gets the text block '(thinking omitted)' (in keep and in strip). A rejected kept history steps down the bounded ladder keep -> strip -> strip_all with at most 2 resends per turn and req.thinking unchanged; StreamedResponse.thinkingStripped latches a provider-side strip; post-compaction re-probes back off exponentially (cap 64). After strip_all exhaustion, automatic ladder retries wait 30 s, 2 min, 10 min, then 30 min (limit 4) and start each retry from strip; the schedule and count are saved across a restart, one retrying status event with a 30 s heartbeat runs during each wait, a target switch or an abort ends the wait and gives the attempt back, and after the fourth retry the turn pauses waiting with the pause error text saying that automatic retries are exhausted. Plugins add the explicit 5.x allowlist, tag message_start with thinkingStripped on the withoutThinkingBlocks heal (no plugin latch), let sub-agents inherit strip from a failure-latched lead, and load on a core that has no lastThinkingPolicy export. strip mode never starts the ladder. The live keep test passed (umbrella 2e8a1bd); todo 010 stays open."
   - id: "2026-12-23-complete-reply-kept"
     type: fix
     status: landed
@@ -72,7 +84,7 @@ latest-unreleased:
   - id: "2026-12-23-project-plugin-trust"
     type: security
     status: landed
-    detail: "Bump core cfd992e2, plugins f1ee4071, cli 12712641 and web baa8de39 (todo 001). Plugins in <cwd>/.agents/minimal-agent/plugins load only after the approval of the user. A terminal session asks, each other run skips them with one stderr line. An approval is for one real path and one content hash. New flag --trust-project-plugins (this project, one run) and env MINIMAL_AGENT_TRUST_PROJECT_PLUGINS. Gate before the pin commits: root bun run check exit 0."
+    detail: "Bump core cfd992e2, plugins f1ee4071, cli 12712641 and web baa8de39 (todo 001). Plugins in <cwd>/.agents/minimal-agent/plugins load only after the approval of the user. A terminal session asks, each other run skips them with one stderr line. An approval is for one real path and one content hash. New flag --trust-project-plugins (this project, one run) and env MINIMAL_AGENT_TRUST_PROJECT_PLUGINS. Gate before the pin commits: root bun run check exit 0. Follow-up cli da199c68: help and README say that the env value 1 trusts every project and the flag only the current one."
   - id: "2026-12-23-delta-proxy-022"
     type: fix
     status: landed
@@ -84,7 +96,7 @@ latest-unreleased:
   - id: "2026-12-23-bun-isolation-flags"
     type: fix
     status: landed
-    detail: "Security. Bump core 59907e79, plugins 08cd39e0, cli 6a16d7c6 and web a40cce1c. A start from source gives Bun --config=/dev/null, --no-env-file, --no-install and --tsconfig-override=/dev/null (core BUN_ISOLATION_FLAGS), so the tsconfig.json, jsconfig.json, bunfig.toml and .env of the start folder do not run code or set env variables before our script. Covers ma, the shebangs, sub-agents, background jobs, plugin scripts and web workers. Known limits: bun <path>/src/index.ts without the flags, and project plugins in <cwd>/.agents/minimal-agent/plugins, which still load with no trust prompt."
+    detail: "Security. Bump core 59907e79, plugins 08cd39e0, cli 6a16d7c6 and web a40cce1c. A start from source gives Bun --config=/dev/null, --no-env-file, --no-install and --tsconfig-override=/dev/null (core BUN_ISOLATION_FLAGS), so the tsconfig.json, jsconfig.json, bunfig.toml and .env of the start folder do not run code or set env variables before our script. Covers ma, the shebangs, sub-agents, background jobs, plugin scripts and web workers. Known limits: bun <path>/src/index.ts without the flags, and project plugins in <cwd>/.agents/minimal-agent/plugins, which loaded with no trust prompt until 2026-12-23-project-plugin-trust."
   - id: "2026-12-23-system-cache-marker-cap-2"
     type: feat
     status: landed
@@ -93,6 +105,10 @@ latest-unreleased:
     type: feat
     status: landed
     detail: "Bump delta-proxy 68b34a6 (tag v0.2.0). Hybrid cache: with cache.layers ram and disk, sessions and images are also on disk and survive a restart. Off by default. The disk layer stores plaintext, 24 h after the last use by default. The monitor shows the version and commit of the server. Gate: bun run check exit 0 (200 Rust, 18 installer tests), slow tests and Linux CI passed. No core pin or bun.lock change."
+  - id: "2026-12-23-computer-use-lifecycle"
+    type: feat
+    status: landed
+    detail: "Bump core eba51240, plugins 7b1c2cb1 (pin refresh bbfe8ffa), cli 6529ffb (pin refresh 2bf598a) and web 60aa38f (pin refresh only). ma-computer-use-plugin takes screenshots in a short-lived worker process, one at a time, so the helper itself does not open the capture service of macOS. One helper runs at a time, it exits after an idle time when no session uses it, and a tool call that fails on a helper fault is tried again at most once. Core adds daemon-lease utilities, PluginLoader.dispose, a timeoutMs for each tool and a recover step for tools. On exit, the CLI runs the plugin cleanup and stops child processes with SIGTERM, then SIGKILL after 1.5 s."
   - id: "2026-12-23-acp-cancel-test-race"
     type: test
     status: landed
@@ -111,11 +127,11 @@ latest-unreleased:
     detail: "Bump delta-proxy beaa1d8 (tag v0.1.2). A delta reply is committed only after [DONE] or a finish_reason. Before, an upstream error event in a 200 stream or a cut stream was saved as a complete turn. MAX_BODY_MB default 16 to 90, so a large session can do its full resend after a proxy restart. Gate: proxy bun run check exit 0 (71 Rust, 18 installer tests), Linux CI passed. No core pin or bun.lock change."
   - id: "2026-12-23-claude-56"
     type: feat
-    status: unreleased
+    status: landed
     detail: "Register Claude Opus 5.6 and Sonnet 5.6, make Opus 5.6 the anthropic default. Self-heal the 5.6 thinking-binding 400 (drop_block) and the schema_enforcement_failed stop reason (discard and bounded retry). Refresh the core pin in plugins, CLI and web."
   - id: "2026-12-23-resize-scrollback"
     type: fix
-    status: unreleased
+    status: landed
     detail: "Bump cli 3d403f4. mdstream reads COLUMNS once, at spawn, so after a terminal shrink its raw previews wrapped and each redraw left a fragment in scrollback. PreviewRowFilter cuts each preview to the live width. Accepted limit: a preview painted before the shrink can leave one wrapped fragment on a terminal that reflows. No core pin or bun.lock change."
   - id: "2026-12-22-child-launches"
     type: fix
@@ -304,8 +320,7 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
   background jobs, plugin scripts and web workers use the flags. Before, a
   `tsconfig.json`, `jsconfig.json` or `bunfig.toml` in the start folder could
   run its code with no trust prompt. This does not make an untrusted folder
-  safe: plugins in `<cwd>/.agents/minimal-agent/plugins` still load with no
-  trust prompt.
+  safe: the tools and commands of a session still run in that folder.
 
 ### Changed
 
@@ -561,6 +576,11 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-24: **An image in a failed tool result made the Anthropic API reject
+  the request.** For example, a `Computer` batch that failed after a screenshot
+  step. The image now goes after the tool result, which keeps a text marker
+  (core `d3b16819`, plugins `dada2db8`).
+
 - 2026-12-23: **A model that rejects images no longer blocks the session.** Each
   later turn sent the same image again and failed. Now core replaces the media
   in the history with a short text, shows a notice and sends the turn again
@@ -608,6 +628,11 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   `ratatui` 0.30.2 replaces the version that used `lru` 0.12.5
   (GHSA-rhfx-m35p-ff5j, low severity). Only the monitor view used `lru`, and it
   did not call the affected function.
+- 2026-12-23: **The helper of the `Computer` tool is more stable, and the CLI
+  exits cleanly.** Screenshots run in a short-lived worker process, and the
+  helper exits after an idle time when no session uses it. On exit, the CLI runs the plugin
+  cleanup and stops child processes (core `eba51240`, plugins `7b1c2cb1`, cli
+  `6529ffb`).
 - 2026-12-23: **An ACP end-to-end test failed when a mock answer came late.**
   The test cancelled the second turn before its answer was complete, so the
   usage was 0. It now waits until the tool of that turn runs (plugins

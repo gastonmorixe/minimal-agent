@@ -1,6 +1,6 @@
 {
   "name": "minimal-agent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Umbrella monorepo: git submodules for minimal-agent-core, minimal-agent-plugins, minimal-agent-cli, and minimal-agent-web.",
   "homepage": "https://github.com/gastonmorixe/minimal-agent",
