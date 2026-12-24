@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T22:34:11-0500"
+updated-at: "2026-12-23T22:37:23-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-media-reject-recovery"
+    type: fix
+    status: landed
+    detail: "Bump core 3c05d329, plugins 61a3e25c (pin refresh 00d444ff), cli 2dc0894 (pin refresh a8b2ac5) and web 2d061c2 (pin refresh only). When a provider rejects a request because of image, document, audio or video input, core replaces each media block in the history with a short text, shows one media_stripped notice and sends the turn again once. Not after an abort, a target change or the first output. One call sends 4 requests at most, together with the thinking ladder. The CLI and ACP show the notice. Limits: the session log keeps the media, so --resume pays one more rejected request, and a 415 for one file type (for example image/tiff) also removes all media. Written by Julia. Gate before the pin commits: root bun run check exit 0. No bun.lock change other than the core pin."
   - id: "2026-12-23-thinking-history-keep-phase-2"
     type: feat
     status: landed
@@ -556,6 +560,12 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-23: **A model that rejects images no longer blocks the session.** Each
+  later turn sent the same image again and failed. Now core replaces the media
+  in the history with a short text, shows a notice and sends the turn again
+  once (core `3c05d329`). `--resume` loads the media again and pays one more
+  rejected request.
 
 - 2026-12-23: **A gzip chat reply that stopped early could throw an unhandled
   error and exit the CLI.** `replayStream.cancel` released the reader before
