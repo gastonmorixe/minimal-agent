@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-24T12:29:20-0500"
+updated-at: "2026-12-24T12:57:37-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-24-user-rollback-draft-doubling"
+    type: fix
+    status: landed
+    detail: "Bump core 2171275f, cli 63b4f1c1 (fix 4bd3ccd), plugins ae7957e5 and web 7448caf0 (pin refresh only). A restored draft no longer doubles after a failed turn and a resume. The new session record user_rollback names the user records of the failed turn, and a resume removes exactly those. Queued text, tool results and compacted history stay. Version 0.1.2 opens a session with this record but ignores it, so it can still show the doubled draft. Known limit: after a resume with a draft and a /continue, the unsent draft stays in the history of the next resume."
   - id: "2026-12-24-cli-release-check"
     type: ci
     status: landed
