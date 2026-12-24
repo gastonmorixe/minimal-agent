@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-24T12:06:25-0500"
+updated-at: "2026-12-24T12:29:20-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-24-cli-release-check"
+    type: ci
+    status: landed
+    detail: "Bump cli 227bd787 (59d0d22a and 227bd787, no change to the product code). The release check of the macOS binary expected protocol 2 of the Computer helper, but the helper speaks protocol 3, so the first build of the cli release 0.1.2 failed. The cli tag v0.1.2 is on 59d0d22a. The umbrella tag v0.1.2 records cli 5a46fed3, which differs only in that test script. The daily nightly of the cli moved to 06:23 UTC, because GitHub never started its schedule."
   - id: "2026-12-24-release-0.1.2"
     type: release
     status: landed
