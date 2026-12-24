@@ -1,6 +1,7 @@
 name: CI
 
-# Umbrella gate: init submodules, install core, plugins, cli, and web, run all four checks.
+# Umbrella gate: init submodules, install core, plugins, cli, and web, run all four checks,
+# then the self-test of the computer-use helper.
 # Private sibling submodules are read with the `minimal-agent-ci` GitHub App
 # (contents:read + metadata:read). The check job mints a short-lived (1h)
 # installation token from vars.MA_APP_ID + secrets.MA_APP_PRIVATE_KEY, scoped
@@ -184,6 +185,12 @@ jobs:
           # sideband byte tests, it does not skip them.
           MA_REQUIRE_PLUGINS: "1"
         run: bun run check
+
+      # `bun test` does not run the Swift helper. This compiles it with the code of
+      # `cud build` and fails when one check of its self-test fails.
+      - name: Check computer-use helper (self-test)
+        timeout-minutes: 10
+        run: bun run scripts/check-computer-helper.ts
 
       - name: Version status (informational)
         run: bun run scripts/version.ts status
