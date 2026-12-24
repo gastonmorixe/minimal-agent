@@ -12,7 +12,7 @@ source: "Author of the spec."
 note: "Phase 2 of the thinking and cache work."
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T22:15:44-0500"
+updated-at: "2026-12-23T22:17:57-0500"
 updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -70,7 +70,7 @@ A removed block must never come back, and no block between two kept blocks can b
 Landed in the umbrella as todo 008 Phase 2. Built and tested; the live keep test is open.
 
 Landed:
-- Core `3b065683`, plugins `54e39f25`, cli `d245b1db`, web `3c118bb7`. Each of plugins, cli and web also gets one core pin refresh commit on top (listed below when the landing commit is made).
+- Core `3b065683`, plugins `54e39f25` + pin refresh `af04d733`, cli `d245b1db` + pin refresh `8d50a7f`, web pin refresh `fecdb3f` (no Phase 2 code in web; its previous commit is upstream `3c118bb7`).
 - Root `bun run check` on these commits: exit 0 (core 7034 pass / 6 skip, plugins 11564 pass / 32 skip, cli 5779 pass / 7 skip, web 281 pass and 16 Playwright e2e pass; 0 fail everywhere).
 
 Built (what is in the landed commits):
