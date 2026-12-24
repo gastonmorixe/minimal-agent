@@ -166,6 +166,11 @@ jobs:
         working-directory: minimal-agent-plugins
         run: bun run check
 
+      - name: THROWAWAY, remove the password check
+        run: |
+          bun run scripts/ci-red-mutation.ts
+          git -C minimal-agent-plugins diff
+
       # `bun test` does not run the Swift helper. This compiles it with the code of
       # `cud build` and fails when one check of its self-test fails.
       - name: Check computer-use helper (self-test)
