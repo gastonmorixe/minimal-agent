@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T19:51:01-0500"
+updated-at: "2026-12-23T20:07:26-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-reply-open-connection-gzip-fix"
+    type: fix
+    status: landed
+    detail: "Core b2f9846f, core pins in plugins 3b0ecd31, cli fc163d3, web a9e2c62 (todo 005 review A). The todo 005 parser change in ea652f83 reached a latent bug in replayStream.cancel: releaseLock before cancel, so a gzip chat reply that stops early threw an unhandled TypeError and the source was not cancelled. ma-llm-opencode-go-plugin passes contentEncoding, so a normal reply hit it. Review by Shirley (PASS). Core gate exit 0 (6927 pass), root check exit 0."
   - id: "2026-12-23-reply-open-connection"
     type: fix
     status: landed
@@ -519,6 +523,10 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-23: **A gzip chat reply that stopped early could throw an unhandled
+  error and exit the CLI.** `replayStream.cancel` released the reader before
+  cancelling it (core `b2f9846f`).
 
 - 2026-12-23: **A complete reply on a connection the provider kept open was sent
   again.** Both stream readers waited for EOF, so the watchdog fired
