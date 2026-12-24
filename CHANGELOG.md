@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-23T19:27:42-0500"
+updated-at: "2026-12-23T19:51:01-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-23-reply-open-connection"
+    type: fix
+    status: landed
+    detail: "Core ea652f83, plugins 6536a828, core pins in plugins a499a6a9, cli 7426940, web 8ea5e65 (todo 005). A complete reply on a connection the provider keeps open is no longer retried: the plain chat parser stops a short grace (250 ms) after finish_reason and cancels the wire; the delta parser ends at delta.done or after a short grace from [DONE]. Before, both waited for EOF, the stream watchdog fired stream_idle, and the same request went again (the provider can bill it twice). A stream cut before its end event still fails and is retried."
   - id: "2026-12-23-computer-use-safe-input"
     type: security
     status: landed
@@ -515,6 +519,11 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-23: **A complete reply on a connection the provider kept open was sent
+  again.** Both stream readers waited for EOF, so the watchdog fired
+  `stream_idle` and core resent the request (core `ea652f83`, plugins
+  `6536a828`).
 
 - 2026-12-23: **Plugin subprocesses ran with the project folder as cwd, so Bun
   read the project's `tsconfig.json`, `bunfig.toml` and `.env`.** Core now starts

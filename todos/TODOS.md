@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T19:17:52-0500"
-updated-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
+updated-at: "2026-12-23T19:51:01-0500"
+updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -80,6 +80,11 @@ log: # oldest first, add new entries at the end
     sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf"
     change: started
     summary: "Claimed 013: utimensat for the image touches of a session save (todo 006 part B)."
+  - at: "2026-12-23T19:51:01-0500"
+    session: Gary
+    sid: "bdf965f5-82d5-48a0-926c-0c627d353460"
+    change: updated
+    summary: "Set 005 to done (core ea652f83, plugins 6536a828)."
 ---
 
 # Todos
@@ -92,7 +97,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [002](002-diagnostics-loads-project-typescript.md) | Diagnostics plugin runs the TypeScript package of the project | security | P1 | done, plugins `436e1951` |
 | [003](003-plugin-subprocess-bun-isolation.md) | Isolate the Bun subprocesses of plugins from the project | security | P2 | done, core `b111e6a8` |
 | [004](004-limit-unknown-provider-error-retries.md) | Limit the retries of unknown provider errors | finding | P2 | done, core `2e6ae2c`, plugins `cc041140` |
-| [005](005-reply-complete-connection-open.md) | Complete reply on an open connection can be billed two times | finding | P2 | open |
+| [005](005-reply-complete-connection-open.md) | Complete reply on an open connection can be billed two times | finding | P2 | done, core `ea652f83`, plugins `6536a828` |
 | [006](006-delta-proxy-save-latency.md) | Faster session saves in delta-proxy | performance | P3 | done, delta-proxy `613ade8` |
 | [007](007-client-cancels-at-17-seconds.md) | Find the source of client cancels at 17.8 seconds | finding | P2 | done, core `06d69160` |
 | [008](008-thinking-keep-mode.md) | Keep thinking blocks, as an opt-in mode that heals itself | proposal | P2 | in progress, James |
