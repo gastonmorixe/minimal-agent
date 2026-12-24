@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-24T17:00:35-0500"
-updated-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
+updated-at: "2026-12-24T18:19:17-0500"
+updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -110,6 +110,11 @@ log: # oldest first, add new entries at the end
     sid: "5ad95f33-fe98-4086-bada-1886cf8343f0"
     change: updated
     summary: "Added 016 (an abandoned reply keeps the delta session in flight). Next number 017."
+  - at: "2026-12-24T18:19:17-0500"
+    session: Shirley
+    sid: "c45d3426-7132-4149-bff9-51bea2746097"
+    change: updated
+    summary: "Added 017 (a core SSE grace test fails on a slow CI runner). Next number 018."
 ---
 
 # Todos
@@ -134,8 +139,9 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [014](014-delta-proxy-upstream-eof.md) | delta-proxy waits for the upstream to close before it saves a turn | finding | P3 | open |
 | [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | open |
 | [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open |
+| [017](017-core-sse-grace-test-timing.md) | A core SSE grace test fails on a slow CI runner | finding | P3 | open |
 
-Next number: **017**
+Next number: **018**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
