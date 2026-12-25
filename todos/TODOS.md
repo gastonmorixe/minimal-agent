@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T15:46:31-0500"
+updated-at: "2026-12-25T15:58:16-0500"
 updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -130,6 +130,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Added 020 (computer-use checks on a Mac with a desktop). 019 is reserved for the owner guard of the generic codec. Next number 021."
+  - at: "2026-12-25T15:58:16-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Added 019 (Hannah) and 021 to 024 (Amanda, from the review of 018). Next number 025."
 ---
 
 # Todos
@@ -156,9 +161,14 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open, partly done in core `ca3b0271` |
 | [017](017-core-sse-grace-test-timing.md) | A core SSE grace test fails on a slow CI runner | finding | P3 | done, core `592cbf5d` |
 | [018](018-oauth-refresh-lock.md) | OAuth token refresh has no lock, and unused logins expire | finding | P2 | open |
+| [019](019-delta-codec-turn-owner.md) | The generic delta codec has no turn owner and does not see an abort | finding | P3 | in progress, Hannah |
 | [020](020-computer-use-desktop-checks.md) | Test the computer-use helper on a Mac with a desktop | finding | P3 | blocked, needs a Mac with a desktop |
+| [021](021-stale-lock-race.md) | Two sessions can take the same stale lock | finding | P3 | open |
+| [022](022-oauth-refresh-time-limit.md) | An OAuth refresh has no time limit and ignores a user abort | finding | P2 | open |
+| [023](023-auth-store-temp-files.md) | A killed store write leaves a temporary file with credentials | finding | P3 | open |
+| [024](024-file-lock-exit-cleanup.md) | The exit cleanup of file-lock.ts removes the lock of a peer | finding | P3 | open |
 
-Next number: **021**
+Next number: **025**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
