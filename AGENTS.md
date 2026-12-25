@@ -563,8 +563,7 @@ scoped to core, config, plugins, cli and web. `actions/checkout@v7` takes
 URLs the cli, plugins, and web use to install `@minimal-agent/core` and
 `@minimal-agent/config`. Default `GITHUB_TOKEN` cannot clone
 other private repos, which is why only the monorepo runs the full gate. CI pins public Bun **1.5.0** and Node **26** (the current LTS), the same as
-local. `engines.bun` stays `>=1.4.4`, but no CI job tests 1.4.4 any more: raising
-the minimum to 1.5.0 is a release decision. Local canary/patched Bun is not what workflows
+local, and `engines.bun` requires `>=1.5.0`. Local canary/patched Bun is not what workflows
 download. Action majors: `actions/checkout@v7`, `actions/setup-node@v7`, `oven-sh/setup-bun@v2`,
 `actions/upload-artifact@v7` (core release), `softprops/action-gh-release@v3`.
 
