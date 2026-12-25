@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-24T18:19:17-0500"
-updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
+updated-at: "2026-12-25T15:20:59-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -115,6 +115,11 @@ log: # oldest first, add new entries at the end
     sid: "c45d3426-7132-4149-bff9-51bea2746097"
     change: updated
     summary: "Added 017 (a core SSE grace test fails on a slow CI runner). Next number 018."
+  - at: "2026-12-25T15:20:59-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Added 018 (OAuth token refresh has no lock, and unused logins expire). Next number 019."
 ---
 
 # Todos
@@ -140,8 +145,9 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | open |
 | [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open |
 | [017](017-core-sse-grace-test-timing.md) | A core SSE grace test fails on a slow CI runner | finding | P3 | open |
+| [018](018-oauth-refresh-lock.md) | OAuth token refresh has no lock, and unused logins expire | finding | P2 | open |
 
-Next number: **018**
+Next number: **019**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
