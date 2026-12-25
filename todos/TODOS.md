@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T15:58:16-0500"
+updated-at: "2026-12-25T15:58:58-0500"
 updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -135,6 +135,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Added 019 (Hannah) and 021 to 024 (Amanda, from the review of 018). Next number 025."
+  - at: "2026-12-25T15:58:58-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Added 025 (found by Mia in the review of 014). Next number 026."
 ---
 
 # Todos
@@ -167,8 +172,9 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [022](022-oauth-refresh-time-limit.md) | An OAuth refresh has no time limit and ignores a user abort | finding | P2 | open |
 | [023](023-auth-store-temp-files.md) | A killed store write leaves a temporary file with credentials | finding | P3 | open |
 | [024](024-file-lock-exit-cleanup.md) | The exit cleanup of file-lock.ts removes the lock of a peer | finding | P3 | open |
+| [025](025-delta-proxy-text-with-bad-tool-index.md) | A late chunk with a bad tool index stores text that the client does not get | finding | P3 | open |
 
-Next number: **025**
+Next number: **026**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
