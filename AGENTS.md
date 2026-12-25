@@ -158,9 +158,10 @@ install in any submodule is the root install, so there is nothing more to run.
   (typecheck, oxlint, format, biome, tests, build, Playwright e2e)
 
 Root `bun run check` runs the pin report and `catalogs:check`, then the four
-gates in that order. It is the same set of gates as the `check` job of the
-umbrella CI. These gates run on the root install, so they use the local core
-checkout. `bun run pins:verify --check` runs each gate in a standalone clone,
+gates in that order. The `check` job of the umbrella CI runs the same four gates,
+and then the self-test of the computer-use helper
+(`bun run scripts/check-computer-helper.ts`, macOS only). These gates run on the
+root install, so they use the local core checkout. `bun run pins:verify --check` runs each gate in a standalone clone,
 on the pinned core. It runs fewer tests: the tests that need a sibling checkout
 skip themselves.
 
@@ -538,7 +539,7 @@ commits, it also commits monorepo submodule pin bumps.
 | plugins  | `ci.yml` (commitlint only), `release.yml` (stable `v*` only)                                                           |
 | cli      | `ci.yml` (commitlint only), `release.yml` (daily nightly + stable on `v*`: compiled binaries, no gate, binary e2e)     |
 | web      | `ci.yml` (commitlint only)                                                                                             |
-| monorepo | `ci.yml` (commitlint + submodule retry + core, plugins, cli, web checks), `release.yml` (stable `v*` + pin notes)     |
+| monorepo | `ci.yml` (commitlint + submodule retry + core, plugins, cli, web checks + helper self-test), `release.yml` (stable `v*` + pin notes)     |
 
 **The monorepo CI is the only full gate.** Core, cli, plugins and web depend on
 private git repos (`@minimal-agent/core`, `@minimal-agent/config`), and each
@@ -546,7 +547,8 @@ repo's own `GITHUB_TOKEN` cannot read another private repo. So their standalone
 workflows install only the pinned `@commitlint/*` packages (a `jq` filter of
 package.json) and lint the commit message. No deploy keys and no per-repo
 secrets. To gate a submodule change, push it, then bump its gitlink here: the
-monorepo `ci.yml` runs all four `bun run check` gates on that commit. The job
+monorepo `ci.yml` runs all four `bun run check` gates on that commit, and the
+self-test of the computer-use helper. The job
 installs at the root, so it uses the core gitlink checkout and does not read
 the committed lockfiles of the submodules. `bun run pins:verify` tests those.
 
