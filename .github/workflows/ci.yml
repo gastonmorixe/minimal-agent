@@ -58,10 +58,11 @@ jobs:
   check:
     name: core, plugins, cli, and web check
     runs-on: macos-latest
-    timeout-minutes: 45
+    # Max of the last 20 good runs (2026-12-25): 731 s.
+    timeout-minutes: 30
     steps:
       # Installation token for the minimal-agent-ci App, scoped to the private
-      # siblings. Expires after 1h, which covers this job's 45 min timeout.
+      # siblings. Expires after 1h, which covers this job's 30 min timeout.
       - name: Create GitHub App token
         id: app-token
         uses: actions/create-github-app-token@v3
@@ -158,7 +159,7 @@ jobs:
       - name: Check core
         working-directory: minimal-agent-core
         # The step takes 2 to 3 min. A hung test then costs 10 min, not the
-        # 45 min job limit. This limit cannot stop a job on a lost runner.
+        # 30 min job limit. This limit cannot stop a job on a lost runner.
         timeout-minutes: 10
         env:
           # The plugins sibling is checked out: a missing codec fails the
@@ -168,10 +169,14 @@ jobs:
 
       - name: Check plugins
         working-directory: minimal-agent-plugins
+        # Max of the last 20 good runs (2026-12-25): 210 s.
+        timeout-minutes: 12
         run: bun run check
 
       - name: Check cli
         working-directory: minimal-agent-cli
+        # Max of the last 20 good runs (2026-12-25): 138 s.
+        timeout-minutes: 10
         env:
           # The plugins sibling is checked out: a missing codec fails the
           # sideband byte tests, it does not skip them.
@@ -181,7 +186,7 @@ jobs:
       - name: Check web
         working-directory: minimal-agent-web
         # The step takes about 2 min. A hung browser install (Playwright 1.56.1
-        # on Node 26) then costs 15 min, not the 45 min job limit.
+        # on Node 26) then costs 15 min, not the 30 min job limit.
         timeout-minutes: 15
         env:
           # The plugins sibling is checked out: a missing codec fails the
