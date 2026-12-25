@@ -55,6 +55,10 @@ For 3 and 4, also record the two facts that the helper reads: the launchd lookup
 of `com.apple.windowserver.active`, and if `CGSessionCopyCurrentDictionary()` is
 nil.
 
+The program `ma-computer-use-plugin/scripts/diagnostics/ws.swift` on the branch
+`computer-use-next` prints these facts. The run commands are at its top. It ran
+only on a Mac with no desktop.
+
 On a Mac with no desktop, use `MA_COMPILE_NO_HELPER=1` for development builds.
 
 ## Where to continue
