@@ -157,6 +157,9 @@ jobs:
 
       - name: Check core
         working-directory: minimal-agent-core
+        # The step takes 2 to 3 min. A hung test then costs 10 min, not the
+        # 45 min job limit. This limit cannot stop a job on a lost runner.
+        timeout-minutes: 10
         env:
           # The plugins sibling is checked out: a missing codec fails the
           # sideband byte tests, it does not skip them.
