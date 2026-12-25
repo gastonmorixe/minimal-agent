@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T16:17:11-0500"
+updated-at: "2026-12-25T16:45:58-0500"
 updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -150,6 +150,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Set 019 to done. Added 026, the follow-up of 019 in split-sse.ts."
+  - at: "2026-12-25T16:45:58-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Set 014 to done. Added 027 (old restart_safe in the monitor), written by Mia."
 ---
 
 # Todos
@@ -171,7 +176,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | done, plugins `5e25a37` |
 | [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
 | [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | done, delta-proxy `25965cd` |
-| [014](014-delta-proxy-upstream-eof.md) | delta-proxy waits for the upstream to close before it saves a turn | finding | P3 | open |
+| [014](014-delta-proxy-upstream-eof.md) | delta-proxy waits for the upstream to close before it saves a turn | finding | P3 | done, delta-proxy `962963b` (0.3.1) |
 | [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | done, core `cb107238` |
 | [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open, partly done in core `ca3b0271` |
 | [017](017-core-sse-grace-test-timing.md) | A core SSE grace test fails on a slow CI runner | finding | P3 | done, core `592cbf5d` |
@@ -184,6 +189,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [024](024-file-lock-exit-cleanup.md) | The exit cleanup of file-lock.ts removes the lock of a peer | finding | P3 | open |
 | [025](025-delta-proxy-text-with-bad-tool-index.md) | A late chunk with a bad tool index stores text that the client does not get | finding | P3 | open |
 | [026](026-split-sse-cancel-wake.md) | The native delta reader keeps each chunk in memory until the reply ends | finding | P3 | open |
+| [027](027-delta-proxy-old-restart-safe.md) | The delta-proxy monitor can show an old restart_safe with no age | finding | P3 | open |
 
 Next number: **026**
 

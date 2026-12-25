@@ -3,21 +3,26 @@ project: "minimal-agent"
 id: "014"
 title: "delta-proxy waits for the upstream to close before it saves a turn"
 type: finding
-status: open
+status: done
 priority: P3
 area: ["delta-proxy", "ma-llm-generic-endpoint-plugin"]
 found-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
 source: "Review B of todo 005. Older than delta-proxy v0.2.0."
 created-at: "2026-12-23T21:57:22-0500"
 created-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
-updated-at: "2026-12-23T21:57:22-0500"
-updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
+updated-at: "2026-12-25T16:45:58-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T21:57:22-0500"
     session: Shirley
     sid: "c45d3426-7132-4149-bff9-51bea2746097"
     change: created
     summary: "Split from the review of 005."
+  - at: "2026-12-25T16:45:58-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Done in delta-proxy 0.3.1 (962963b, built by Brenda, reviewed by Mia): the proxy waits 100 ms after [DONE]. Measured with a held socket: 480 of 480 clean turns, maximum 154 ms. Known limit: a provider that sends no [DONE] and holds its socket still delays delta.done."
 ---
 
 # 014: delta-proxy waits for the upstream to close before it saves a turn
