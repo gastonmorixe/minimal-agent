@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T15:58:58-0500"
+updated-at: "2026-12-25T16:02:17-0500"
 updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -140,6 +140,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Added 025 (found by Mia in the review of 014). Next number 026."
+  - at: "2026-12-25T16:02:17-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Set 018 to partly done: the lock is on main, the refresh of unused logins is open."
 ---
 
 # Todos
@@ -165,7 +170,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | done, core `cb107238` |
 | [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open, partly done in core `ca3b0271` |
 | [017](017-core-sse-grace-test-timing.md) | A core SSE grace test fails on a slow CI runner | finding | P3 | done, core `592cbf5d` |
-| [018](018-oauth-refresh-lock.md) | OAuth token refresh has no lock, and unused logins expire | finding | P2 | open |
+| [018](018-oauth-refresh-lock.md) | OAuth token refresh has no lock, and unused logins expire | finding | P2 | open, partly done in core `99d4cffa` |
 | [019](019-delta-codec-turn-owner.md) | The generic delta codec has no turn owner and does not see an abort | finding | P3 | in progress, Hannah |
 | [020](020-computer-use-desktop-checks.md) | Test the computer-use helper on a Mac with a desktop | finding | P3 | blocked, needs a Mac with a desktop |
 | [021](021-stale-lock-race.md) | Two sessions can take the same stale lock | finding | P3 | open |

@@ -10,7 +10,7 @@ found-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 source: "Read in the code. The missing lock was not reproduced. The expired login was seen in real use on 2026-12-23."
 created-at: "2026-12-25T15:20:59-0500"
 created-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
-updated-at: "2026-12-25T15:20:59-0500"
+updated-at: "2026-12-25T16:02:17-0500"
 updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:20:59-0500"
@@ -18,6 +18,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: created
     summary: "Added after Tommy asked why Anthropic logins expire."
+  - at: "2026-12-25T16:02:17-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Steps 1 to 3 are on main (core 99d4cffa, built by Amanda). Step 4, the refresh of a login that nobody uses, is not built. Related todos: 021 to 024."
 ---
 
 # 018: OAuth token refresh has no lock, and unused logins expire
