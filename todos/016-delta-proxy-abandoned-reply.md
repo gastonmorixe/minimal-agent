@@ -10,14 +10,19 @@ found-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
 source: "Finding A3 of the code review of the native delta proxy. Reproduced with a fake transport, not with a real provider plugin."
 created-at: "2026-12-24T17:00:35-0500"
 created-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
-updated-at: "2026-12-24T17:00:35-0500"
-updated-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
+updated-at: "2026-12-25T15:41:51-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-24T17:00:35-0500"
     session: Mateo
     sid: "5ad95f33-fe98-4086-bada-1886cf8343f0"
     change: created
     summary: "Added from the code review of the native delta proxy. No installed provider plugin was found that can cause it."
+  - at: "2026-12-25T15:41:51-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Partly done in core ca3b0271: the gzip cancel, an owner id for each turn, and a debug line for a fork. Open: a reply that nobody reads or cancels, on an open socket, keeps the session in flight. A takeover was rejected, because it can lose a live reply."
 ---
 
 # 016: An abandoned reply keeps the delta session in flight

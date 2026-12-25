@@ -3,20 +3,26 @@ project: "minimal-agent"
 id: "015"
 title: "A failed partial session write can swallow the next record"
 type: finding
-status: open
+status: done
 priority: P2
 area: ["core"]
 source: "Found by a reviewer of todo 008 with a simulated torn write. Older than Phase 2."
+landed: { core: "cb107238" }
 created-at: "2026-12-23T22:07:27-0500"
 created-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
-updated-at: "2026-12-23T22:07:27-0500"
-updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
+updated-at: "2026-12-25T15:41:51-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T22:07:27-0500"
     session: James
     sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
     change: created
     summary: "Added 015: a torn partial write in session-store.ts lets the next record join the torn line."
+  - at: "2026-12-25T15:41:51-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: done
+    summary: "A record after a torn line starts on its own line. The index files of the store have the same protection."
 ---
 
 # 015: A failed partial session write can swallow the next record

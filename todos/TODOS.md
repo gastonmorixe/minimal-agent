@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T15:20:59-0500"
+updated-at: "2026-12-25T15:41:51-0500"
 updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -120,6 +120,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Added 018 (OAuth token refresh has no lock, and unused logins expire). Next number 019."
+  - at: "2026-12-25T15:41:51-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Set 015 and 017 to done, 010 to rejected (decision of the user), and 016 to partly done."
 ---
 
 # Todos
@@ -137,14 +142,14 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [007](007-client-cancels-at-17-seconds.md) | Find the source of client cancels at 17.8 seconds | finding | P2 | done, core `06d69160` |
 | [008](008-thinking-keep-mode.md) | Keep thinking blocks, as an opt-in mode that heals itself | proposal | P2 | done, core `3b065683`, plugins `54e39f25` (+ pin `af04d733`), cli `d245b1db` (+ pin `8d50a7f`), umbrella `eb94652`; live keep test passed |
 | [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | done, core `f759ff35`, plugins `0526e94d`, cli `6d29f5b` |
-| [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | open (user decides on the long live test) |
+| [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | rejected, strip stays the default, the TUI names the keep option |
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | done, plugins `5e25a37` |
 | [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
 | [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | done, delta-proxy `25965cd` |
 | [014](014-delta-proxy-upstream-eof.md) | delta-proxy waits for the upstream to close before it saves a turn | finding | P3 | open |
-| [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | open |
-| [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open |
-| [017](017-core-sse-grace-test-timing.md) | A core SSE grace test fails on a slow CI runner | finding | P3 | open |
+| [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | done, core `cb107238` |
+| [016](016-delta-proxy-abandoned-reply.md) | An abandoned reply keeps the delta session in flight | finding | P3 | open, partly done in core `ca3b0271` |
+| [017](017-core-sse-grace-test-timing.md) | A core SSE grace test fails on a slow CI runner | finding | P3 | done, core `592cbf5d` |
 | [018](018-oauth-refresh-lock.md) | OAuth token refresh has no lock, and unused logins expire | finding | P2 | open |
 
 Next number: **019**

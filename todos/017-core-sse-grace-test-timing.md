@@ -3,21 +3,27 @@ project: "minimal-agent"
 id: "017"
 title: "A core SSE grace test fails on a slow CI runner"
 type: finding
-status: open
+status: done
 priority: P3
 area: ["core tests"]
 found-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
 source: "Umbrella CI run 51677574790 (PR 8), attempt 1 failed and attempt 2 passed on the same commit. Not reproduced locally: 5 of 5 local runs pass."
+landed: { core: "592cbf5d" }
 created-at: "2026-12-24T18:19:17-0500"
 created-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
-updated-at: "2026-12-24T18:19:17-0500"
-updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
+updated-at: "2026-12-25T15:41:51-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-24T18:19:17-0500"
     session: Shirley
     sid: "c45d3426-7132-4149-bff9-51bea2746097"
     change: created
     summary: "Added after one failure of the test on the macos-latest runner (Bun 1.5.0, Node 26). Not a condition for PR 8."
+  - at: "2026-12-25T15:41:51-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: done
+    summary: "Each wait and the sum of the waits have a margin of 500 ms or more. No product code changed."
 ---
 
 # 017: A core SSE grace test fails on a slow CI runner
