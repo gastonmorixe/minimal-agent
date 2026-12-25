@@ -3,7 +3,7 @@ project: "minimal-agent"
 id: "019"
 title: "The generic delta codec has no turn owner and does not see an abort"
 type: finding
-status: in-progress
+status: done
 priority: P3
 area: ["core delta-proxy", "ma-llm-generic-endpoint-plugin"]
 owner: { name: Hannah, sid: "a33fb554-1b40-4e79-a176-7686b18188f8" }
@@ -11,14 +11,19 @@ found-by: { name: Martha, sid: "87bf6b3e-c26b-46ab-82b5-ef3b12f981a6" }
 source: "Review of 016 by Martha. Raymond found the fork fault by reading. Reproduced with tests, and with the real adapter and built proxies by Brenda. Not seen with a real provider."
 created-at: "2026-12-25T15:47:32-0500"
 created-by: { name: Hannah, sid: "a33fb554-1b40-4e79-a176-7686b18188f8" }
-updated-at: "2026-12-25T15:47:32-0500"
-updated-by: { name: Hannah, sid: "a33fb554-1b40-4e79-a176-7686b18188f8" }
+updated-at: "2026-12-25T16:17:11-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:47:32-0500"
     session: Hannah
     sid: "a33fb554-1b40-4e79-a176-7686b18188f8"
     change: created
     summary: "Written with the fix ready for review: core ae5c2e4e and 5a3b1dfb, plugins 701ca305. Not landed."
+  - at: "2026-12-25T16:17:11-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Done: core 529d48bb and a1f18d14, plugins e670e432. The follow-up in split-sse.ts is now todo 026."
 ---
 
 # 019: The generic delta codec has no turn owner and does not see an abort
@@ -79,7 +84,7 @@ abort, the idle limit and the post-stop close.
 
 ## Follow-up, not repaired here
 
-- `split-sse.ts:115` and `:300` (core): `cancelWake` has the same pattern in the
+- Now todo 026. `split-sse.ts:115` and `:300` (core): `cancelWake` has the same pattern in the
   native transport. Brenda measured 10.3 MB of heap growth for one reply of 30000
   small chunks. It is older than this todo. By reading, the memory is free after
   the reply ends.

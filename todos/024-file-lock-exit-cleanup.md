@@ -10,19 +10,24 @@ found-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 source: "Review of W3 of todo 018 by sub-agent A22 of Raymond, by reading. Then reproduced by Amanda with two real processes. Not seen in real use."
 created-at: "2026-12-25T15:57:56-0500"
 created-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
-updated-at: "2026-12-25T15:57:56-0500"
-updated-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
+updated-at: "2026-12-25T16:17:11-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:57:56-0500"
     session: Amanda
     sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4"
     change: created
     summary: "Added from the review of W3 (core 2bf4978c), with the result of a test."
+  - at: "2026-12-25T16:17:11-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "The fix of the same fault in lockfile.ts is on main as core fc0c98dc (before: 2bf4978c). file-lock.ts is not changed."
 ---
 
 # 024: The exit cleanup of file-lock.ts removes the lock of a peer
 
-The line numbers are for core `2bf4978c`.
+The line numbers are for core `fc0c98dc`.
 
 ## Problem
 
@@ -38,7 +43,7 @@ path in `heldLocks` and does not check the owner:
    same file, and one change can be lost.
 
 It is the same fault as W3 of todo 018 in `src/infra/lockfile.ts`, which core
-`2bf4978c` corrects. That commit does not change `file-lock.ts`.
+`fc0c98dc` corrects. That commit does not change `file-lock.ts`.
 
 `release()` of a handle has no such fault. It compares the session, the process
 id and the time first (`:352-376`).
