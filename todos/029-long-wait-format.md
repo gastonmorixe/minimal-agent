@@ -3,21 +3,27 @@ project: "minimal-agent"
 id: "029"
 title: "Show a long quota wait in days, with the reset time"
 type: proposal
-status: open
+status: done
 priority: P3
 area: ["core", "cli"]
+landed: { core: "49b58bf2", cli: "be8c1ae" }
 found-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 source: "Unfinished work on the branch wip/long-wait-format (Brandon, session 49916bfb). Read in the code of main."
 created-at: "2026-12-25T19:36:27-0500"
 created-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-25T20:19:01-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T19:36:27-0500"
     session: Raymond
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: created
     summary: "Added from the inventory of worktrees and pending work of 2026-12-25."
+  - at: "2026-12-25T20:19:01-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Done: core 49b58bf2 and 18da0baa, cli be8c1ae and 6001ca8. The old branch wip/long-wait-format was not used."
 ---
 
 # 029: Show a long quota wait in days, with the reset time

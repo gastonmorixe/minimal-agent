@@ -3,21 +3,27 @@ project: "minimal-agent"
 id: "030"
 title: "The Antigravity quota probe refreshes a token with no lock and does not store it"
 type: finding
-status: open
+status: done
 priority: P3
 area: ["ma-llm-antigravity-plugin"]
+landed: { core: "42b38ab6", plugins: "8e4e0a6f" }
 found-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 source: "Read in the code of plugins e767ecbb. Not reproduced."
 created-at: "2026-12-25T19:36:27-0500"
 created-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-25T20:19:01-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T19:36:27-0500"
     session: Raymond
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: created
     summary: "Added from the inventory of worktrees and pending work of 2026-12-25."
+  - at: "2026-12-25T20:19:01-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Done: core 04c5b6ae and 42b38ab6, plugins 8b5afa98 and 8e4e0a6f. The review found that a refresh could write over a new login or a logout: repaired in core 42b38ab6. Two follow-ups are in todo 040."
 ---
 
 # 030: The Antigravity quota probe refreshes a token with no lock and does not store it

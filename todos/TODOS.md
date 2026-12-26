@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-25T20:19:01-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -160,6 +160,11 @@ log: # oldest first, add new entries at the end
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: updated
     summary: "Added 028 to 039 from the inventory of worktrees and pending work. Set 012 to open. Each open todo now says where its work is. Next number 040."
+  - at: "2026-12-25T20:19:01-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Set 029, 030, 032 and 035 to done. Added 040 (follow-ups of 030). Next number 041."
 ---
 
 # Todos
@@ -196,19 +201,20 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [026](026-split-sse-cancel-wake.md) | The native delta reader keeps each chunk in memory until the reply ends | finding | P3 | open |
 | [027](027-delta-proxy-old-restart-safe.md) | The delta-proxy monitor can show an old restart_safe with no age | finding | P3 | open |
 | [028](028-background-promotion.md) | Move a running tool call to the background | proposal | P3 | open, partly built on `wip/bg-promote`, needs a decision |
-| [029](029-long-wait-format.md) | Show a long quota wait in days, with the reset time | proposal | P3 | open, a first version is on `wip/long-wait-format` |
-| [030](030-antigravity-probe-refresh.md) | The Antigravity quota probe refreshes a token with no lock and does not store it | finding | P3 | open |
+| [029](029-long-wait-format.md) | Show a long quota wait in days, with the reset time | proposal | P3 | done, core `49b58bf2`, cli `be8c1ae` |
+| [030](030-antigravity-probe-refresh.md) | The Antigravity quota probe refreshes a token with no lock and does not store it | finding | P3 | done, core `42b38ab6`, plugins `8e4e0a6f` |
 | [031](031-delta-proxy-no-done-held-socket.md) | A provider that sends no `[DONE]` and holds its socket delays the end of a turn | finding | P3 | open, wait for a real case |
-| [032](032-watchdog-abort-listener.md) | The stream watchdog does not remove its abort listener | finding | P3 | open |
+| [032](032-watchdog-abort-listener.md) | The stream watchdog does not remove its abort listener | finding | P3 | done, core `f0687789` |
 | [033](033-time-dependent-tests.md) | Tests that depend on the speed of the computer | finding | P3 | open |
 | [034](034-project-skill-approval.md) | Approval step for the scripts of a project skill | security | P2 | open |
-| [035](035-continue-after-refused-call.md) | Continue the turn one time after the engine refused a tool call | proposal | P2 | open, **do it early**: the engine that causes it is live |
+| [035](035-continue-after-refused-call.md) | Continue the turn one time after the engine refused a tool call | proposal | P2 | done, core `03c4be06`, plugins `21aa8cd4`, cli `1b4fb90` |
 | [036](036-no-direct-stdio-lint.md) | Lint rule against direct writes to stdout and stderr | proposal | P3 | open, an old version is on `feat/no-direct-writes` |
 | [037](037-interactive-ui.md) | A tool to ask the user during a turn, and secrets as handles | proposal | P3 | open, 25 questions for the user |
 | [038](038-live-portal.md) | Live Portal: see a sub-agent or a job in real time | proposal | P3 | open, 9 questions for the user |
 | [039](039-worktree-rm-false-stops.md) | worktree:rm stops when nothing can be lost | finding | P3 | open |
+| [040](040-refresh-merge-and-retry.md) | A stored refresh must keep its token when a different field of the login changed | finding | P3 | open |
 
-Next number: **040**
+Next number: **041**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 

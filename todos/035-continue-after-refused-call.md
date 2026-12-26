@@ -3,21 +3,27 @@ project: "minimal-agent"
 id: "035"
 title: "Continue the turn one time after the engine refused a tool call"
 type: proposal
-status: open
+status: done
 priority: P2
 area: ["core", "ma-llm-generic-endpoint-plugin"]
+landed: { core: "03c4be06", plugins: "21aa8cd4", cli: "1b4fb90", web: "380bd5e" }
 found-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 source: "Design by Amanda in ~/Projects/ideas/mtplx-refused-call-recovery.md, point 4. The client code was read again on core 3bd22540."
 created-at: "2026-12-25T19:36:27-0500"
 created-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-25T20:19:01-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T19:36:27-0500"
     session: Raymond
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: created
     summary: "Added from the inventory of worktrees and pending work of 2026-12-25."
+  - at: "2026-12-25T20:19:01-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Done: core 03c4be06, plugins 21aa8cd4, cli 1b4fb90, web 380bd5e. Live check with the exact note: 20 of 20 replies sent all wanted calls correctly."
 ---
 
 # 035: Continue the turn one time after the engine refused a tool call
@@ -57,10 +63,12 @@ the client is the only protection.
   are calls of `Computer`.
 - Measured by Amanda: the fields in the last stream event, and that the next request
   has only the notice, not the refused call.
-- A guess: that the model then sends a correct call. `resend_check.py` tests this
-  with the real model. It did not run yet. If the model does not correct the call, a
-  continuation costs one more request and helps nothing.
-- Not checked: that the fields arrive through delta-proxy, and what a sub-agent does.
+- Measured on the live engine `6e05597d` on 2026-12-25, with made texts and a small
+  tool: with the exact note of `ma-turn-recovery-plugin/prompts/tool-calls-not-run.md`,
+  20 of 20 replies sent all wanted calls correctly. With only "Continue." it was 15 of
+  20. Change this text only with a new run of `resend_check_note.py`.
+- Checked: the fields arrive through delta-proxy 0.3.1, and a sub-agent with the worker
+  arguments continues one time too.
 
 ## Next step
 

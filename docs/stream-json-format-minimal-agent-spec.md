@@ -269,6 +269,8 @@ export type TurnNotice =
   | { kind: "max_tokens_capped"; severity: "warn"; cap: number }
   | { kind: "stream_interrupted_salvaged"; severity: "warn"; completedToolCalls: number }
   | { kind: "stream_interrupted_continuing"; severity: "warn"; attempt: number; cap: number }
+  | { kind: "tool_calls_not_run_continuing"; severity: "warn"; reason: string; attempt: number; cap: number }
+  | { kind: "tool_calls_not_run_stopped"; severity: "warn"; reason: string; attempts: number }
   | { kind: "stream_interrupted_capped"; severity: "warn"; cap: number }
   | { kind: "ask_denied"; severity: "warn"; code: string; title: string }
   | {

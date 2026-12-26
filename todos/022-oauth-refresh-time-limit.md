@@ -10,8 +10,8 @@ found-by: { name: Hannah, sid: "f829f16b-1528-491a-a4e1-38daa71527b8" }
 source: "Review of todo 018 (core 2295a546). The wait after an abort was measured with a probe. A provider that hangs was not seen in real use."
 created-at: "2026-12-25T15:53:59-0500"
 created-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-25T20:19:01-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:53:59-0500"
     session: Amanda
@@ -23,6 +23,11 @@ log: # oldest first, add new entries at the end
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: updated
     summary: "Added the part 'Where it is'."
+  - at: "2026-12-25T20:19:01-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Antigravity has a limit of 10 s now (plugins 8e4e0a6f). The other plugins are still open."
 ---
 
 # 022: An OAuth refresh has no time limit and ignores a user abort
@@ -48,7 +53,7 @@ The line numbers are for core `850656fe` and for the plugins at `9bef2db7`.
 | Plugin | Refresh request | Time limit | Reads `ctx.signal` |
 | --- | --- | --- | --- |
 | anthropic | `oauth-login.ts:237` | none | no |
-| antigravity | `oauth-login.ts:203` | none | yes |
+| antigravity | `oauth-login.ts:203` | 10 s, since plugins `8e4e0a6f` | yes |
 | openai | `auth.ts:318` | none | yes |
 | grok | `oauth-login.ts:407` | none | yes |
 | clinepass | `oauth-login.ts:409` | none | yes |
@@ -94,5 +99,8 @@ stores its result.
 
 - No branch, no worktree and no backup, because no work started.
 - The core commit `850656fe` in this file is an old copy. On main it is `99d4cffa`.
-- The Antigravity quota probe has its own refresh, see
+- The Antigravity quota probe uses the refresh of core since
   [030](030-antigravity-probe-refresh.md).
+- The wait for the refresh lock also keeps the process alive for up to 30 s after the
+  work is done. An abort or the end of the process must stop this wait.
+- Related: [040](040-refresh-merge-and-retry.md).
