@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T16:45:58-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -155,6 +155,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Set 014 to done. Added 027 (old restart_safe in the monitor), written by Mia."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added 028 to 039 from the inventory of worktrees and pending work. Set 012 to open. Each open todo now says where its work is. Next number 040."
 ---
 
 # Todos
@@ -174,7 +179,7 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [009](009-cache-miss-causes.md) | Sort cache misses by cause and report them quietly | proposal | P3 | done, core `f759ff35`, plugins `0526e94d`, cli `6d29f5b` |
 | [010](010-thinking-keep-default.md) | Make keep the default thinking mode for Claude 5.x | proposal | P3 | rejected, strip stays the default, the TUI names the keep option |
 | [011](011-project-skill-register-script.md) | A project skill can run its register.ts at session start | security | P1 | done, plugins `5e25a37` |
-| [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | in progress, Debra |
+| [012](012-computer-use-decision-models.md) | Decision models for fast computer use | proposal | P3 | open, the notes are not on the build Mac |
 | [013](013-delta-proxy-image-touch-speed.md) | Touch the images of a session save with utimensat | performance | P3 | done, delta-proxy `25965cd` |
 | [014](014-delta-proxy-upstream-eof.md) | delta-proxy waits for the upstream to close before it saves a turn | finding | P3 | done, delta-proxy `962963b` (0.3.1) |
 | [015](015-session-store-torn-append.md) | A failed partial session write can swallow the next record | finding | P2 | done, core `cb107238` |
@@ -190,8 +195,20 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [025](025-delta-proxy-text-with-bad-tool-index.md) | A late chunk with a bad tool index stores text that the client does not get | finding | P3 | open |
 | [026](026-split-sse-cancel-wake.md) | The native delta reader keeps each chunk in memory until the reply ends | finding | P3 | open |
 | [027](027-delta-proxy-old-restart-safe.md) | The delta-proxy monitor can show an old restart_safe with no age | finding | P3 | open |
+| [028](028-background-promotion.md) | Move a running tool call to the background | proposal | P3 | open, partly built on `wip/bg-promote`, needs a decision |
+| [029](029-long-wait-format.md) | Show a long quota wait in days, with the reset time | proposal | P3 | open, a first version is on `wip/long-wait-format` |
+| [030](030-antigravity-probe-refresh.md) | The Antigravity quota probe refreshes a token with no lock and does not store it | finding | P3 | open |
+| [031](031-delta-proxy-no-done-held-socket.md) | A provider that sends no `[DONE]` and holds its socket delays the end of a turn | finding | P3 | open, wait for a real case |
+| [032](032-watchdog-abort-listener.md) | The stream watchdog does not remove its abort listener | finding | P3 | open |
+| [033](033-time-dependent-tests.md) | Tests that depend on the speed of the computer | finding | P3 | open |
+| [034](034-project-skill-approval.md) | Approval step for the scripts of a project skill | security | P2 | open |
+| [035](035-continue-after-refused-call.md) | Continue the turn one time after the engine refused a tool call | proposal | P2 | open, **do it early**: the engine that causes it is live |
+| [036](036-no-direct-stdio-lint.md) | Lint rule against direct writes to stdout and stderr | proposal | P3 | open, an old version is on `feat/no-direct-writes` |
+| [037](037-interactive-ui.md) | A tool to ask the user during a turn, and secrets as handles | proposal | P3 | open, 25 questions for the user |
+| [038](038-live-portal.md) | Live Portal: see a sub-agent or a job in real time | proposal | P3 | open, 9 questions for the user |
+| [039](039-worktree-rm-false-stops.md) | worktree:rm stops when nothing can be lost | finding | P3 | open |
 
-Next number: **026**
+Next number: **040**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 

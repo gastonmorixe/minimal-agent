@@ -10,8 +10,8 @@ found-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 source: "Read in the code. The missing lock was not reproduced. The expired login was seen in real use on 2026-12-23."
 created-at: "2026-12-25T15:20:59-0500"
 created-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
-updated-at: "2026-12-25T16:02:17-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:20:59-0500"
     session: Raymond
@@ -23,6 +23,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Steps 1 to 3 are on main (core 99d4cffa, built by Amanda). Step 4, the refresh of a login that nobody uses, is not built. Related todos: 021 to 024."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added the part 'Where it is'."
 ---
 
 # 018: OAuth token refresh has no lock, and unused logins expire
@@ -67,3 +72,14 @@ log: # oldest first, add new entries at the end
   request, and both processes continue.
 - A test with a stale lock continues in a limited time.
 - No test uses a real credential, and no log line has a token.
+
+## Where it is
+
+- On main: core `99d4cffa0eda3b45443a5540ebe2e00c45f28ced` (steps 1 to 3).
+- Open: step 4, the refresh of a login that nobody uses. No work started on it.
+- Worktree `~/Projects/ma_WT-todo-018` has only landed work. It can go.
+- The old commits `850656fe` and `2295a546` are saved as patches in
+  `~/Projects/data-backup/ma-worktree-bundles`. The code is equal to `99d4cffa`.
+- Related: [021](021-stale-lock-race.md), [022](022-oauth-refresh-time-limit.md),
+  [023](023-auth-store-temp-files.md), [024](024-file-lock-exit-cleanup.md),
+  [030](030-antigravity-probe-refresh.md).

@@ -10,14 +10,19 @@ found-by: { name: Hannah, sid: "f829f16b-1528-491a-a4e1-38daa71527b8" }
 source: "Review of todo 018 (core 2295a546), with SIGKILL of two writers. Older than todo 018."
 created-at: "2026-12-25T15:53:59-0500"
 created-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
-updated-at: "2026-12-25T15:53:59-0500"
-updated-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:53:59-0500"
     session: Amanda
     sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4"
     change: created
     summary: "Added from finding W4 of the review of todo 018."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added the part 'Where it is'."
 ---
 
 # 023: A killed store write leaves a temporary file with credentials
@@ -64,3 +69,8 @@ remove it.
 - A new temporary file of a live process stays.
 - After a logout, no old temporary file has credentials.
 - No test uses a real credential.
+
+## Where it is
+
+- No branch, no worktree and no backup, because no work started.
+- The core commit `850656fe` in this file is an old copy. On main it is `99d4cffa`.

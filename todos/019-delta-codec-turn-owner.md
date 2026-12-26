@@ -7,12 +7,13 @@ status: done
 priority: P3
 area: ["core delta-proxy", "ma-llm-generic-endpoint-plugin"]
 owner: { name: Hannah, sid: "a33fb554-1b40-4e79-a176-7686b18188f8" }
+landed: { core: "a1f18d14", plugins: "e670e432" }
 found-by: { name: Martha, sid: "87bf6b3e-c26b-46ab-82b5-ef3b12f981a6" }
 source: "Review of 016 by Martha. Raymond found the fork fault by reading. Reproduced with tests, and with the real adapter and built proxies by Brenda. Not seen with a real provider."
 created-at: "2026-12-25T15:47:32-0500"
 created-by: { name: Hannah, sid: "a33fb554-1b40-4e79-a176-7686b18188f8" }
-updated-at: "2026-12-25T16:17:11-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:47:32-0500"
     session: Hannah
@@ -24,6 +25,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Done: core 529d48bb and a1f18d14, plugins e670e432. The follow-up in split-sse.ts is now todo 026."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: metadata
+    summary: "Added the landed field."
 ---
 
 # 019: The generic delta codec has no turn owner and does not see an abort

@@ -10,8 +10,8 @@ found-by: { name: Hannah, sid: "f829f16b-1528-491a-a4e1-38daa71527b8" }
 source: "Review of todo 018 (core 2295a546). Forced with an injected function. Not seen with real processes in 1200 rounds."
 created-at: "2026-12-25T15:53:59-0500"
 created-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
-updated-at: "2026-12-25T15:57:56-0500"
-updated-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:53:59-0500"
     session: Amanda
@@ -23,6 +23,11 @@ log: # oldest first, add new entries at the end
     sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4"
     change: updated
     summary: "Added two related faults from the review of W3: a first handle removes the second lock of its process, and a lock file that is not readable stays."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added the part 'Where it is'."
 ---
 
 # 021: Two sessions can take the same stale lock
@@ -105,3 +110,10 @@ use the age from `statSync`, which needs no read permission on the file.
 ## Not tested
 
 - The effect with a real provider.
+
+## Where it is
+
+- No branch and no worktree, because no work started.
+- Sketch of the reviewer: `~/Projects/data-backup/review-018/lockfile-fixed.ts`.
+- The core commits `850656fe` and `2bf4978c` in this file are old copies. On main they
+  are `99d4cffa` and `fc0c98dc`.

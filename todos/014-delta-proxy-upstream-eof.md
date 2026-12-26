@@ -8,10 +8,11 @@ priority: P3
 area: ["delta-proxy", "ma-llm-generic-endpoint-plugin"]
 found-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
 source: "Review B of todo 005. Older than delta-proxy v0.2.0."
+landed: { "delta-proxy": "962963b" }
 created-at: "2026-12-23T21:57:22-0500"
 created-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
-updated-at: "2026-12-25T16:45:58-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T21:57:22-0500"
     session: Shirley
@@ -23,6 +24,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Done in delta-proxy 0.3.1 (962963b, built by Brenda, reviewed by Mia): the proxy waits 100 ms after [DONE]. Measured with a held socket: 480 of 480 clean turns, maximum 154 ms. Known limit: a provider that sends no [DONE] and holds its socket still delays delta.done."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: metadata
+    summary: "Added the landed field and a link to 031 for the known limit."
 ---
 
 # 014: delta-proxy waits for the upstream to close before it saves a turn
@@ -58,3 +64,8 @@ Not seen with a real provider.
 - With an upstream that holds its socket, `delta.done` comes in less than 1 s,
   the session stays clean, and the next turn is not a full resend.
 - A reply that is cut before its end is still not saved.
+
+## Known limit
+
+A provider that sends no `[DONE]` and holds its socket still delays `delta.done`. This
+is todo [031](031-delta-proxy-no-done-held-socket.md).

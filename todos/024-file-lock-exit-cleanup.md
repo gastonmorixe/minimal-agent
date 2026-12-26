@@ -10,8 +10,8 @@ found-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 source: "Review of W3 of todo 018 by sub-agent A22 of Raymond, by reading. Then reproduced by Amanda with two real processes. Not seen in real use."
 created-at: "2026-12-25T15:57:56-0500"
 created-by: { name: Amanda, sid: "94d2b429-445b-42df-9d7f-0cf83e7844a4" }
-updated-at: "2026-12-25T16:17:11-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:57:56-0500"
     session: Amanda
@@ -23,6 +23,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "The fix of the same fault in lockfile.ts is on main as core fc0c98dc (before: 2bf4978c). file-lock.ts is not changed."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added the part 'Where it is'."
 ---
 
 # 024: The exit cleanup of file-lock.ts removes the lock of a peer
@@ -88,3 +93,9 @@ rare. A computer that sleeps during an edit is a possible cause, not tested.
 
 - The full sequence with a third session and a lost edit.
 - SIGINT.
+
+## Where it is
+
+- No branch, no worktree and no backup, because no work started.
+- The model for the repair is on main: core
+  `fc0c98dc2e95258826657742eee2407e34b7fc4c`.

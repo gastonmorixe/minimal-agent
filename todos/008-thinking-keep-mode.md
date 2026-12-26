@@ -10,10 +10,11 @@ owner: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
 spec-author: { name: Veronica, sid: "8232d9ac-6415-47f5-be44-e09a3d1149f8" }
 source: "Author of the spec."
 note: "Phase 2 of the thinking and cache work."
+landed: { core: "3b065683", plugins: "54e39f25", cli: "d245b1db", umbrella: "eb94652" }
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T22:33:00-0500"
-updated-by: { name: James, sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -46,6 +47,11 @@ log: # oldest first, add new entries at the end
     sid: "f58b8167-b3b5-493e-a9ea-bdd56c61de12"
     change: done
     summary: "Live keep test passed (core 3b065683, Opus 5.6 high, keep vs strip same commit: requests 2..17 keep $1.5161 vs strip $2.6225, no 400, no ladder step). Todo 008 done; default stays strip."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: metadata
+    summary: "Added the landed field. Corrected the text about 010, which is rejected."
 ---
 
 # 008: Keep thinking blocks, as an opt-in mode that heals itself
@@ -132,7 +138,7 @@ Reviews: A25 (FAIL on 4 points), round 2 (state FAIL / loop FAIL, 1 blocker: no 
 Live probes (Opus 5.6 and 5.5, adaptive thinking): `thinking: {type: "disabled"}` is a 400 on 5.6, so the ladder never turns thinking off. Removing all thinking, also before a `tool_use`, is a 200 on 5.5 and 5.6. The real 400 bodies (bad signature, missing signature, bad `redacted_thinking` data) are test fixtures.
 
 
-Not tested: live resume under keep; live ladder/retry rejection paths (only simulated errors). Todo 010 is open, not blocked (008 and 009 are done); its own conditions are not met, so the default stays strip.
+Not tested: live resume under keep; live ladder/retry rejection paths (only simulated errors). Todo 010 was rejected on 2026-12-25, so the default stays strip.
 
 New finding while building: todo 015 (a failed partial write in `session-store.ts` can join the next record to the torn line; older than Phase 2).
 

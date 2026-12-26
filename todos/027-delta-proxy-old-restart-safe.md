@@ -10,14 +10,19 @@ found-by: { name: Mia, sid: "eab0cf4c-9dfd-4596-94f4-2b1002c76fce" }
 source: "Review of delta-proxy f745126b. Older than that commit. Shown with a test, not seen in real use."
 created-at: "2026-12-25T16:39:16-0500"
 created-by: { name: Mia, sid: "eab0cf4c-9dfd-4596-94f4-2b1002c76fce" }
-updated-at: "2026-12-25T16:39:16-0500"
-updated-by: { name: Mia, sid: "eab0cf4c-9dfd-4596-94f4-2b1002c76fce" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T16:39:16-0500"
     session: Mia
     sid: "eab0cf4c-9dfd-4596-94f4-2b1002c76fce"
     change: created
     summary: "Added from the review of f745126b. Part 2 has the time limits of two cache tests, one from a note by Brenda."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added the part 'Where it is'."
 ---
 
 # 027: The delta-proxy monitor can show an old restart_safe with no age
@@ -85,3 +90,9 @@ times.
 - The report shows the age of an old snapshot.
 - The two tests in part 2 do not need a time window, or a comment in each test
   says why its margin is sufficient.
+
+## Where it is
+
+- No branch and no worktree, because no work started.
+- Copy of the first text of this file:
+  `~/Projects/data-backup/027-delta-proxy-old-restart-safe.md`.

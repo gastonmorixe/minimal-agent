@@ -12,8 +12,8 @@ found-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
 source: "Found in the review of todo 002 (Amy's diagnostics fix), searching all plugins for code loaded from the project. Reproduced on umbrella 93f0780 with the real PluginLoader."
 created-at: "2026-12-23T17:23:35-0500"
 created-by: { name: Sergio, sid: "0b777e51-10bb-4eb5-bb90-75d0d4fc45bf" }
-updated-at: "2026-12-23T17:47:59-0500"
-updated-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T17:23:35-0500"
     session: Sergio
@@ -31,6 +31,11 @@ log: # oldest first, add new entries at the end
     change: done
     commit: "5e25a37"
     summary: "Plugins main has the fix, reviewed by Sergio. Landed in the umbrella in this commit. The approval path (proposal step 2) is still open."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "The two open points are now todo 034."
 ---
 
 # 011: A project skill can run its register.ts at session start
@@ -152,6 +157,8 @@ text was corrected after the review.
   Not tested: a full signed-in session, a compiled binary, the web server, ACP.
 
 ## Still open
+
+Both points are now todo [034](034-project-skill-approval.md).
 
 - The approval path (proposal step 2) is not built. A project skill must move to
   `~/.agents/skills/` to load its script.

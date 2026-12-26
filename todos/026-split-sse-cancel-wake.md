@@ -10,14 +10,19 @@ found-by: { name: Brenda, sid: "369de4cc-b163-40af-a63c-de9496130510" }
 source: "Review of 019 by Brenda, measured. Not seen as a problem in real use."
 created-at: "2026-12-25T16:17:11-0500"
 created-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
-updated-at: "2026-12-25T16:17:11-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T16:17:11-0500"
     session: Raymond
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: created
     summary: "Moved here from the follow-up of 019."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added the part 'Where it is'."
 ---
 
 # 026: The native delta reader keeps each chunk in memory until the reply ends
@@ -45,3 +50,9 @@ Use the pattern of `sse.ts`: one wake function for the present race only.
 
 - A test shows that the heap does not grow with the number of chunks in a reply.
 - A cancel still ends a silent reply immediately.
+
+## Where it is
+
+- No branch, no worktree and no backup, because no work started.
+- The model for the repair is on main: core
+  `a1f18d14ad7798751abbf8cafade0e6741c50d43`.

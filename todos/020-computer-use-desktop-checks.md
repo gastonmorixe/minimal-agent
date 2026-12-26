@@ -11,14 +11,19 @@ source: "Open checks of the helper fix for a Mac with no WindowServer. Not done,
 note: "Blocked until a Mac with a desktop is available. Decision of the user on 2026-12-25."
 created-at: "2026-12-25T15:46:31-0500"
 created-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
-updated-at: "2026-12-25T15:46:31-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:46:31-0500"
     session: Raymond
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: created
     summary: "Added after the user moved all checks that need a desktop to a later time. The list comes from Anthony."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Named the commits on main, the full SHAs of the branch, and the result of the comparison of P0-2."
 ---
 
 # 020: Test the computer-use helper on a Mac with a desktop
@@ -32,8 +37,8 @@ error by mistake, for example over SSH or with a locked screen.
 
 ## Evidence
 
-- The fix is on plugins `638f9f84` and cli `bcf2a61e`, not on main when this
-  todo was written. Use the commits on main that replace them.
+- The fix is on main: plugins `bf53b8b2` and cli `fcb0ceb`. The first versions,
+  plugins `638f9f84` and cli `bcf2a61e`, are not in the repositories on the build Mac.
 - The self-test in CI covers a normal macOS runner. It does not cover SSH, a
   locked screen or a real input.
 
@@ -64,14 +69,19 @@ On a Mac with no desktop, use `MA_COMPILE_NO_HELPER=1` for development builds.
 ## Where to continue
 
 - The branch `computer-use-next` in the umbrella, plugins and cli has helper 17.
-  It stays after helper 17 is on main.
+  It stays after helper 17 is on main. Do not delete it.
+  - umbrella `4b4aacd9d7cd6c966faa3e1f979ca952df4f5770`
+  - plugins `202c9ea77a31ed467cedcd12abe7d3d6ae100f7a`
+  - cli `26eb7f4241649513114106ab627a65dfa69d0e4b`
+- No worktree on the build Mac is necessary: all of it is on the remote.
 - The notes that `SUMMARY-computer-use.md` and todo 012 name are in
   `research/2026-12-23-computer-use-gaps/`. Git ignores that folder, and no copy
   was found on the build Mac. It is probably on the Mac where the summary was
   written, in the main checkout or in the worktree `computer-use-fast`. This is a
   guess. Copy the folder before that worktree is removed.
 - The summary says that window targeting (P0-2) is an uncommitted Swift diff in
-  `computer-use-fast`. Compare it with main, it can be there already.
+  `computer-use-fast`. Plugins main has `c9fce173`, "send input only to the window that
+  the call names". The diff itself is not on the build Mac, so it was not compared.
 
 ## Done when
 

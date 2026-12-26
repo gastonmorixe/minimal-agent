@@ -10,8 +10,8 @@ found-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
 source: "Finding A3 of the code review of the native delta proxy. Reproduced with a fake transport, not with a real provider plugin."
 created-at: "2026-12-24T17:00:35-0500"
 created-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
-updated-at: "2026-12-25T15:41:51-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-24T17:00:35-0500"
     session: Mateo
@@ -23,6 +23,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Partly done in core ca3b0271: the gzip cancel, an owner id for each turn, and a debug line for a fork. Open: a reply that nobody reads or cancels, on an open socket, keeps the session in flight. A takeover was rejected, because it can lose a live reply."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added the part 'Where it is'."
 ---
 
 # 016: An abandoned reply keeps the delta session in flight
@@ -74,3 +79,13 @@ signal.
 - The two rows with `true` above are `false`, or the next turn takes the state.
 - A late end of an old reply does not change the state of a newer turn.
 - Two parallel turns of one session still do not share a prefix.
+
+## Where it is
+
+- On main: core `ca3b02718250a3e9e923ea14e9a510cef834ea1a` and the test
+  `8e5d88c24a3dbe9fb63fd1affcf800cd667adc42`.
+- Open: a reply that nobody reads or cancels. No work started on it.
+- Worktree `~/Projects/ma_WT-todo-016` has only the old copies of the landed commits
+  (branch `fix/todo-016-abandoned-inflight` in core). It can go.
+- Backup of the old copies:
+  `~/Projects/data-backup/ma-worktree-bundles/todo-016-core.bundle`.

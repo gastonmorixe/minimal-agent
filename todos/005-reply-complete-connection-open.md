@@ -12,8 +12,8 @@ found-by: { name: Gary, sid: "bdf965f5-82d5-48a0-926c-0c627d353460" }
 source: "Older than delta-proxy v0.2.0."
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-23T21:57:22-0500"
-updated-by: { name: Shirley, sid: "c45d3426-7132-4149-bff9-51bea2746097" }
+updated-at: "2026-12-25T19:36:27-0500"
+updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -37,6 +37,11 @@ log: # oldest first, add new entries at the end
     sid: "c45d3426-7132-4149-bff9-51bea2746097"
     change: done
     summary: "Two reviews found that the first fix was not complete. Review A: core b2f9846f (gzip crash). Review B: core c7a10724 and plugins 9c9eead7. See 'Review' at the end."
+  - at: "2026-12-25T19:36:27-0500"
+    session: Raymond
+    sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
+    change: updated
+    summary: "Added a note: 014 repaired the wait of 4 s behind delta-proxy for a reply with [DONE]."
 ---
 
 # 005: Complete reply on an open connection can be billed two times
@@ -116,7 +121,9 @@ Known limits, accepted at the landing:
   client does not get the last bytes.
 - Behind delta-proxy, an upstream that holds its socket after `[DONE]` makes a
   turn 4 s longer: one time in a session, and again after each turn that the
-  proxy stored. See [014](014-delta-proxy-upstream-eof.md).
+  proxy stored. See [014](014-delta-proxy-upstream-eof.md). Note of 2026-12-25: 014
+  repaired this in delta-proxy 0.3.1. A reply with no `[DONE]` still has the limit, see
+  [031](031-delta-proxy-no-done-held-socket.md).
 - Gemini: a server that sends STOP early and is then silent for more than 2 s
   loses the content after that. No capture shows this.
 - Usage that comes more than 250 ms after `finish_reason` is lost on plain
