@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-25T20:19:01-0500"
+updated-at: "2026-12-26T00:03:59-0500"
 updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -165,6 +165,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Set 029, 030, 032 and 035 to done. Added 040 (follow-ups of 030). Next number 041."
+  - at: "2026-12-26T00:03:59-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "Added 041 (restart command of delta-proxy as a LaunchDaemon). Corrected 016, 018 and 039: their worktrees are removed. Next number 042."
 ---
 
 # Todos
@@ -213,8 +218,9 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [038](038-live-portal.md) | Live Portal: see a sub-agent or a job in real time | proposal | P3 | open, 9 questions for the user |
 | [039](039-worktree-rm-false-stops.md) | worktree:rm stops when nothing can be lost | finding | P3 | open |
 | [040](040-refresh-merge-and-retry.md) | A stored refresh must keep its token when a different field of the login changed | finding | P3 | open |
+| [041](041-delta-proxy-system-service-docs.md) | The restart command in the delta-proxy README fails for a LaunchDaemon | finding | P3 | open |
 
-Next number: **041**
+Next number: **042**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 

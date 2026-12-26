@@ -10,8 +10,8 @@ found-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
 source: "Finding A3 of the code review of the native delta proxy. Reproduced with a fake transport, not with a real provider plugin."
 created-at: "2026-12-24T17:00:35-0500"
 created-by: { name: Mateo, sid: "5ad95f33-fe98-4086-bada-1886cf8343f0" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-26T00:03:59-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-24T17:00:35-0500"
     session: Mateo
@@ -28,6 +28,11 @@ log: # oldest first, add new entries at the end
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: updated
     summary: "Added the part 'Where it is'."
+  - at: "2026-12-26T00:03:59-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "The old worktree is removed. Its code and tests are on main."
 ---
 
 # 016: An abandoned reply keeps the delta session in flight
@@ -85,7 +90,6 @@ signal.
 - On main: core `ca3b02718250a3e9e923ea14e9a510cef834ea1a` and the test
   `8e5d88c24a3dbe9fb63fd1affcf800cd667adc42`.
 - Open: a reply that nobody reads or cancels. No work started on it.
-- Worktree `~/Projects/ma_WT-todo-016` has only the old copies of the landed commits
-  (branch `fix/todo-016-abandoned-inflight` in core). It can go.
+- No worktree. `ma_WT-todo-016` was removed on 2026-12-25, its code and tests are on main.
 - Backup of the old copies:
-  `~/Projects/data-backup/ma-worktree-bundles/todo-016-core.bundle`.
+  `~/Projects/data-backup/ma-worktree-bundles/todo-016-core-every-commit.bundle`.

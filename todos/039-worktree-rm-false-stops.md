@@ -10,14 +10,19 @@ found-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
 source: "Inventory of the worktrees on 2026-12-25, by reading scripts/worktree.ts and with git patch-id. The command itself was not run for these cases."
 created-at: "2026-12-25T19:36:27-0500"
 created-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-26T00:03:59-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T19:36:27-0500"
     session: Raymond
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: created
     summary: "Added from the inventory of worktrees and pending work of 2026-12-25."
+  - at: "2026-12-26T00:03:59-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "The example worktrees are removed with --force, after a backup. The worktree of 035 was one more false stop. The test needs made worktrees now."
 ---
 
 # 039: worktree:rm stops when nothing can be lost
@@ -72,13 +77,14 @@ By reading: the guard stops in these cases. It was not run.
   passes. A folder `target/` with no `Cargo.toml` still stops it.
 - A test with a commit that is only local stops. With a bundle that has the commit,
   it passes. With a different bundle, it stops.
-- The three example worktrees of 016, 018 and 019 can be removed with no `--force`.
+- A worktree whose commits are on main in a rebased form, as with 016, 018, 019 and 035,
+  can be removed with no `--force`. Make one for the test, the real ones are gone.
 
 ## Where it is
 
 - No branch and no worktree for the repair, because no work started.
-- Examples: `~/Projects/ma_WT-bun-150`, `ma_WT-todo-016`, `ma_WT-todo-018` and
-  `ma_WT-todo-019`. They can be gone when you read this.
+- The examples `ma_WT-bun-150`, `ma_WT-todo-016`, `ma_WT-todo-018`, `ma_WT-todo-019`
+  and `ma_WT-todo-035` were removed on 2026-12-25. The last four needed `--force`.
 - Copies of the old commits: `~/Projects/data-backup/ma-worktree-bundles`.
 - Related: [016](016-delta-proxy-abandoned-reply.md),
   [018](018-oauth-refresh-lock.md), [019](019-delta-codec-turn-owner.md). No idea file.

@@ -10,8 +10,8 @@ found-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 source: "Read in the code. The missing lock was not reproduced. The expired login was seen in real use on 2026-12-23."
 created-at: "2026-12-25T15:20:59-0500"
 created-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
-updated-at: "2026-12-25T19:36:27-0500"
-updated-by: { name: Raymond, sid: "c1e59d91-dde9-43a6-b653-3c89711843f8" }
+updated-at: "2026-12-26T00:03:59-0500"
+updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-25T15:20:59-0500"
     session: Raymond
@@ -28,6 +28,11 @@ log: # oldest first, add new entries at the end
     sid: "c1e59d91-dde9-43a6-b653-3c89711843f8"
     change: updated
     summary: "Added the part 'Where it is'."
+  - at: "2026-12-26T00:03:59-0500"
+    session: Raymond
+    sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
+    change: updated
+    summary: "The old worktree is removed. Its code is on main."
 ---
 
 # 018: OAuth token refresh has no lock, and unused logins expire
@@ -77,7 +82,7 @@ log: # oldest first, add new entries at the end
 
 - On main: core `99d4cffa0eda3b45443a5540ebe2e00c45f28ced` (steps 1 to 3).
 - Open: step 4, the refresh of a login that nobody uses. No work started on it.
-- Worktree `~/Projects/ma_WT-todo-018` has only landed work. It can go.
+- No worktree. `ma_WT-todo-018` was removed on 2026-12-25, its code is on main.
 - The old commits `850656fe` and `2295a546` are saved as patches in
   `~/Projects/data-backup/ma-worktree-bundles`. The code is equal to `99d4cffa`.
 - Related: [021](021-stale-lock-race.md), [022](022-oauth-refresh-time-limit.md),
