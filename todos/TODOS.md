@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-26T00:03:59-0500"
-updated-by: { name: Raymond, sid: "33c2c465-8b28-47d0-9575-19df0ac3debe" }
+updated-at: "2026-12-28T02:07:07-0300"
+updated-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -170,6 +170,11 @@ log: # oldest first, add new entries at the end
     sid: "33c2c465-8b28-47d0-9575-19df0ac3debe"
     change: updated
     summary: "Added 041 (restart command of delta-proxy as a LaunchDaemon). Corrected 016, 018 and 039: their worktrees are removed. Next number 042."
+  - at: "2026-12-28T02:07:07-0300"
+    session: Erik
+    sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
+    change: updated
+    summary: "Added 042 to 050 from the leftover work of release 0.1.3 (042 to 047, 049 and 050 found by Kenneth). 044 is done in cli 611c7e5a. Added the cli tests to 033. 042 and 048 need a decision of the user. Next number 051."
 ---
 
 # Todos
@@ -219,8 +224,17 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [039](039-worktree-rm-false-stops.md) | worktree:rm stops when nothing can be lost | finding | P3 | open |
 | [040](040-refresh-merge-and-retry.md) | A stored refresh must keep its token when a different field of the login changed | finding | P3 | open |
 | [041](041-delta-proxy-system-service-docs.md) | The restart command in the delta-proxy README fails for a LaunchDaemon | finding | P3 | open |
+| [042](042-session-index-prompt-text.md) | The session index keeps the full text of command-line prompts | finding | P3 | open, needs a decision of the user |
+| [043](043-alt-m-mode-only-turn.md) | Alt+M during a turn probably does not start the mode-only turn | finding | P3 | open, not reproduced |
+| [044](044-abort-restores-changed-text.md) | After an abort the editor gets the changed prompt, not the typed one | finding | P3 | done, cli `611c7e5a` |
+| [045](045-tmux-tests-without-drivers.md) | Two cli tmux tests never run because their drivers are absent | finding | P3 | open, 2 options |
+| [046](046-trust-tests-standalone.md) | Trust and plugin tests of the cli that do not run without the plugins checkout | finding | P3 | open |
+| [047](047-slow-core-tests.md) | Make the slow core tests faster | performance | P3 | open |
+| [048](048-retry-limit-no-end-message.md) | Decide if a reply that closes with no end message needs a retry limit | proposal | P2 | open, needs a decision of the user |
+| [049](049-esc-with-enter-in-one-read.md) | ESC that arrives in the same read as Enter does not stop the reply | finding | P2 | open, no reviewed design |
+| [050](050-early-abort-known-limits.md) | Known limits of the abort during the turn start hooks | finding | P3 | open |
 
-Next number: **042**
+Next number: **051**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
