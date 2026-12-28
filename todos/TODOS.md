@@ -5,7 +5,7 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-28T02:32:55-0300"
+updated-at: "2026-12-28T03:21:31-0300"
 updated-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
@@ -185,6 +185,11 @@ log: # oldest first, add new entries at the end
     sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
     change: updated
     summary: "Set 042 to done (cli 8ce8e86c, release 0.1.4)."
+  - at: "2026-12-28T03:21:31-0300"
+    session: Erik
+    sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
+    change: updated
+    summary: "Added 051 (joined options in the session index, found in the review of 0.1.4). Next number 052."
 ---
 
 # Todos
@@ -243,8 +248,9 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [048](048-retry-limit-no-end-message.md) | Decide if a reply that closes with no end message needs a retry limit | proposal | P2 | rejected, no retry limit for now (decision of the user) |
 | [049](049-esc-with-enter-in-one-read.md) | ESC that arrives in the same read as Enter does not stop the reply | finding | P2 | open, no reviewed design |
 | [050](050-early-abort-known-limits.md) | Known limits of the abort during the turn start hooks | finding | P3 | open |
+| [051](051-session-index-joined-options.md) | Options that are joined in one argument can still reach the session index | finding | P3 | open |
 
-Next number: **051**
+Next number: **052**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
