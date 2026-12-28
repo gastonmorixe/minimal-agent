@@ -3,15 +3,15 @@ project: "minimal-agent"
 id: "042"
 title: "The session index keeps the full text of command-line prompts"
 type: finding
-status: open
+status: done
 priority: P3
 area: ["core", "cli"]
 found-by: { name: Kenneth, sid: "2bc744b0-bec1-4a3e-80bd-c1be6c7cac85" }
 source: "Read in the code and measured on the session store of one Raspberry Pi 5. No prompt text was printed or saved."
-note: "Needs a decision of the user. He was asked on 2026-12-28 and did not answer yet."
+landed: { cli: "25016088" }
 created-at: "2026-12-28T01:09:26-0300"
 created-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
-updated-at: "2026-12-28T01:09:26-0300"
+updated-at: "2026-12-28T02:32:55-0300"
 updated-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-28T01:09:26-0300"
@@ -19,11 +19,26 @@ log: # oldest first, add new entries at the end
     sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
     change: created
     summary: "Added from the leftover work of release 0.1.3."
+  - at: "2026-12-28T02:32:55-0300"
+    session: Erik
+    sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
+    change: done
+    summary: "Cli 8ce8e86c saves the length of a prompt and not its text, also for a prompt with no flag. Tests cover each flag form and the tokens that the lineage backfill reads."
 ---
 
 # 042: The session index keeps the full text of command-line prompts
 
 The line numbers are for core `29033741`, cli `ce04ada6` and plugins `17793453`.
+
+Done in cli `8ce8e86c` and `25016088` (release 0.1.4). The user approved the proposal on 2026-12-28. The
+saved form is `[12 chars]`. A prompt with no flag also becomes its length. Each other
+argument is cut at 256 characters, but the `--startup-profile` path stays whole. Old
+lines of the index do not change. `src/cli/redact-argv.index.test.ts` opens and forks a
+session, reads the index line, and runs the lineage backfill on the new form.
+
+Known limit: after a flag with no value (`--mode $EMPTY "text"`) the parser reads the
+text as the value of that flag, so at most 256 characters of it are saved. The args
+after `--host-mode <id>` are also only cut.
 
 ## Problem
 

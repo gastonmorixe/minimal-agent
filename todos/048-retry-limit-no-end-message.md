@@ -3,15 +3,15 @@ project: "minimal-agent"
 id: "048"
 title: "Decide if a reply that closes with no end message needs a retry limit"
 type: proposal
-status: open
+status: rejected
 priority: P2
 area: ["core", "openai", "grok", "meta", "opencode"]
 found-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
 source: "Release work of 0.1.3: logs of one Raspberry Pi 5, an offline test with a retry marker, and the code."
-note: "Needs a decision of the user. This is not a defect: core AGENTS.md forbids a retry limit."
+note: "The user decided on 2026-12-28: no retry limit for now. Core AGENTS.md:259 stays as it is."
 created-at: "2026-12-28T01:09:26-0300"
 created-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
-updated-at: "2026-12-28T01:09:26-0300"
+updated-at: "2026-12-28T02:31:22-0300"
 updated-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-28T01:09:26-0300"
@@ -19,11 +19,21 @@ log: # oldest first, add new entries at the end
     sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
     change: created
     summary: "Added from the leftover work of release 0.1.3."
+  - at: "2026-12-28T02:31:22-0300"
+    session: Erik
+    sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
+    change: rejected
+    summary: "The user decided to keep the present rule: no retry limit."
 ---
 
 # 048: Decide if a reply that closes with no end message needs a retry limit
 
 The line numbers are for core `29033741` and plugins `17793453`.
+
+## Decision
+
+The user decided on 2026-12-28: "i'd keep it for now". So there is no retry limit, and
+nothing changes in the code. The evidence below stays for a later decision.
 
 ## Question
 

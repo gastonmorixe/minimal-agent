@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-27T23:02:30-0300"
+updated-at: "2026-12-28T02:32:55-0300"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-28-release-0.1.4"
+    type: release
+    status: landed
+    detail: "Release 0.1.4 of the umbrella, core 99b3bb00, plugins 3383d854, cli 25016088 and web 64a34e19. ESC and Ctrl+C stop a turn while its start hooks run. The session index saves the length of a prompt, not its text. The ask mode refuses the skill tools that change data. Known limit: an ESC that arrives in the same read as Enter does not stop the reply (todo 049). The changelogs of core, plugins and cli have a 0.1.4 part."
   - id: "2026-12-27-tool-group-writes"
     type: feat
     status: landed
@@ -328,6 +332,10 @@ Each gitlink is the full 40-character SHA of that repo's `main`.
 
 ### Security
 
+- 2026-12-28: **The session index no longer gets the text of your prompts**
+  (todo 042). The CLI saves only the length of a prompt from its command line,
+  also for the tasks of sub-agents. Old lines do not change, and the session files
+  still hold the prompts.
 - 2026-12-24: **The `Computer` tool refuses to type into password fields that
   it can detect (plugins `8bd498a9`, helper version 7).** It checks the focus
   again after a click, a Tab or a shortcut. Your own keyboard and mouse input
@@ -637,6 +645,11 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-28: **ESC and Ctrl+C stop a turn while its start hooks run.** Before, a
+  key that came while a slow hook ran was lost, and the request to the model went
+  out. Known limit: an ESC that arrives in the same read as Enter does not stop the
+  reply (todo 049).
 
 - 2026-12-27: **Web: a turn now stops with `repeated_tool_error` after 4
   consecutive identical tool failures, or after 8 identical failures in one run,
