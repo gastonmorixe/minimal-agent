@@ -6,9 +6,17 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-24T15:37:00-0500"
+updated-at: "2026-12-27T23:02:30-0300"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-27-release-0.1.3"
+    type: release
+    status: landed
+    detail: "Release 0.1.3 of the umbrella, core 29033741, plugins 17793453, cli ce04ada6 and web 806c1900. It holds all entries below that are newer than 0.1.2. The main fixes: a tool call with broken, cut or unclear input does not run, two open calls do not swap their input, and a call that waits does not start after an abort. The changelogs of core, plugins and cli have a 0.1.3 part."
+  - id: "2026-12-27-web-repeat-limit"
+    type: fix
+    status: landed
+    detail: "Web: a turn now stops with `repeated_tool_error` after 4 consecutive identical tool failures, or after 8 identical failures in one run, also when other calls succeed between them. The counts belong to one session and to each tool adapter, and a new prompt starts new counts. Before, the web host did not stop repeated tool failures. Needs the core of the same release (ToolExecutor.refusesFaultyInput)."
   - id: "2026-12-24-native-delta-proxy"
     type: feat
     status: landed
@@ -625,6 +633,12 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
   - Both gates are green: core 0 lint warnings, plugins 4375 pass, 0 warnings.
 
 ### Fixed
+
+- 2026-12-27: **Web: a turn now stops with `repeated_tool_error` after 4
+  consecutive identical tool failures, or after 8 identical failures in one run,
+  also when other calls succeed between them.** The counts belong to one session
+  and to each tool adapter, and a new prompt starts new counts. Before, the web
+  host did not stop repeated tool failures. Needs the core of the same release.
 
 - 2026-12-24: **An image in a failed tool result made the Anthropic API reject
   the request.** For example, a `Computer` batch that failed after a screenshot
