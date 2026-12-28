@@ -9,6 +9,10 @@ created-at: "2026-07-12T20:53:58-0400"
 updated-at: "2026-12-27T23:02:30-0300"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-27-tool-group-writes"
+    type: feat
+    status: landed
+    detail: "Bump core 6df8cbb1, plugins af0a3baf, cli aa8307c and web b862662 (pin refresh only). A skill tool declares `readOnly`, and the ask mode refuses each skill tool with `readOnly: false` or no value through the mode group `@writes`. Each tool of a project skill counts as false. A one-shot run (`-p`) starts in ask, so a script that uses a changing skill tool sets the mode or allows that tool in the config. In the user config, `allow: [\"*\", \"X\"]` now opens X, and a user deny wins over a shipped allow. It is a guard against accidents, not a sandbox. A host with no modes (web) and an ACP session with no mode have no gate."
   - id: "2026-12-27-release-0.1.3"
     type: release
     status: landed
