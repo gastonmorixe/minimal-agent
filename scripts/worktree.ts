@@ -11,11 +11,11 @@
  *
  * Usage
  * -----
- *   bun run worktree:new <name>                  # ../<main checkout>_WT-<name>, branch <name>, from origin/main
+ *   bun run worktree:new <name>                  # worktrees/<name>, branch <name>, from origin/main
  *   bun run worktree:new <name> --branch <b>     # another umbrella branch name
  *   bun run worktree:new <name> --from <ref>     # another start commit
  *   bun run worktree:rm <name>                   # remove it; stops when it holds work that is nowhere else
- *   bun run worktree:rm <name> --force           # remove it with no check
+ *   bun run worktree:rm <name> --force           # override work loss reports, not path checks
  *
  * `new` leaves each submodule on a detached HEAD at the commit the umbrella
  * records. Before you commit in a submodule, make a branch there:
@@ -35,7 +35,7 @@
  *
  * It fetches each submodule first. A remote that is not reachable is a stop.
  */
-import { existsSync, readdirSync, realpathSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { git, root, submodulePaths } from "./pins-lib.ts";
 
@@ -74,7 +74,12 @@ if (!name || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)) {
 
 /** The main checkout: the directory that holds the shared `.git` directory. */
 const mainCheckout = dirname(git(["rev-parse", "--path-format=absolute", "--git-common-dir"]));
-const dest = `${mainCheckout}_WT-${name}`;
+const worktrees = join(mainCheckout, "worktrees");
+const dest = join(worktrees, name);
+for (const path of [worktrees, dest]) {
+  // Check the link itself, including a link whose target is missing.
+  if (lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink()) fail(`${path} must not be a symlink`);
+}
 const subs = submodulePaths();
 
 function create(): void {
@@ -285,10 +290,18 @@ function remove(): void {
   const modules = join(git(["rev-parse", "--absolute-git-dir"], dest), "modules");
   for (const repo of reposBelow(modules)) {
     const label = repo.slice(modules.length + 1).replace(/\/modules\//g, "/");
+    const dir = join(dest, label);
+    const populated = existsSync(dir) && readdirSync(dir).length > 0;
+    if (populated) {
+      // A moved checkout can still point at the old submodule worktree.
+      const workTree = tryGit(["--git-dir", repo, "config", "--get", "core.worktree"], root);
+      if (!workTree || resolve(repo, workTree) !== dir || realpathSync(dir) !== dir ||
+          tryGit(["rev-parse", "--absolute-git-dir"], dir) !== repo) {
+        fail(`${label}: submodule worktree mismatch. Check the checkout paths before removal.`);
+      }
+      check(label, () => lostFiles(label, dir, new Set()));
+    }
     check(label, () => lostCommits(label, repo));
-    const workTree = tryGit(["--git-dir", repo, "config", "--get", "core.worktree"], root);
-    const dir = workTree ? resolve(repo, workTree) : "";
-    if (dir && existsSync(join(dir, ".git"))) check(label, () => lostFiles(label, dir, new Set()));
   }
 
   if (problems.length > 0) {

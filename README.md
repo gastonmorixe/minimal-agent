@@ -248,10 +248,11 @@ uncommitted edits.
 
 ## Worktrees
 
-To work on a second branch at the same time, make a full worktree:
+To work on a second branch, make a full worktree. The path below is relative
+to the main checkout. From a linked checkout, use the path the command prints.
 
 ```bash
-bun run worktree:new my-fix     # ../<this checkout>_WT-my-fix, umbrella branch my-fix, from origin/main
+bun run worktree:new my-fix     # worktrees/my-fix, umbrella branch my-fix, from origin/main
 bun run worktree:rm my-fix      # remove it. It stops when it holds work that is nowhere else
 ```
 
@@ -281,7 +282,8 @@ repo of that worktree, and stops when it finds one of these:
   then pushed does not count.
 
 It fetches each submodule first, and a remote that is not reachable is a stop.
-It keeps the umbrella branch. `--force` skips every check.
+It keeps the umbrella branch. `--force` overrides reports of unsaved work.
+It cannot bypass a symlink or a submodule checkout path mismatch.
 
 ## Pins (reference)
 

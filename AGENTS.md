@@ -191,9 +191,12 @@ skip themselves.
 
 ### Start work
 
+Run this example from the main checkout. From another checkout, use the
+absolute path that `worktree:new` prints instead of the relative `cd` below.
+
 ```bash
-bun run worktree:new my-fix                      # ../<this checkout>_WT-my-fix, umbrella branch my-fix
-cd ../<this checkout>_WT-my-fix
+bun run worktree:new my-fix                      # worktrees/my-fix, umbrella branch my-fix
+cd worktrees/my-fix
 git -C minimal-agent-plugins switch -c my-fix    # in each submodule that you will change
 ```
 
@@ -292,8 +295,8 @@ bun install                     # when a package.json changed
   there. Use `bun run worktree:rm <name>`. It stops on an uncommitted or
   untracked file, on an ignored file that no tool makes again (a note under
   `research/`), on a stash, and on a commit that is on no remote. It fetches
-  first, so it needs the remotes. `--force` skips every check: do not add it
-  to get past a stop that you do not understand.
+  first, so it needs the remotes. `--force` overrides reports of unsaved work,
+  not path checks. Do not use it to bypass a stop you do not understand.
 - **Do not run `git worktree prune`** while the folder of another worktree is
   absent (moved, or on a disk that is not mounted). It deletes the data of
   that worktree, with the repos of its submodules.

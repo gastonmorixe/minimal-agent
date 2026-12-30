@@ -9,6 +9,9 @@
 .node-net-dbg/
 node_modules/
 
+# Linked umbrella checkouts
+/worktrees/
+
 # Local scratch
 tmp/
 .logs/
