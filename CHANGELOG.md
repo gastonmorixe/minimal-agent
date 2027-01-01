@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-01T17:10:06-0500"
+updated-at: "2027-01-01T17:14:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-01-rex-input-row"
+    type: fix
+    status: landed
+    detail: "Bump CLI 8f1aaf1e. The CLI keeps the last character when input fills a terminal row. Offline replays covered full rows and resizing. No live test in Rex."
   - id: "2027-01-01-openai-files-websocket"
     type: feat
     status: landed
