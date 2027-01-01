@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-28T02:32:55-0300"
+updated-at: "2026-12-31T23:41:48-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2026-12-31-web-file-records"
+    type: fix
+    status: landed
+    detail: "Bump core 293fa0bf, plugins 6c221c0d, cli 4b459682 and web 5be4ceff. Web: Edit and Write of an existing file need a Read in the same web session, and they refuse a file that changed after that Read. Before, the web host had no Read record, so Write could replace a file that the session never read, and a change by a different session was not found. A Write of a new file needs no Read. The record stays after a change of the model or the provider. With MA_WEB_PERSIST_DIR it is also in <id>.files.jsonl in that folder, else it is in memory only. FilesStats now works in a web session. Needs the core of the same release (option fileTrackingStore of toolExecutorFor)."
   - id: "2026-12-28-release-0.1.4"
     type: release
     status: landed
@@ -646,6 +650,12 @@ Plugins, CLI and web refresh their core pins for the new startup profile field.
 
 ### Fixed
 
+- 2026-12-31: **Web: `Edit` and `Write` of an existing file need a Read in the same
+  web session.** They also refuse a file that changed after that Read. Before, the web
+  host had no Read record, so `Write` could replace a file that the session never read.
+  A Read in one session gives no permission in a different session. A `Write` of a new
+  file needs no Read. `FilesStats` now works in a web session. Needs the core of the
+  same release.
 - 2026-12-28: **ESC and Ctrl+C stop a turn while its start hooks run.** Before, a
   key that came while a slow hook ran was lost, and the request to the model went
   out. Known limit: an ESC that arrives in the same read as Enter does not stop the
