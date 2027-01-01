@@ -3,7 +3,7 @@ overview lives in [`README.md`](README.md); the audit trail of monorepo-level
 changes lives in [`CHANGELOG.md`](CHANGELOG.md).
 
 This tree is **not** the agent harness source. It records one commit of each of
-five first-party submodules (core, plugins, cli, web, config), runs one Bun
+the submodules in [`.gitmodules`](.gitmodules), runs one Bun
 workspace over them, and holds thin orchestration scripts. Almost all product
 code, tests, and gates live **inside** the submodules.
 
@@ -30,28 +30,24 @@ code, tests, and gates live **inside** the submodules.
 Read these before you change anything. "Git and Bun workflow" below has the
 commands, and "Pins" in `README.md` has the reference tables.
 
-1. **Six git repos, one Bun install.** The umbrella records one commit SHA per
-   submodule (a gitlink). One `bun install` at the root links the local core
-   checkout into plugins, cli and web.
+1. **One root install.** The umbrella records one commit SHA per submodule
+   (a gitlink). `bun install` links local core into plugins, cli and web.
 2. **You do not touch pins to write code.** Edit, then run. An edit in core is
    live in plugins, cli and web with no commit and no pin.
-3. **`bun run pins` is the first command for any pin question.** It prints the
-   state and a numbered list of the commands to run next. It fetches first and
-   changes none of your files. Run it again just before you act on its advice:
-   another session can push in between.
+3. **Run `bun run pins` first for pin questions.** It fetches and reports.
+   Its suggestions are not authorization. Check fresh state before you act.
 4. **Do not work in the shared checkout when other sessions use it.** Make a
    full worktree with `bun run worktree:new <name>`. A folder with only some
    repos and no umbrella root is a set of standalone installs: plugins there
    uses the pinned core, and your core edit is not tested.
-5. **A submodule is on a detached HEAD.** Run `git switch -c <branch>` in it
-   before you commit. `git submodule update` leaves a commit that is on no
-   branch behind.
-6. **Land the submodule first, the umbrella second.** The umbrella must not
-   point at a commit that is not on the submodule's remote.
-7. **A core commit needs a core pin refresh** (`bun run pins:core`). It pushes
-   to plugins, cli and web. Tell the other active sessions before you run it,
-   and do not run it while another session lands a change. The umbrella
-   `pre-commit` hook and CI run `pins:check` and stop a stale pin.
+5. **Branch before committing on a detached HEAD.** Run `git switch -c <branch>`
+   in each submodule you change.
+6. **Push only with explicit user authorization.** Verify each child on its
+   remote before staging its gitlink. Push the umbrella last. The landing agent
+   owns [local sync and verification](#landing-and-local-handoff), not the user.
+7. **Tell active sessions before `bun run pins:core`.** Never run concurrent
+   core pin landings. Coordinate changes to the same consumers or gitlinks.
+   Independent work does not need to wait.
 8. **After a dependency change in core, cli or web, run `bun run pins:lock`.**
    The root install never writes a submodule's own `bun.lock`.
 9. **Inside the umbrella you cannot test a standalone install.** Use
@@ -126,7 +122,7 @@ bun run pins:check       # fail if a core pin differs from the core gitlink, or 
 bun run catalogs:check   # fail if a repo declares a tool version that differs from the root catalog
 bun run pins:lock        # update the committed bun.lock of core, cli and web after a dependency change
 bun run pins:config      # move the config pin of core, plugins and cli to the config gitlink (or <sha>); commits nothing
-bun run pins:core        # move every core pin to core origin/main (or <sha>); --dry-run prints; --commit --push does the whole refresh
+bun run pins:core        # rewrite consumer pins and stage core at a verified SHA. Preview with --dry-run
 bun run pins:verify      # install each submodule alone, in a clone outside the umbrella (--check also runs its gate)
 bun run pins:mains       # set every gitlink to origin/main, print old -> new (DETACHES each submodule)
 ```
@@ -202,8 +198,7 @@ git -C minimal-agent-plugins switch -c my-fix    # in each submodule that you wi
 
 `worktree:new` checks out every submodule at the commit the umbrella records,
 runs the root install, and sets up the commit hooks. It ends with a check that
-the cli uses the core of that worktree. When you are done and the work is on
-the remotes: `bun run worktree:rm my-fix`, from another checkout.
+the cli uses the core of that worktree. Keep it until handoff is complete.
 
 ### Change, test, commit
 
@@ -213,81 +208,123 @@ the remotes: `bun run worktree:rm my-fix`, from another checkout.
 3. Commit in the submodule, on your branch. The commit hooks check the commit
    format and the agent trailer (see "Git commits" below).
 
-### Land a change in plugins, cli, web or config
+### Landing and local handoff
+
+The landing agent owns both the remote landing and the shared `main` sync.
+For a local update only, start at step 4 and omit the pushed SHA test.
+
+1. **Set the push rule for steps 2 and 3.** Require explicit user authorization
+   for each repo and branch, including script pushes. Otherwise stop before
+   push. For each push, save the full SHA from `git rev-parse HEAD` as
+   `<reviewed-sha>`. Review outgoing commits through that SHA and run the
+   required gates on that clean checkout. Run `git fetch origin main` and
+   require `git merge-base --is-ancestor FETCH_HEAD <reviewed-sha>` to pass.
+   Recheck that `git rev-parse HEAD` still equals `<reviewed-sha>` and the
+   checkout is clean. Push with `git push origin <reviewed-sha>:refs/heads/main`.
+   Fetch again and require `git merge-base --is-ancestor <reviewed-sha> FETCH_HEAD`
+   to pass. Record that exact SHA as `<pushed-sha>`, not a later tip.
+2. **Land children first.** Apply step 1 to each changed child, including pin
+   consumers. Require its HEAD and staged gitlink to match its saved
+   `<reviewed-sha>` (example: `git add minimal-agent-plugins`). For umbrella-only
+   docs, skip child pushes and stage only the intended files.
+3. **Land the umbrella last.** Commit the intended changes and apply step 1.
+   During review, compare each changed `git ls-tree <reviewed-sha> <path>`
+   gitlink with the child's saved published SHA. Require `bun run pins:check`
+   and `bun run check` before pushing. Keep the umbrella SHA for the local check.
+4. **Locate and coordinate.** Use `git worktree list --porcelain` to find the
+   unique `branch refs/heads/main`. Confirm its path, branch and origin. Never
+   switch the task worktree to `main`. Coordinate with active users first.
+   Only this authorized handoff may touch shared `main` from another worktree,
+   not development. Stop on competing use or an uncertain target. For work
+   directly on an exclusive `main`, check the same checkout.
+5. **Preflight there before moving anything.** Run `git fetch origin main`.
+   Save `git rev-parse FETCH_HEAD` as `<target>`. Require both
+   `git merge-base --is-ancestor HEAD <target>` and
+   `git merge-base --is-ancestor <pushed-sha> <target>` to pass. Inspect the
+   full incoming range, including later pushes and child gitlink changes.
+   In the umbrella and each initialized child recursively, check
+   `git status --ignore-submodules=none` and pending operations. In each child
+   run `git fetch origin main` and `git merge-base --is-ancestor HEAD FETCH_HEAD`,
+   even on detached HEAD. Stop on failed checks, local-only commits, conflicts,
+   pending operations, tracked or staged edits, unexplained gitlink differences
+   or a dirty child that would move. Compare incoming paths in each repo with
+   untracked and ignored files. Stop on overlap or uncertainty. Preserve
+   unrelated untracked files. They alone do not block sync. Non-overlap never
+   waives the shared checkout's tracked-change rule.
+6. **Sync the verified target.** Recheck ownership, branch, HEAD and status.
+   If behind, run `git merge --ff-only <target>` without another pull. When
+   children need initialization or alignment, run
+   `git submodule update --init --recursive --checkout` at the recorded commits,
+   never `--remote` or `pins:mains`. Run `bun install` at the shared root.
+   Skip needless moves on an already synced checkout, not verification.
+7. **Check the result there.** Require `bun run pins:check` and `bun run pins`
+   to pass. Stop on fetch warnings. Report outstanding advice. `Next: Nothing`
+   alone proves neither sync nor CI. Confirm `git rev-parse HEAD` equals
+   `<target>` and fresh `git rev-parse origin/main`. Compare each child HEAD
+   to its parent's `git ls-tree HEAD <path>` and check
+   `git submodule status --recursive` for missing entries or `-`, `+`, `U`
+   prefixes. Require a match and recheck branch and status in each repo.
+   Report remote SHAs, local path and SHA, checks and exit codes, and CI for
+   the pushed SHA separately. Notify affected peers of the result, including
+   any local block or pending CI.
+
+> **Warning:** On drift, rejection or partial failure, stop and report what
+> landed, the exact blocker and the next safe step. Never force, stash, clean,
+> reset or discard work. Restart from the relevant preflight with fresh refs.
+> Reconcile only your unpublished work, rerun affected gates and skip verified
+> successes. Do not repeat successful pushes or hand sync commands to the user.
+
+### Pin examples for step 2
+
+For config, verify and stage the config gitlink first. Preview with
+`bun run pins:config --dry-run`, then run `bun run pins:config`. For each
+`ok on origin/main` skip, fetch main and save its full published SHA. Verify
+its config pin and any tracked lockfile against the config gitlink. Apply
+step 5's child checks to that task checkout. Only fast-forward a clean
+checkout to the saved SHA. Stop on divergence or overwrite risk. Verify HEAD
+and stage its gitlink without a duplicate push.
+
+Check core, plugins and cli pins and tracked lockfiles. `pins:lock` updates
+standalone lockfiles only. Run `bun install` at the task worktree root before
+gates. Commit changed consumers and apply steps 1 and 2. Use the verified
+core SHA for the refresh below, even if config skipped core.
+
+For core, tell active sessions and exclude concurrent core pin landings.
+After verifying the published core SHA, use the manual path even on `main`:
 
 ```bash
-git -C minimal-agent-plugins push origin HEAD:main   # 1. the submodule first
-git add minimal-agent-plugins                        # 2. stage the new gitlink
-bun run pins:check                                   # 3. 0 stale: core did not move
-git commit -m "chore: bump plugins for <what changed>"
-git push origin HEAD:main                            # 4. the umbrella
-bun run pins                                         # 5. "Next: Nothing"
+bun run pins:core <verified-core-sha> --dry-run
+bun run pins:core <verified-core-sha>         # stages core and edits consumers
+bun run pins:lock cli web
 ```
 
-Before step 1, fetch and rebase when `origin/main` of that repo moved. Push
-only a fast-forward. Never force-push a `main`.
-
-For config, the consumers (core, plugins, cli) then need a new config pin:
-`bun run pins:config` rewrites it in the three repos and updates the
-`bun.lock` of core and cli. Run each gate, commit and push. The core commit
-then needs the core pin refresh below. `bun run pins` prints a "Next" line
-while a config pin is behind the config gitlink. It does not fail the check.
-
-### Land a change in core (the core pin refresh)
-
-Plugins, cli and web each name one core commit. After the core commit is on
-core `main`, move those pins to it.
-
-In a worktree (the umbrella is not on `main` there), step by step:
-
-```bash
-git -C minimal-agent-core push origin HEAD:main      # 1. core first
-bun run pins:core <core sha> --dry-run               # 2. print what moves; a WARNING means: fix that first
-bun run pins:core <core sha>                         # 3. rewrite the 27 pins, stage the core gitlink
-bun run pins:lock cli web                            # 4. must print "up to date"
-# 5. in plugins, cli and web: review the diff, commit "chore: pin core to <short sha> (<what changed>)", push HEAD:main
-git add minimal-agent-plugins minimal-agent-cli minimal-agent-web
-bun run pins:check                                   # 6. 0 stale, no lockfile difference
-git commit -m "chore: bump core, plugins, cli and web for <what changed>"
-git push origin HEAD:main                            # 7. the umbrella
-```
-
-In a checkout where the umbrella and plugins, cli and web are all on `main`,
-level with `origin/main` and with no tracked changes, one command does steps 3
-to 7: `bun run pins:core --commit --push`. Run `bun run check` first.
-
-`pins:core` stops before it writes anything when a committed `bun.lock` and
-its `package.json` name different commits for a git dependency, in the target
-core commit or in a consumer. Run `bun run pins:lock`, commit and push that
-`bun.lock`, then run `pins:core` again.
-
-### Check the result
-
-```bash
-bun run pins                    # exit 0 and "Next: Nothing"
-bun run check                   # the gates, on the root install
-bun run pins:verify --check     # the gates of each repo in a standalone clone (slow)
-```
+Resolve warnings first. Commit changes in plugins, cli and web and apply
+steps 1 and 2. Stage the final gitlinks, including skipped consumers. For a
+config refresh, verify each recorded consumer commit pins the config gitlink.
+Stop on mismatch. The config check in `bun run pins:check` is advisory.
+Use `bun run pins:verify --check` for standalone gates.
 
 ### Get the latest
 
-```bash
-git pull
-git submodule update            # each submodule to the commit the umbrella records
-bun install                     # when a package.json changed
-```
+Use the [local handoff](#landing-and-local-handoff) from step 4. Do not move
+another session's worktree. A clean child at its previous recorded commit
+can still need alignment after a partial sync. Verify that history first.
 
 ### Git rules for submodules
 
-- The monorepo records a **gitlink** (mode `160000`) commit SHA for each child.
-- **Push the submodule commit before the umbrella commit that records it.** A
-  clone and the monorepo CI fetch each submodule by SHA. An umbrella commit
-  that lands first fails with `not our ref` / `upload-pack`.
-- **`git submodule update` detaches HEAD in each submodule.** It keeps
-  uncommitted edits, and stops when they are in the way. It does not keep a
-  commit that you made on a detached HEAD: that commit is then on no branch
-  (find it with `git reflog`). Commit on a branch. Never add `--force`: that
-  discards uncommitted edits.
+A gitlink (mode `160000`) must refer to a published commit or clones and CI
+can fail with `not our ref`. Checkout updates can detach HEAD. Protect even a
+clean detached checkout with the preflight above.
+
+Git references: [worktrees](https://git-scm.com/docs/git-worktree),
+[push](https://git-scm.com/docs/git-push), [fetch](https://git-scm.com/docs/git-fetch),
+[revisions](https://git-scm.com/docs/git-rev-parse),
+[ancestry](https://git-scm.com/docs/git-merge-base),
+[changes](https://git-scm.com/docs/git-diff), [gitlinks](https://git-scm.com/docs/git-ls-tree),
+[status](https://git-scm.com/docs/git-status),
+[fast-forward](https://git-scm.com/docs/git-merge) and
+[submodules](https://git-scm.com/docs/git-submodule).
+
 - **`bun run pins:mains` also detaches HEAD** (`git checkout --detach
   origin/main`) in every submodule, with no prompt. Commit on a branch first.
 - **Do not use `git worktree remove --force`** on a worktree with submodules.

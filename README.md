@@ -102,7 +102,7 @@ What to expect on a first clone:
 Run these from the monorepo root.
 
 ```bash
-bun install        # once, and again after a pull that changes a package.json
+bun install        # at the root after clone and during local handoff
 bun run start      # the CLI, running your local core and plugins
 bun run check      # everything: pin report, tool versions, then the four gates
 bun run pins       # the state of every pin, and the next command to run
@@ -133,118 +133,36 @@ Two rules:
 
 ## Commit and land a change
 
-The order is always: **the submodule first, the umbrella second.** The
-umbrella records a commit SHA, so that commit must be on the submodule's
-remote before the umbrella points at it.
+Follow the [landing and local handoff checklist](AGENTS.md#landing-and-local-handoff).
+Agents need explicit user authorization to push. Verify each child commit on
+its remote before staging its gitlink. Push the umbrella last. For docs only
+in the umbrella, skip child pushes, not the local handoff.
 
-| You changed | What to do |
-| --- | --- |
-| plugins, cli or web | Steps 1 to 3 below. |
-| core | Steps 1 and 2 for core, then "A change in core". |
-| a dependency of core, cli or web | Also `bun run pins:lock` before the commit. |
-| config | Steps 1 to 3, then "A change in config". |
-
-### 1. Commit in the submodule
+For example, start a branch in the plugins checkout before editing:
 
 ```bash
 cd minimal-agent-plugins
-git switch -c my-fix            # the submodule is on a detached HEAD: make a branch first
-# edit
-bun run check                   # the gate of this repo
-git commit -am "fix: <what changed>"
+git switch -c my-fix
+# Edit, then stage only the intended files.
+bun run check
+git commit -m "fix: <what changed>"
 ```
 
-### 2. Push it to that repo
-
-```bash
-git push origin HEAD:main
-```
-
-### 3. Record it in the umbrella
-
-```bash
-cd ..
-git add minimal-agent-plugins       # stage the new gitlink
-bun run pins:check                  # 0 stale: core did not move
-git commit -m "chore: bump plugins for <what changed>"
-git push
-bun run pins                        # "Next: Nothing"
-```
-
-### A change in core
-
-Plugins, cli and web each name one core commit (the **core pin**). After a
-core change is on core `main`, those pins must move to it. This is the **core
-pin refresh**, and one command does it:
-
-```bash
-bun run pins:core --dry-run          # print what moves, write nothing
-bun run check                        # gate the consumers on the new core (the workspace already uses it)
-bun run pins:core --commit --push    # pin, commit and push plugins, cli and web, then the umbrella
-```
-
-`pins:core --commit` makes one pin commit in each consumer and one umbrella
-commit, and nothing else. So it needs:
-
-- the umbrella on `main`, with nothing staged but submodule gitlinks;
-- plugins, cli and web on their `main`, level with `origin/main`, with no
-  tracked changes.
-
-A clone leaves the submodules on a detached HEAD, so put them on `main` first:
-
-```bash
-git submodule foreach 'git switch main && git pull --ff-only'
-```
-
-A worktree is never on the umbrella `main`. There, or when you want to review
-each step, run it without `--commit`:
-
-```bash
-bun run pins:core <core sha>         # rewrite the pins, check out core at it, stage the core gitlink
-# in plugins, cli and web: review the diff, commit it, push it
-git add minimal-agent-plugins minimal-agent-cli minimal-agent-web
-bun run pins:check                   # 0 stale, no lockfile difference
-git commit -m "chore: bump core, plugins, cli and web for <what changed>"
-git push
-```
-
-Before it writes anything, `pins:core` stops when a committed `bun.lock` and
-its `package.json` name different commits for a git dependency. Run
-`bun run pins:lock`, commit and push that `bun.lock`, then run it again. It
-also refuses a core SHA that is not on the core remote. If a run stops after
-the consumer pushes, run the same command again: it skips the consumers that
-are already on the SHA, and stages their gitlinks for the umbrella commit.
-
-### A change in config
-
-Core, plugins and cli each name one config commit (the **config pin**). Config
-is not linked the way core is, so a repo sees a config change only after its
-pin moves. After the config commit is on config `main` and recorded in the
-umbrella (steps 1 to 3):
-
-```bash
-bun run pins:config --dry-run    # print what moves, write nothing
-bun run pins:config              # rewrite the pin in core, plugins and cli, and update the bun.lock of core and cli
-# in core, plugins and cli: run the gate, commit "chore: pin config to <short sha>", push
-```
-
-Then record plugins and cli in the umbrella (step 3). The core commit needs
-the core pin refresh ("A change in core"). `bun run pins` prints a "Next" line
-while a config pin is behind.
+For core or config, use the [pin examples](AGENTS.md#pin-examples-for-step-2).
+Tell active sessions before `bun run pins:core`. Do not overlap core pin
+landings. Independent work can continue.
 
 ### Get the latest
 
-```bash
-git pull                  # the umbrella
-git submodule update      # each submodule to the commit the umbrella records
-bun install               # when a package.json changed
-```
+The landing agent updates the shared `main` checkout, not just the task
+worktree. The agent coordinates access, checks the exact fast-forward target,
+syncs recorded submodules, runs `bun install` at the root and verifies the
+result. For a local update without a push, start at step 4 of the
+[checklist](AGENTS.md#landing-and-local-handoff).
 
-`git submodule update` detaches HEAD in each submodule. It keeps uncommitted
-edits, and stops when they are in the way. It does not keep a commit that you
-made on a detached HEAD: that commit is then on no branch. So commit on a
-branch (step 1) before you update. Do not add `--force`: that discards
-uncommitted edits.
+If the remote landed but local sync is blocked, report both states and CI
+separately. Preserve local work. After drift or partial failure, repeat the
+preflight, not the last command.
 
 ## Worktrees
 
@@ -287,10 +205,9 @@ It cannot bypass a symlink or a submodule checkout path mismatch.
 
 ## Pins (reference)
 
-**Short version:** run `bun run pins`. It prints the state of every pin and
-the exact command to run next. It fetches first, and changes none of your
-files or branches. When your checkout is behind the umbrella `main`, it says
-so first: update, then run it again.
+**Short version:** run `bun run pins`. It fetches and suggests next steps.
+Check for fetch warnings. Suggestions, including `--commit --push`, do not
+replace authorization or the [landing checks](AGENTS.md#landing-and-local-handoff).
 
 ### What is pinned, and where
 
