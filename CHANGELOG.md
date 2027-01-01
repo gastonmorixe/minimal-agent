@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2026-12-31T23:41:48-0500"
+updated-at: "2027-01-01T00:50:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-01-terminal-status"
+    type: feat
+    status: landed
+    detail: "Bump core 6c59cd1d, plugins 4aed2356, cli 6b607cc and web 6a035f9 (pin refresh only). Two new plugins, on by default in the REPL. ma-terminal-plugin shows in the terminal if the agent works, waits for the user or stopped with an error (OSC 7501), sets the tab title (OSC 2) and sends the directory (OSC 7). Where the terminal does not support OSC 7501, it can show a progress bar (OSC 9;4) and send a notification. ma-rex-plugin gives the Rex pane the session title and sets the previous name again at exit. Core has three new events for observation: work.didChange, wait.didChange and background.didChange. The CLI has ctx.terminal: it checks each sequence, filters the answers of the terminal and resets the terminal at exit. Known limits: a good end shows `Turn ended`, not `Finished`, until core sends the outcome of a turn. Nothing emits background.didChange yet, so a turn can show its end while sub-agents or background jobs run. Tested offline in a private PTY, with no live test in Rex or iTerm2."
   - id: "2026-12-31-web-file-records"
     type: fix
     status: landed
