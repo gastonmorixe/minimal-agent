@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-01T16:44:53-0500"
+updated-at: "2027-01-01T17:10:06-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-01-openai-files-websocket"
+    type: feat
+    status: landed
+    detail: "Bump core 1173023d, plugins fffbd3bc, cli d6a04cdd and web d30b9972. Large images and files go to OpenAI one time, and later requests send only the file id (Responses API). Uploads are on by default for the API key and for the ChatGPT login. When a request has 4 MB or more of files, the plugin uploads each file of 100 KB or more. MINIMAL_AGENT_FILES_API_THRESHOLD_BYTES=<n> changes the limit. With an API key, a file has a life of 24 h. With the ChatGPT login, the files stay on the ChatGPT account, and we know no call that deletes them. To opt out for this login, set MINIMAL_AGENT_OPENAI_CHATGPT_UPLOADS=0. New and optional: MINIMAL_AGENT_OPENAI_WEBSOCKET=1 uses a WebSocket for OpenAI Responses and sends only the new items of a turn. It is off by default, it does not use HTTPS_PROXY, and MINIMAL_AGENT_TRANSPORT=fetch turns it off. The CLI --help and README show the 3 settings, the exit codes and the retries. Upgrade core before the plugins. Refresh the core pin in plugins, CLI and web."
   - id: "2027-01-01-real-reply-end"
     type: fix
     status: landed
