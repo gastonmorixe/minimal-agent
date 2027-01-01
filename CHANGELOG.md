@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-01T01:21:00-0500"
+updated-at: "2027-01-01T16:17:47-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-01-schedule-delivery"
+    type: feat
+    status: unreleased
+    detail: "The CLI keeps only the newest pending check per recurring schedule by default. Use --delivery all to queue every check. Upgrade core and CLI before the schedule plugin. Refresh the core pin in CLI, plugins and web. Web behavior does not change. See docs/schedule-delivery.md."
   - id: "2027-01-01-background-count"
     type: feat
     status: landed
