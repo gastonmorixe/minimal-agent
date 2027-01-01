@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-01T00:50:00-0500"
+updated-at: "2027-01-01T01:21:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-01-background-count"
+    type: feat
+    status: landed
+    detail: "Bump plugins 8f6d1d70 and cli 531914e (tests only). After a turn, the terminal shows `Waiting for 2 background tasks` while sub-agents or background jobs run, and not the end of the turn. ma-sub-agents-plugin and ma-background-plugin now emit background.didChange. This removes the limit in the entry 2027-01-01-terminal-status that nothing emits this event. A job with a time limit of more than 1 hour, or with no limit, does not count, because it is usually a server. Tested offline in a private PTY."
   - id: "2027-01-01-terminal-status"
     type: feat
     status: landed
