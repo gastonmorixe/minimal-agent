@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-01T17:14:00-0500"
+updated-at: "2027-01-01T17:51:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-01-write-full-read"
+    type: fix
+    status: landed
+    detail: "Bump core 8d0333f9, plugins 4396af2a, CLI 72d85f95 and web 190c5494. With tracking enabled, Write requires a full Read of the current file. Pages count together. Edit can use a partial Read. The built-in SDK executor credits a Read after the transcript append. A custom executor that clones or omits the context can grant credit earlier and permit an overwrite after a crash."
   - id: "2027-01-01-rex-input-row"
     type: fix
     status: landed
