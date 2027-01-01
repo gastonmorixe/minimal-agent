@@ -157,7 +157,7 @@ export interface SessionStartedLine {
 
 ### 7.4 Events on the wire
 
-The stream-json route passes these ten kinds, and no other kind. Nine are the legacy kinds. The tenth is `run_finished`.
+The stream-json route passes these eleven kinds, and no other kind. Nine are the legacy kinds. The other two are `status` and `run_finished`.
 
 ```ts
 /** A model response begins. */
@@ -264,11 +264,13 @@ export interface NoticeTarget {
 /** The notice union. Narrow on `kind`. */
 export type TurnNotice =
   | { kind: "refusal" | "content_filter"; severity: "error"; category: string | null; message: string | null }
+  | { kind: "output_budget_reduced"; severity: "warn"; modelMax: number; maxTokens: number }
+  | { kind: "max_tokens_tool_rejected"; severity: "warn"; maxTokens?: number }
   | { kind: "max_tokens_salvaged"; severity: "warn" }
-  | { kind: "max_tokens_continuing"; severity: "warn"; attempt: number; cap: number }
+  | { kind: "max_tokens_continuing"; severity: "warn"; attempt: number; cap: number; droppedToolCall?: true }
   | { kind: "max_tokens_capped"; severity: "warn"; cap: number }
   | { kind: "stream_interrupted_salvaged"; severity: "warn"; completedToolCalls: number }
-  | { kind: "stream_interrupted_continuing"; severity: "warn"; attempt: number; cap: number }
+  | { kind: "stream_interrupted_continuing"; severity: "warn"; attempt: number; cap: number; droppedToolCall?: true }
   | { kind: "tool_calls_not_run_continuing"; severity: "warn"; reason: string; attempt: number; cap: number }
   | { kind: "tool_calls_not_run_stopped"; severity: "warn"; reason: string; attempts: number }
   | { kind: "stream_interrupted_capped"; severity: "warn"; cap: number }
@@ -285,6 +287,30 @@ export type TurnNotice =
     }
   | { kind: "model_adopt_failed"; severity: "warn"; model: string; requested: string; reason: string }
   | { kind: "stop_hook_capped"; severity: "warn"; cap: number }
+  | { kind: "media_stripped"; severity: "warn"; model: string; count: number }
+  | {
+      kind: "reply_incomplete"
+      severity: "warn"
+      reason: "context_window_exceeded" | "pause_turn" | "response_incomplete"
+      detail: string | null
+    }
+  | { kind: "stop_reason_unknown"; severity: "warn"; stopReason: string | null }
+  | {
+      kind: "context_cut_no_summary"
+      severity: "warn"
+      keptMessages: number
+      transcriptSaved: boolean
+      sessionId?: string
+    }
+  | {
+      kind: "summary_input_cut"
+      severity: "warn"
+      omittedMessages: number
+      missingChars: number
+      transcriptSaved: boolean
+      sessionId?: string
+    }
+  | { kind: "compaction_failed"; severity: "warn"; category: string; type: string | null }
 
 /** A condition the run met. The run goes on, or ends with a later turn_completed. */
 export interface NoticeEvent {
@@ -304,6 +330,26 @@ export interface ErrorEvent {
   error?: { readonly kind: string; readonly fields: Readonly<Record<string, unknown>> }
   /** False means the run paused on a permanent error. Then the outcome is "waiting". */
   recoverable?: boolean
+}
+
+/** What the run does now, or what it waits for. */
+export interface StatusEvent {
+  type: "status"
+  phase: "sending" | "receiving" | "running_tool" | "retrying" | "waiting_for_quota" | "waiting_for_host"
+  /** The tool that runs. With running_tool only. */
+  toolName?: string
+  /** Number of the attempt that starts after the wait. */
+  attempt?: number
+  /** Wait before that attempt, in ms. On a heartbeat: the time that is left. */
+  nextDelayMs?: number
+  /** Quota reset time, in ms since the Unix epoch. With waiting_for_quota only. */
+  resetAt?: number
+  /** Short cause code. */
+  cause?: string
+  /** With retrying only. "empty_reply": the server sent a reply with nothing in it. */
+  detail?: "empty_reply"
+  /** True on a line that only repeats the phase, to show that the process is alive. */
+  heartbeat?: boolean
 }
 
 /** The run ended. Exactly one per run. */
@@ -345,10 +391,16 @@ export interface ResultLine {
   /** Present only with a schema and a failed check. */
   outputError?: ResultOutputError
   usage: ResultUsage
-  /** The stop reason of the last turn_completed, or null. */
+  /**
+   * The stop reason of the last turn_completed, or null. A truncated run is different, unless a
+   * SIGTERM ended it: then it is the stop reason of the last reply ("max_tokens" at the output
+   * limit), and null when a cut stream ended the run.
+   */
   stopReason: string | null
   /** The outcome of run_finished, or "failed" when none was seen. */
   outcome: string
+  /** Present only when a cut stream or an incomplete reply ended the run. The exit code is then 1. */
+  truncatedReason?: "interrupted_text" | "context_window_exceeded" | "pause_turn" | "response_incomplete"
   model: string | null
   provider: string | null
   /** Run time of the whole run, in ms. */
@@ -370,6 +422,7 @@ export type StreamJsonEvent =
   | TurnCompletedEvent
   | NoticeEvent
   | ErrorEvent
+  | StatusEvent
   | RunFinishedEvent
 
 /** Every line the reader can get. Narrow on `type`. */
@@ -387,6 +440,7 @@ export const STREAM_JSON_TYPES = [
   "turn_completed",
   "notice",
   "error",
+  "status",
   "run_finished",
   "result",
 ] as const
@@ -407,7 +461,7 @@ Note: `SessionStartedLine` and `ResultLine` are not `AgentEvent` kinds. The core
 
 1. `turn_started.turn` starts at 1. It grows by 1 for each model response.
 2. Each `turn_started` SHOULD have a matching `turn_completed` with the same `turn`.
-3. A run can end with no `turn_completed` for the last `turn_started`, for example after an abort.
+3. A run can end with no `turn_completed` for the last `turn_started`, for example after an abort, at the output limit, or after a cut stream.
 4. A turn that calls tools ends with `stopReason` `tool_use`. The next turn follows.
 
 ### 9.2 Deltas and items
@@ -433,11 +487,13 @@ Note: `SessionStartedLine` and `ResultLine` are not `AgentEvent` kinds. The core
 
 ### 9.4 Notice and error
 
-1. A `notice` is not an end. The run goes on, or a later `turn_completed` ends the turn.
+1. A `notice` is not an end. The run goes on, or a later `turn_completed` ends the turn. The notices `reply_incomplete` and `stop_reason_unknown` come after the last `turn_completed`, before `run_finished`.
 2. A reader SHOULD route on `notice.kind` and `notice.severity`.
 3. An `error` ends a turn. It does not always end the run.
 4. When `error.recoverable` is `false`, the run is paused and not over. The final outcome is `waiting`.
 5. A fatal error outside the run (for example a failed session open) gives `error` and then `run_finished` with outcome `failed`.
+6. `droppedToolCall: true` says that the reply ended inside a tool call. That call does not run. The text of this reply came before a tool call, so the next reply is not a next piece of it. The key is absent when no call was dropped.
+7. Three notices tell what an automatic compaction did. `context_cut_no_summary`: older messages were removed with no summary, and the model gets the last `keptMessages` messages. `summary_input_cut`: the summary does not have `omittedMessages` older messages and `missingChars` characters of one more message. `compaction_failed`: there is no usable summary, and the history did not change. Its `category` is `incomplete_summary` or `request_failed`.
 
 ### 9.5 Run end
 
@@ -446,13 +502,24 @@ Note: `SessionStartedLine` and `ResultLine` are not `AgentEvent` kinds. The core
 | Outcome | Meaning |
 | --- | --- |
 | `completed` | The model ended the run with no tool call. |
-| `truncated` | A guard ended the run. The model kept hitting a limit or kept closing with no end. |
+| `truncated` | A guard ended the run. The model kept hitting a limit or kept closing with no end. Or the provider ended the last reply before it was complete. |
 | `failed` | An error ended the run. |
 | `aborted` | The user or the host stopped the run. |
 | `waiting` | A permanent error paused the run. The host can fix the cause and send a new run on the same session. |
 
 2. An abort gives `run_finished` with outcome `aborted`. It gives no `error` line from the failure path.
 3. `run_finished` closes the event stream. A `result` line can follow it.
+
+### 9.6 Status
+
+1. A `status` line is not an end. The next `status` line replaces it.
+2. `detail` tells more than `cause`. Its only value is `empty_reply`: the server sent a reply with nothing in it, for example because the URL is wrong. The key is absent for each other cause.
+3. The retries after an empty reply have no limit. `nextDelayMs` on the first line of each such wait is 2000 or more.
+4. A heartbeat of the same wait repeats `detail`.
+
+```json
+{"type":"status","phase":"retrying","attempt":2,"nextDelayMs":2000,"cause":"stream_closed_without_terminal","detail":"empty_reply","sessionId":"f0e2da2d-a7bd-4735-aae0-e5e2b7b8d286","seq":2,"ts":1798782704123}
+```
 
 ## 10. Reader rules
 
@@ -535,7 +602,6 @@ The core has more event kinds. The stream-json route does not write them today. 
 | `retry-boundary` | `emitDeltas` | A retry started after streamed text. The CLI writes a `text_delta` line for it. This was not checked in a live run. |
 | `tool_call` | none | The model asked to run a tool. |
 | `tool_output` | sink `kinds` entry | The tool output text, cut to 16 KiB. |
-| `status` | none | The phase of the loop. |
 | `quota` | none | Provider quota news. |
 | `user_message` | none | The text the user sent, or text queued during the run. |
 | `ask_user` | none | The loop asks the user a question. |
@@ -601,3 +667,4 @@ A tool call example, made with the real serializer and made up values, is in `do
 8. `minimal-agent-cli/src/startup/run-non-interactive.ts`
 9. `minimal-agent-cli/src/oneshot/result-line.ts`
 10. `minimal-agent-cli/src/e2e/stream-json-session.e2e.test.ts`
+11. `minimal-agent-core/src/bus/status-port.ts`

@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-01T16:17:47-0500"
+updated-at: "2027-01-01T16:44:53-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-01-real-reply-end"
+    type: fix
+    status: landed
+    detail: "Bump core 49b1a756, plugins 9088221b, cli 6e75aa52 and web 05bf1540. A model reply that the server cut, refused or ended at a limit is never shown as a good end: the events, the turn hooks and the result line have the outcome and the reason, and a one-shot run that is cut or failed exits 1. A cut reply is sent again at most 3 more times in a row. A lost connection, and a reply with no content and no end mark, have no limit, with a wait of 60 s at most. A tool call with lost input never runs. A compaction summary with a bad end never replaces the history, and an automatic compaction that always fails sends 34 requests in 24 h, not 11520 (fake server and clock, one turn each minute). Web: a real session waits up to 60 s between retries, not 300 ms. The terminal shows `Finished` after a good end. Known limits: some cut memory summaries cost more requests than in 0.1.4 (31 of 209 tested cases), and a request can still hang when the connection ends before the response headers, as in 0.1.4. Known gap, not new: when the provider says that a reply is complete, but it has no text and no tool call (for example only reasoning), the turn still ends as completed, with no notice and no retry. Live test before the last rebase, with small models: Anthropic (10 requests) and OpenCode Go (9 requests), with no false cut and no false warning. GPT-4.1 through the generic endpoint, after the rebase (6 requests): no false cut and no false warning, and 3 of 4 checks passed. The output limit check continued correctly, but the answer did not have the exact lines that the test asked for. The cause is not known, because the test saves no reply text. The OpenAI plugin was not tested live. All other tests used fake servers."
   - id: "2027-01-01-schedule-delivery"
     type: feat
     status: unreleased
