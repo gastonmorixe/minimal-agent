@@ -6,9 +6,21 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-02T01:26:29-0500"
+updated-at: "2027-01-02T02:06:27-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-02-intercom-flood-recovery"
+    type: fix
+    status: landed
+    detail: >-
+      Bump core 48eae6b3, plugins eb019e8c, CLI 44dfa71f and web 4dc585a3.
+      Intercom reads bounded windows, combines notices and summarizes excess mail.
+      Use IntercomInbox with id, part or after to read omitted messages. Only unread
+      pages move the manual read mark. A failed turn releases unconfirmed mail.
+      The CLI merges pending wakes and restores typed input after failed recovery.
+      Context retries exclude marked attachments and stop without progress.
+      Restart running sessions to load the changes. A restart before a delivery gap
+      closes can repeat an earlier message. The original mailbox stays on disk.
   - id: "2027-01-02-help-plugins-env"
     type: feat
     status: landed
