@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2027-01-01T19:05:57-0500"
-updated-by: { name: Steven, sid: "734cb9a5-de52-430f-ad39-1ce405f306df" }
+updated-at: "2027-01-02T02:18:48-0500"
+updated-by: { name: Edward, sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -200,6 +200,36 @@ log: # oldest first, add new entries at the end
     sid: "734cb9a5-de52-430f-ad39-1ce405f306df"
     change: updated
     summary: "Added 053 for Bash terminal controls and 054 for early Read credit in custom SDK executors. Next number 055."
+  - at: "2027-01-01T20:27:09-0500"
+    session: Edward
+    sid: "fe1db62b-e025-450e-af41-e947f57f63e2"
+    change: updated
+    summary: "Added 055 to 087 from the compaction research of Edward (ef09d7de), bugs CB-01 to CB-35. CB-17 and CB-19 are in 052, which got a corrections section. Next number 088."
+  - at: "2027-01-01T20:39:13-0500"
+    session: Edward
+    sid: "8f3804a4-f4ef-4e20-8f64-1cd22cd24e20"
+    change: updated
+    summary: "Added 088 to 099, the out of scope findings of the compaction research of Edward (ef09d7de). 090 and 092 need a decision of the user. Next number 100."
+  - at: "2027-01-01T20:51:33-0500"
+    session: Edward
+    sid: "fa247b4f-48c2-46a3-b672-20a0523485cc"
+    change: updated
+    summary: "Added 100 and 101 from the live test L1 of the compaction research. Its results are also in 055, 058, 062, 063, 064, 068, 071, 072, 073, 077, 078, 086 and 087. Next number 102."
+  - at: "2027-01-01T22:08:33-0500"
+    session: Edward
+    sid: "dcf723ef-1e8f-4a32-96ab-aad38e3b0a11"
+    change: updated
+    summary: "089 is reproduced offline by Juan (5fa4d94e): the row and the todo file say so. No number changed. Next number 102."
+  - at: "2027-01-02T01:00:12-0500"
+    session: Edward
+    sid: "5dfe3fb8-9db9-4fcf-af0c-75ff95de649d"
+    change: updated
+    summary: "Set 089 to done (core 99b32215, plugins eb35c060, by Juan). 055, 056, 057 and 059 have the result of a recheck on that code and stay open. Next number 102."
+  - at: "2027-01-02T02:18:48-0500"
+    session: Edward
+    sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8"
+    change: updated
+    summary: "Recheck after the release of Brandon and Diego (core 48eae6b3, cli 44dfa71, plugins eb019e8c). The rows 055, 056, 057, 072 and 074 say partly or mostly done. No status changed. Next number 102."
 ---
 
 # Todos
@@ -262,8 +292,55 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [052](052-intercom-flood-stalls-session.md) | Intercom flood stalls a session in compaction and stream retries | finding | P2 | open |
 | [053](053-bash-output-terminal-controls.md) | Control characters in Bash output can change the terminal display | security | P1 | open |
 | [054](054-sdk-read-context.md) | A custom SDK executor can credit Read before the SDK saves the result | finding | P1 | open |
+| [055](055-overflow-compaction-removes-nothing.md) | The overflow compaction removes nothing and reports success | finding | P1 | open, partly done in core `48eae6b3` |
+| [056](056-failed-message-queued-again.md) | After an overflow the failed message stays in history and is queued again | finding | P1 | open, partly done in cli `6e75aa5`, core `48eae6b3` |
+| [057](057-two-overflow-recoveries.md) | Two layers recover the same context overflow | finding | P1 | open, partly done in cli `6e75aa5`, core `48eae6b3` |
+| [058](058-summary-input-loses-goal.md) | The summary of a long session does not get the goal and the old checkpoint | finding | P1 | open, partly done in core `49b1a756` |
+| [059](059-stub-replaces-fresh-summary.md) | An overflow compaction replaces a fresh summary with an empty stub | finding | P1 | open |
+| [060](060-same-oversize-body-retried.md) | A request with no response headers is sent again with the same oversize body | finding | P1 | open |
+| [061](061-freeze-with-large-queue.md) | A large text in the editor blocks the TUI, and a full queue froze a session | finding | P1 | open |
+| [062](062-compacting-row-while-waiting.md) | The screen says Compacting context while the compaction only waits | finding | P2 | open |
+| [063](063-queued-text-before-compaction.md) | Queued text goes into the turn before a compaction that waits | finding | P2 | open |
+| [064](064-esc-misses-late-compaction.md) | Esc and Ctrl+C do not stop a compaction that starts after the turn end | finding | P2 | open |
+| [065](065-no-compaction-events.md) | Core sends no event for the start, the end or the stop of a compaction | finding | P2 | open |
+| [066](066-bad-summary-committed.md) | Some failed summaries still replace the history with a stub | finding | P2 | open, mostly done in core `49b1a756` |
+| [067](067-compact-blocked-by-retries.md) | A waiting /compact cannot start while the loop retries a request | finding | P2 | open |
+| [068](068-esc-stops-turn-and-compaction.md) | One Esc in a turn stops the turn and each compaction together | finding | P2 | open |
+| [069](069-no-size-check-before-send.md) | No size check before a send and no automatic compaction at a threshold | finding | P2 | open |
+| [070](070-repeated-compact-not-merged.md) | Repeated /compact commands are not merged, and their checkpoints stack | finding | P3 | open |
+| [071](071-intercom-box-in-summary.md) | Intercom boxes with the word interrupt draw over a compaction | finding | P3 | open |
+| [072](072-intercom-wakes-not-merged.md) | Intercom wake items are not merged, and the submit queue has no limit | finding | P3 | open, mostly done in cli `349bf83`, plugins `2cd320f3` |
+| [073](073-slash-fragment-stays-in-input.md) | A slash command from the menu leaves its typed text in the input | finding | P3 | open |
+| [074](074-queue-file-full-rewrite.md) | The queue file is written in full at each change and loses the item source | finding | P3 | open, partly done in core `e5f5fc3f`, core `48eae6b3` |
+| [075](075-compact-record-full-context.md) | Each compaction record stores the full new context in the transcript | finding | P3 | open |
+| [076](076-compact-request-single-slot.md) | A CompactContext request can run in a later turn or for a different agent | finding | P3 | open |
+| [077](077-compact-result-text-not-true.md) | The result text of a compaction is not true | finding | P3 | open |
+| [078](078-compaction-loses-turn-task.md) | A compaction inside a live turn can drop the task text of that turn | finding | P3 | open |
+| [079](079-stale-status-rows.md) | An old retry warning and an old context meter stay on the screen | finding | P3 | open, not reproduced |
+| [080](080-sdk-turn-compaction-gaps.md) | SDK calls during a compaction or a turn can mix their messages | finding | P3 | open |
+| [081](081-adapter-without-compact.md) | A provider adapter with no compact method gives a stub after an overflow | finding | P3 | open, partly done in core `49b1a756` |
+| [082](082-compact-race-paid-retries.md) | An edit of old history during a summary can cost 3 requests with no result | finding | P3 | open |
+| [083](083-summary-quota-wait-blocks.md) | A summary in a quota wait holds the turn and the queue with no limit | finding | P3 | open, not reproduced, needs a decision |
+| [084](084-abort-reason-always-ctrl-c.md) | The abort reason is always Ctrl+C, also for Esc | finding | P3 | open |
+| [085](085-wrapped-repeated-warnings.md) | One retry event makes 4 warning lines, and some of them wrap | finding | P3 | open, not reproduced |
+| [086](086-summary-request-no-limits.md) | The summary request sets no output limit and no effort | finding | P3 | open |
+| [087](087-esc-moves-queue-to-editor.md) | Esc on a compaction in a turn also moves the typed queue into the editor | finding | P3 | open |
+| [088](088-failed-mark-not-bold.md) | The failed mark ✗ is not bold in each place | finding | P3 | open |
+| [089](089-inbox-block-lost-after-rollback.md) | An Intercom inbox block is not delivered again after its turn is rolled back | finding | P2 | done, core `99b32215`, plugins `eb35c060` |
+| [090](090-overflow-recovery-policy.md) | Overflow recovery as a policy, with defaults by host context and settings | proposal | P2 | open, the defaults need a decision |
+| [091](091-build-compaction-ux.md) | Build the merged compaction UX: one row, Esc levels, true results | proposal | P2 | open, design selected |
+| [092](092-retry-limits-need-decision.md) | Decide if the new retry limits are approved exceptions to the no limit rule | proposal | P2 | open, needs a decision |
+| [093](093-tui-after-stop-and-continue.md) | A TUI session that was stopped looks gone, and only fg brings it back | finding | P3 | open |
+| [094](094-artifact-folder-reported-missing.md) | A sub-agent artifact that is a folder is reported as missing | finding | P3 | open |
+| [095](095-timed-out-sub-agent-no-report.md) | A sub-agent that passes its time limit gives no usable report | finding | P2 | open, cause not known |
+| [096](096-mailbox-peers-no-labels.md) | A sub-agent cannot find a peer by the label that the lead gave it | proposal | P3 | open |
+| [097](097-spawn-text-all-tools-not-true.md) | The spawn tool says that no type gets all tools, but Intercom is always off | finding | P3 | open |
+| [098](098-glob-walks-full-tree.md) | Glob walks the full tree also for a pattern with a folder prefix | finding | P3 | open |
+| [099](099-debug-record-keys-and-paints.md) | A debug record of overlay keys and slow paints for live TUI tests | proposal | P3 | open |
+| [100](100-checkpoint-grows-each-compaction.md) | The checkpoint text grows at each compaction and has no size limit | finding | P3 | open |
+| [101](101-intercom-times-in-utc.md) | Intercom shows message times in UTC on a screen with local times | finding | P3 | open |
 
-Next number: **055**
+Next number: **102**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
