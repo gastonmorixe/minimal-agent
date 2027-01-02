@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-02T00:52:21-0500"
+updated-at: "2027-01-02T01:26:29-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-02-help-plugins-env"
+    type: feat
+    status: landed
+    detail: "Bump cli 266a50ff. --help reads the real plugin catalog: it shows the number of enabled plugins and the names of the disabled ones, and --help --all shows all names. ENVIRONMENT has 12 new rows, for example MINIMAL_AGENT_HOME and MINIMAL_AGENT_AUTH_FILE. The CLI README tells what occurs after an empty reply. No setting changed."
   - id: "2027-01-02-empty-reply-intercom"
     type: fix
     status: landed
