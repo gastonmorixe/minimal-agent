@@ -6,9 +6,21 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-01T17:51:00-0500"
+updated-at: "2027-01-02T00:52:21-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-02-empty-reply-intercom"
+    type: fix
+    status: landed
+    detail: >-
+      Bump core 99b32215, plugins eb35c060, CLI 3d62e583 and web c7eb2746.
+      An eligible empty reply can trigger one extra model request with the full context.
+      No empty reply retry after tool calls or on resume. An unresolved empty reply does not
+      change the exit code. A worker without an answer or explicit result reports incomplete.
+      Intercom offers rolled-back mail again on the next independent turn. Rollback does not
+      start a wake. Without another turn, mail stays pending. A crash before confirmation or
+      before an earlier delivery gap closes can repeat a message with the same ID.
+      Rejected overflow attempts can still contain duplicate copies of the input (056).
   - id: "2027-01-01-write-full-read"
     type: fix
     status: landed

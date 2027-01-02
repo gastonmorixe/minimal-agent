@@ -399,6 +399,8 @@ export interface ResultLine {
   stopReason: string | null
   /** The outcome of run_finished, or "failed" when none was seen. */
   outcome: string
+  /** Present only if the last turn emitted reply_empty. This does not change the outcome or exit code. */
+  emptyReply?: true
   /** Present only when a cut stream or an incomplete reply ended the run. The exit code is then 1. */
   truncatedReason?: "interrupted_text" | "context_window_exceeded" | "pause_turn" | "response_incomplete"
   model: string | null
