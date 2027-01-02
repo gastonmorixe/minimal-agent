@@ -6,9 +6,13 @@ status: living
 scope: monorepo
 working-dir: "."
 created-at: "2026-07-12T20:53:58-0400"
-updated-at: "2027-01-02T02:06:27-0500"
+updated-at: "2027-01-02T06:45:00-0500"
 format: "Keep a Changelog (pragmatic, date-stamped) + YAML frontmatter audit trail"
 latest-unreleased:
+  - id: "2027-01-02-iterm2-status"
+    type: fix
+    status: landed
+    detail: "Bump plugins 56fbdd13 and cli 583553d6. In iTerm2, the tab keeps the status working after a cd of the agent, and it shows the session title. iTerm2 reads a directory (OSC 7) as a new shell prompt and removes the status, so the CLI sends the present status again directly after each directory. The title goes out as OSC 0, for the tab and the window. Both titles come back at exit in a terminal with a title stack. Tested live in iTerm2 3.7.11. Not tested live: a second notification of iTerm2 after a repeated status. Two timing faults in the terminal status tests are corrected."
   - id: "2027-01-02-intercom-flood-recovery"
     type: fix
     status: landed
