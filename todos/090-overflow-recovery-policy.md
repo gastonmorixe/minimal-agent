@@ -11,8 +11,8 @@ source: "Owner decision DEC-2 in research/2027-01-01-compaction-interrupt/. The 
 note: "The direction is decided. The defaults for each context are not decided by the owner."
 created-at: "2027-01-01T20:37:01-0500"
 created-by: { name: Edward, sid: "8f3804a4-f4ef-4e20-8f64-1cd22cd24e20" }
-updated-at: "2027-01-02T02:18:48-0500"
-updated-by: { name: Edward, sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8" }
+updated-at: "2027-01-02T06:38:37-0500"
+updated-by: { name: Edward, sid: "96a39538-12cf-4448-b946-178fe52024b0" }
 log: # oldest first, add new entries at the end
   - at: "2027-01-01T20:37:01-0500"
     session: Edward
@@ -24,6 +24,11 @@ log: # oldest first, add new entries at the end
     sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8"
     change: updated
     summary: "Recheck on core 48eae6b3 and cli 44dfa71: still fixed in the code, and it stops earlier. Added what an unattended session does."
+  - at: "2027-01-02T06:38:37-0500"
+    session: Edward
+    sid: "96a39538-12cf-4448-b946-178fe52024b0"
+    change: updated
+    summary: "The owner keeps the recovery defaults open in this todo. Added the unattended case as the first question, with its proposal. Research paths are now in full."
 ---
 # 090: Overflow recovery as a policy, with defaults by host context and settings
 
@@ -35,10 +40,13 @@ The reaction to a full context is fixed in the code. The owner on 2027-01-01: "I
 - The core loop does not get the run mode. Only the plugin host does (`minimal-agent-core/src/plugins/host/factory.ts:132`).
 - D7 found no project config file (`minimal-agent-core/src/config/config.ts:262` reads one user file) and no settings schema for plugins.
 - After the guard stops (`minimal-agent-cli/src/repl-turn-record.ts:237-243`), a session that nobody watches waits for a person.
-- **State on 2027-01-02** (core `48eae6b3`, cli `44dfa71`, plugins `eb019e8c`, `R/reports/R5-recheck-after-052.md`): no policy and no new setting. It now stops earlier: after the first refusal when the cut saves too little. A prompt from a plugin does not go to the editor or back into the queue: one notice says that it failed (`minimal-agent-cli/src/repl-overflow.ts:66-75`). In a simulated 10 minutes after a failed wake, no second wake came for that message (`R/evidence/R5-intercom-flood.out.txt`, line U).
+- **State on 2027-01-02** (core `48eae6b3`, cli `44dfa71`, plugins `eb019e8c`, `research/2027-01-01-compaction-interrupt/reports/R5-recheck-after-052.md`): no policy and no new setting. It now stops earlier: after the first refusal when the cut saves too little. A prompt from a plugin does not go to the editor or back into the queue: one notice says that it failed (`minimal-agent-cli/src/repl-overflow.ts:66-75`). In a simulated 10 minutes after a failed wake, no second wake came for that message (`research/2027-01-01-compaction-interrupt/evidence/R5-intercom-flood.out.txt`, line U).
 
 ## Proposal
 `research/2027-01-01-compaction-interrupt/design/D7-recovery-policy.md`: the policies, the default matrix, the settings, and the order of small steps. Open: the owner must decide the defaults and the other questions of its section 10.
+- **Owner's decision, 2027-01-02 06:31 EST:** the recovery defaults are not decided. They stay open, and this todo holds them.
+- **First question, the unattended case:** after an overflow stop, held input gets no automatic wake. The fix of [089](089-inbox-block-lost-after-rollback.md) makes no wake, and on the release of 2027-01-02 (core `48eae6b3`) a dropped plugin prompt got no second wake in a simulated 10 minutes (`research/2027-01-01-compaction-interrupt/reports/R5-recheck-after-052.md`, local).
+- **Proposal for that case:** the end behavior `hold` with a timer, then `drop` (`research/2027-01-01-compaction-interrupt/design/D7-recovery-policy.md`, local).
 
 ## Done when
 - The owner decided the defaults, and arguments, environment and settings can change them. Tests cover each context and the precedence.

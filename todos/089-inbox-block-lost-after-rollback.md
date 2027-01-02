@@ -13,8 +13,8 @@ note: "Owner: Juan (5fa4d94e), agreed with Megan (f7e19c9f) on 2027-01-01. Two l
 landed: { core: "99b32215", plugins: "eb35c060", umbrella: "914b84dc" }
 created-at: "2027-01-01T20:37:01-0500"
 created-by: { name: Edward, sid: "8f3804a4-f4ef-4e20-8f64-1cd22cd24e20" }
-updated-at: "2027-01-02T02:18:48-0500"
-updated-by: { name: Edward, sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8" }
+updated-at: "2027-01-02T06:38:37-0500"
+updated-by: { name: Edward, sid: "96a39538-12cf-4448-b946-178fe52024b0" }
 log: # oldest first, add new entries at the end
   - at: "2027-01-01T20:37:01-0500"
     session: Edward
@@ -36,6 +36,11 @@ log: # oldest first, add new entries at the end
     sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8"
     change: updated
     summary: "Recheck on core 48eae6b3 and plugins eb019e8c: still proved, no regression. The tool text no longer names repeated ids."
+  - at: "2027-01-02T06:38:37-0500"
+    session: Edward
+    sid: "96a39538-12cf-4448-b946-178fe52024b0"
+    change: updated
+    summary: "Corrected limit 2: nothing guards against a replay after a crash, also not the tool text. Research paths are now in full."
 ---
 # 089: An Intercom inbox block is not delivered again after its turn is rolled back
 
@@ -44,8 +49,8 @@ Before the fix, the Intercom plugin moved its `seen` cursor when it made the inb
 
 ## Evidence
 - **Before** (Verified Offline by Juan at umbrella `0989bdac`, `research/juan-overflow-inbox/before.log:3-31`, script `research/juan-overflow-inbox/repro.ts`, local; not seen live): the cursor went to `seen: 1` with message A. After the overflow stop, A was not in the history or the editor, and the next accepted request had the new message B and not A. Rollback: `minimal-agent-cli/src/repl-live-area.ts:1413` (user abort), `:1445` (error, also after the `RecoveryGuard`).
-- **After** (Verified Offline on 2027-01-02, core `99b32215`, plugins `eb35c060`, `R/reports/R4-recheck-after-089.md`): `R/scripts/R4-089-real-inbox.ts` with an overflow stop, a fatal error and Esc. Each time `seen` stayed 0, the next accepted request had A and B one time, and the request after it had no second copy. Tests in the repos: `minimal-agent-plugins/ma-intercom-plugin/empty-reply.integration.test.ts` (run, 2 pass), `minimal-agent-plugins/ma-intercom-plugin/handlers.test.ts:222` and `minimal-agent-core/src/agent/agent.turn-attachments.test.ts:160` (read, not run).
-- **Limits that stay:** (1) No wake: after a rollback the mail waits for the next turn, which belongs to the recovery policy ([090](090-overflow-recovery-policy.md)). (2) A crash before the confirmation gives the same message ids again (run), and so does a crash before a gap closes (code reading). No code guards against it: only the tool text tells the model to ignore a repeated id (`minimal-agent-plugins/ma-intercom-plugin/manifest.json:111`). **Recheck on 2027-01-02, second landing** (core `48eae6b3`, cli `44dfa71`, plugins `eb019e8c`, `R/reports/R5-recheck-after-052.md`): same script, 4 cases, 0 failed checks. Two things are different: limit 2 has a weaker guard, because plugins `2cd320f3` made the tool text shorter. It now says only "Do not wait or do the same work again", and it does not say that a message id can come again. And a body above 16 KiB now shows its start and how to read the rest (`minimal-agent-plugins/ma-intercom-plugin/lib/attachment-body.ts:234-244`).
+- **After** (Verified Offline on 2027-01-02, core `99b32215`, plugins `eb35c060`, `research/2027-01-01-compaction-interrupt/reports/R4-recheck-after-089.md`): `research/2027-01-01-compaction-interrupt/scripts/R4-089-real-inbox.ts` with an overflow stop, a fatal error and Esc. Each time `seen` stayed 0, the next accepted request had A and B one time, and the request after it had no second copy. Tests in the repos: `minimal-agent-plugins/ma-intercom-plugin/empty-reply.integration.test.ts` (run, 2 pass), `minimal-agent-plugins/ma-intercom-plugin/handlers.test.ts:222` and `minimal-agent-core/src/agent/agent.turn-attachments.test.ts:160` (read, not run).
+- **Limits that stay:** (1) No wake: after a rollback the mail waits for the next turn, which belongs to the recovery policy ([090](090-overflow-recovery-policy.md)). (2) A possible replay after a crash: a normal rollback does not deliver a message two times (proved by script), but a crash before the confirmation gives the same message ids again (run), and so does a crash before a gap closes (code reading). Nothing guards against this replay: no code checks for a repeated id, and since plugins `2cd320f3` the tool text of `IntercomInbox` no longer tells the model that an id can come again (`minimal-agent-plugins/ma-intercom-plugin/manifest.json:111`). **Recheck on 2027-01-02, second landing** (core `48eae6b3`, cli `44dfa71`, plugins `eb019e8c`, `research/2027-01-01-compaction-interrupt/reports/R5-recheck-after-052.md`): same script, 4 cases, 0 failed checks. Also different: a body above 16 KiB now shows its start and how to read the rest (`minimal-agent-plugins/ma-intercom-plugin/lib/attachment-body.ts:234-244`).
 
 ## Proposal
 Landed. Core tells the producer `answered` (first text or tool call, or a completed turn) or `discarded` (the block left the history): `minimal-agent-core/src/sdk/turn-input.ts:26-40`. Only `answered` moves `seen`: `minimal-agent-plugins/ma-intercom-plugin/handlers/inbox_attachment.ts:134-158`. Also new: a block has at most 64 KiB and 50 messages. A body above 16 KiB becomes `id=... (body omitted)`, and the model reads it with `IntercomInbox`, scope `recent` (`:29-56`). Related: [052](052-intercom-flood-stalls-session.md) (the size of a block), [072](072-intercom-wakes-not-merged.md) (the wakes).

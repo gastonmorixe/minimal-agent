@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2027-01-02T02:18:48-0500"
-updated-by: { name: Edward, sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8" }
+updated-at: "2027-01-02T06:40:00-0500"
+updated-by: { name: Edward, sid: "96a39538-12cf-4448-b946-178fe52024b0" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -230,6 +230,11 @@ log: # oldest first, add new entries at the end
     sid: "5ceabb93-b7d8-4eb8-b6ab-d952a3ebd4f8"
     change: updated
     summary: "Recheck after the release of Brandon and Diego (core 48eae6b3, cli 44dfa71, plugins eb019e8c). The rows 055, 056, 057, 072 and 074 say partly or mostly done. No status changed. Next number 102."
+  - at: "2027-01-02T06:40:00-0500"
+    session: Edward
+    sid: "96a39538-12cf-4448-b946-178fe52024b0"
+    change: updated
+    summary: "Follow-up to 16300501: 090 holds the owner's decision on the recovery defaults, 089 and 090 text corrected, 052 has its missing log entry. No row changed. Next number 102."
 ---
 
 # Todos

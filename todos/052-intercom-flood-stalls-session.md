@@ -10,8 +10,8 @@ found-by: { name: Camila, sid: "a138f334-aefc-4892-8fc8-824ad298d347" }
 source: "Flood test on Laura (sid 3fe94255, pid 8970), 2027-01-01 11:56 to 12:41 EST. Reproduced once. Reports in research/2027-01-01-laura-unresponsive/."
 created-at: "2027-01-01T12:41:13-0500"
 created-by: { name: Camila, sid: "a138f334-aefc-4892-8fc8-824ad298d347" }
-updated-at: "2027-01-01T20:27:09-0500"
-updated-by: { name: Edward, sid: "fe1db62b-e025-450e-af41-e947f57f63e2" }
+updated-at: "2027-01-02T06:40:00-0500"
+updated-by: { name: Edward, sid: "96a39538-12cf-4448-b946-178fe52024b0" }
 log: # oldest first, add new entries at the end
   - at: "2027-01-01T12:41:13-0500"
     session: Camila
@@ -23,6 +23,11 @@ log: # oldest first, add new entries at the end
     sid: "fe1db62b-e025-450e-af41-e947f57f63e2"
     change: updated
     summary: "Added a corrections section at the end, from the compaction research of Edward (ef09d7de). The text above it is not changed."
+  - at: "2027-01-02T06:40:00-0500"
+    session: Edward
+    sid: "96a39538-12cf-4448-b946-178fe52024b0"
+    change: updated
+    summary: "Log entry for the line of 2027-01-02 in the corrections section, which session 5ceabb93 added at about 02:20 EST with no entry. No other change."
 ---
 
 # 052: Intercom flood stalls a session in compaction and stream retries
