@@ -5,8 +5,8 @@ type: index
 status: living
 created-at: "2026-12-23T16:00:20-0500"
 created-by: { name: Amy, sid: "3f90afc5-6087-496e-9e95-4edaa7c9cfd1" }
-updated-at: "2026-12-28T03:21:31-0300"
-updated-by: { name: Erik, sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736" }
+updated-at: "2027-01-01T19:05:57-0500"
+updated-by: { name: Steven, sid: "734cb9a5-de52-430f-ad39-1ce405f306df" }
 log: # oldest first, add new entries at the end
   - at: "2026-12-23T16:00:20-0500"
     session: Amy
@@ -190,6 +190,16 @@ log: # oldest first, add new entries at the end
     sid: "ecb259c3-b7fc-48bf-948d-b9e937a2d736"
     change: updated
     summary: "Added 051 (joined options in the session index, found in the review of 0.1.4). Next number 052."
+  - at: "2027-01-01T12:41:13-0500"
+    session: Camila
+    sid: "a138f334-aefc-4892-8fc8-824ad298d347"
+    change: updated
+    summary: "Added 052 (an Intercom flood stalls a session in compaction and stream retries, found on Laura). Next number 053."
+  - at: "2027-01-01T19:05:57-0500"
+    session: Steven
+    sid: "734cb9a5-de52-430f-ad39-1ce405f306df"
+    change: updated
+    summary: "Added 053 for Bash terminal controls and 054 for early Read credit in custom SDK executors. Next number 055."
 ---
 
 # Todos
@@ -249,8 +259,11 @@ Index of open findings and proposals. Each todo has a number and its own spec fi
 | [049](049-esc-with-enter-in-one-read.md) | ESC that arrives in the same read as Enter does not stop the reply | finding | P2 | open, no reviewed design |
 | [050](050-early-abort-known-limits.md) | Known limits of the abort during the turn start hooks | finding | P3 | open |
 | [051](051-session-index-joined-options.md) | Options that are joined in one argument can still reach the session index | finding | P3 | open |
+| [052](052-intercom-flood-stalls-session.md) | Intercom flood stalls a session in compaction and stream retries | finding | P2 | open |
+| [053](053-bash-output-terminal-controls.md) | Control characters in Bash output can change the terminal display | security | P1 | open |
+| [054](054-sdk-read-context.md) | A custom SDK executor can credit Read before the SDK saves the result | finding | P1 | open |
 
-Next number: **052**
+Next number: **055**
 
 Computer use: see [SUMMARY-computer-use.md](SUMMARY-computer-use.md) for the central progress of the super-fast computer-use work and the decision-model idea.
 
